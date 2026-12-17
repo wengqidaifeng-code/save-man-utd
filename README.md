@@ -1,2 +1,14 @@
-# save-man-utd
-Save Man Utd | An unofficial fan-made football tactics game
+# 拯救曼联｜老特拉福德生存指南
+
+**90+3′，客场 1–2。最后一个角球，你打算怎么开？**
+
+一款非官方球迷制作的手机网页足球游戏。玩家可以从主帅、现役球员或自建新援的视角，接手 2026–27 赛季前半程的关键比赛。比赛不只给比分，还要让人看懂哪一步改变了局势。
+
+## 现有内容
+
+- [V1.1 完整策划](docs/design-v1.1.md)
+- [2026–27 赛季内容库](docs/season-content-2026-27.md)：赛历、75 张决策卡、16 条事件链及资料索引
+- [初步开发路线](docs/roadmap.md)
+- [补时角球](prototypes/stoppage-time.html)与[积分榜试算](prototypes/standings-sandbox.html)：下载后用浏览器打开，无需安装或联网。GitHub 文件预览不执行 HTML。
+
+**当前是策划与交互原型，不是完整游戏。** 历史记录与游戏推演分开，虚构对话不代表真人发言。项目不隶属或代表曼联、英超或其他权利方；公开仓库不意味着第三方品牌、素材或数据获得再授权。

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>积分榜试算 · 拯救曼联</title><style>body{margin:0;padding:16px;background:#0b0d10;color:#f4f4f4;font-family:system-ui,sans-serif}footer{margin:16px auto;text-align:center;font-size:12px;color:#bbc4cc}</style></head><body>
+<section id="league-sandbox" aria-label="英超前十五轮逐场试算">
+<style>
+#league-sandbox{font:14px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;margin:auto;max-width:670px;border-radius:15px;overflow:hidden;background:#10171e;color:#f1f4f5;box-sizing:border-box;font-variant-numeric:tabular-nums;color-scheme:dark}
+#league-sandbox *{box-sizing:border-box}
+#league-sandbox .pad{padding:15px 17px}
+#league-sandbox .top{background:#19232d}
+#league-sandbox .hdr,#league-sandbox .window{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#league-sandbox .brand{font-weight:700;letter-spacing:1px;border-left:4px solid #ef483d;padding-left:8px}
+#league-sandbox .mut{font-size:12px;color:#bdccda}
+#league-sandbox select,#league-sandbox button{font:inherit;border-radius:7px;border:1px solid #4b606c;color:inherit;background:#1b2a35;cursor:pointer;min-height:44px;padding:6px 10px}
+#league-sandbox select{font-size:16px;max-width:100%}
+#league-sandbox button:hover{background:#304451}
+#league-sandbox button[aria-pressed="true"]{background:#f1f5f8;color:#151e22;border-color:#f1f5f8}
+#league-sandbox .pick{margin:13px 0 10px;display:block;width:100%}
+#league-sandbox .teams{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:end;margin:8px 0 10px;text-align:center}
+#league-sandbox .side{min-width:0}
+#league-sandbox .club{font-weight:700;line-height:1.3;padding:3px 0 6px}
+#league-sandbox .counter{display:flex;align-items:center;justify-content:center;gap:4px}
+#league-sandbox .counter button{width:44px;min-width:36px;flex-shrink:1;font-size:20px;line-height:1;padding:0}
+#league-sandbox button:disabled{opacity:.38;cursor:default}
+#league-sandbox .counter output{font:bold 29px/1.2 system-ui;color:#fff;min-width:29px}
+#league-sandbox .colon{font-weight:700;font-size:18px;padding-bottom:9px;color:#bcc7d1}
+#league-sandbox .link{font-size:13px;background:none;padding:4px 0;border:0;color:#d1dae3;text-decoration:underline;text-underline-offset:4px}
+#league-sandbox .movement{display:flex;gap:0;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #2a3a44;margin:12px 0 0;padding-bottom:14px}
+#league-sandbox .movement>div{flex:1;min-width:74px}
+#league-sandbox .movement b{display:block;color:#f5cd77;font-size:22px;font-weight:700;line-height:1.5}
+#league-sandbox .smalltag{color:#b7c9d4;font-size:12px;padding-bottom:3px}
+#league-sandbox .msg{margin:9px 0;font-size:13px;color:#d3dfe4}
+#league-sandbox table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.45;margin:0}
+#league-sandbox th,#league-sandbox td{text-align:right;border:0;border-bottom:1px solid #2b3c46;padding:8px 5px;background:transparent;white-space:nowrap}
+#league-sandbox th{font-size:12px;color:#acbecd;font-weight:400}
+#league-sandbox td:nth-child(2),#league-sandbox th:nth-child(2){text-align:left;white-space:normal;max-width:120px}
+#league-sandbox tr.united td{background:#521f23;color:#fff;font-weight:700}
+#league-sandbox tr.btm td:first-child{color:#ff9894}
+#league-sandbox tr.oppo td:nth-child(2){color:#9ad9e8}
+#league-sandbox tr.line td{border-top:2px dashed #d98971}
+#league-sandbox .bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:7px}
+@media(max-width:420px){#league-sandbox .pad{padding:12px 10px}#league-sandbox .counter{gap:1px}#league-sandbox .counter button{width:41px}#league-sandbox .window{gap:4px}#league-sandbox .window button{padding:4px 7px;font-size:13px}#league-sandbox th,#league-sandbox td{padding:7px 3px}#league-sandbox .movement b{font-size:21px}#league-sandbox .club{font-size:13px}#league-sandbox .label{font-size:12px}}
+</style>
+<div class="top pad">
+<div class="hdr"><span class="brand">积分试算室</span><span class="mut">26/27　·　150 场</span></div>
+<select class="pick" aria-label="选择要改写的比赛" data-l="match"></select>
+<div class="teams">
+<div class="side"><div class="club" data-l="home"></div><div class="counter"><button data-l="hm" type="button" aria-label="主队减一球">−</button><output data-l="h"></output><button data-l="hp" type="button" aria-label="主队加一球">+</button></div></div>
+<div class="colon">–</div>
+<div class="side"><div class="club" data-l="away"></div><div class="counter"><button data-l="am" type="button" aria-label="客队减一球">−</button><output data-l="a"></output><button data-l="ap" type="button" aria-label="客队加一球">+</button></div></div>
+</div>
+<div class="hdr"><span class="mut" data-l="baseline"></span><button type="button" data-l="undo" class="link">恢复本场</button></div>
+</div>
+<div class="pad">
+<div class="window"><span class="label">查看积分榜</span><div><button type="button" data-l="now">所选轮末</button> <button type="button" data-l="last">第 15 轮末</button></div></div>
+<div aria-live="polite">
+<div class="movement">
+<div><span class="smalltag">曼联名次</span><b data-l="rank"></b></div><div><span class="smalltag">联赛积分</span><b data-l="pts"></b></div><div><span class="smalltag">比现实</span><b data-l="diff"></b></div>
+</div>
+<div data-l="report" class="msg"></div></div>
+<table aria-label="按胜平负重算的联赛排名"><thead><tr><th>名次</th><th>球队</th><th>胜平负</th><th>净胜</th><th>积分</th></tr></thead><tbody data-l="standings"></tbody></table>
+<div class="bottom"><button type="button" data-l="toggle" class="link">查看全部 20 队</button><button type="button" data-l="clear" class="link">还原所有比分</button></div>
+<div class="mut" data-l="legend"></div>
+</div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById("league-sandbox"),$=s=>root.querySelector('[data-l="'+s+'"]');
+const data=[[1,"2026-08-21","ARS","COV",3,0],[1,"2026-08-22","HUL","MUN",2,0],[1,"2026-08-22","EVE","CRY",2,0],[1,"2026-08-22","NFO","LEE",0,1],[1,"2026-08-22","IPS","SUN",2,1],[1,"2026-08-22","BRE","TOT",3,0],[1,"2026-08-23","MCI","BOU",2,1],[1,"2026-08-23","BHA","AVL",4,0],[1,"2026-08-23","NEW","LIV",2,2],[1,"2026-08-24","FUL","CHE",2,3],[2,"2026-08-28","CRY","MCI",1,4],[2,"2026-08-29","LIV","NFO",2,2],[2,"2026-08-29","BOU","EVE",1,1],[2,"2026-08-29","COV","HUL",0,1],[2,"2026-08-29","TOT","NEW",0,2],[2,"2026-08-30","LEE","BRE",1,1],[2,"2026-08-30","CHE","BHA",4,3],[2,"2026-08-30","SUN","FUL",1,0],[2,"2026-08-30","MUN","IPS",5,2],[2,"2026-08-31","AVL","ARS",0,1],[3,"2026-09-04","IPS","LIV",0,2],[3,"2026-09-05","NEW","BOU",2,2],[3,"2026-09-05","NFO","TOT",0,0],[3,"2026-09-05","BHA","LEE",1,1],[3,"2026-09-05","BRE","SUN",1,1],[3,"2026-09-05","FUL","CRY",2,3],[3,"2026-09-05","MCI","COV",1,0],[3,"2026-09-05","HUL","AVL",0,0],[3,"2026-09-06","EVE","MUN",2,2],[3,"2026-09-06","ARS","CHE",2,1],[4,"2026-09-12","CHE","HUL",2,2],[4,"2026-09-12","CRY","IPS",2,3],[4,"2026-09-12","AVL","NFO",1,2],[4,"2026-09-12","BOU","BRE",2,2],[4,"2026-09-12","LIV","FUL",0,0],[4,"2026-09-12","TOT","EVE",0,0],[4,"2026-09-12","SUN","ARS",0,2],[4,"2026-09-13","COV","BHA",0,5],[4,"2026-09-13","MUN","MCI",0,1],[4,"2026-09-14","LEE","NEW",4,1],[5,"2026-09-18","BRE","CHE",3,0],[5,"2026-09-19","TOT","AVL",2,3],[5,"2026-09-19","BHA","ARS",3,0],[5,"2026-09-19","EVE","IPS",1,0],[5,"2026-09-19","NEW","HUL",2,1],[5,"2026-09-19","NFO","COV",0,1],[5,"2026-09-20","MCI","SUN",5,3],[5,"2026-09-20","LEE","CRY",0,0],[5,"2026-09-20","BOU","LIV",0,1],[5,"2026-09-20","FUL","MUN",1,1],[6,"2026-10-10","ARS","LEE",2,1],[6,"2026-10-10","AVL","BRE",2,2],[6,"2026-10-10","CHE","BOU",5,1],[6,"2026-10-10","IPS","FUL",2,1],[6,"2026-10-10","SUN","BHA",0,2],[6,"2026-10-10","MUN","TOT",1,1],[6,"2026-10-11","HUL","EVE",2,2],[6,"2026-10-11","CRY","NFO",3,1],[6,"2026-10-11","LIV","MCI",0,3],[6,"2026-10-12","COV","NEW",4,1],[7,"2026-10-17","EVE","CHE",0,2],[7,"2026-10-17","MCI","IPS",3,2],[7,"2026-10-17","BRE","LIV",1,2],[7,"2026-10-17","FUL","HUL",1,0],[7,"2026-10-17","NEW","AVL",0,1],[7,"2026-10-18","LEE","MUN",1,1],[7,"2026-10-18","BHA","CRY",5,0],[7,"2026-10-18","BOU","SUN",2,0],[7,"2026-10-18","NFO","ARS",0,1],[7,"2026-10-19","TOT","COV",3,1],[8,"2026-10-23","IPS","NFO",1,1],[8,"2026-10-24","AVL","MCI",2,1],[8,"2026-10-24","ARS","EVE",2,0],[8,"2026-10-24","COV","FUL",0,1],[8,"2026-10-24","CHE","TOT",0,2],[8,"2026-10-25","HUL","BRE",1,1],[8,"2026-10-25","MUN","BOU",0,3],[8,"2026-10-25","CRY","NEW",0,2],[8,"2026-10-25","LIV","BHA",2,0],[8,"2026-10-25","SUN","LEE",0,0],[9,"2026-10-31","CHE","MUN",2,0],[9,"2026-10-31","HUL","IPS",2,2],[9,"2026-10-31","MCI","BHA",0,1],[9,"2026-10-31","BOU","LEE",2,0],[9,"2026-10-31","COV","SUN",3,1],[9,"2026-10-31","BRE","NFO",2,0],[9,"2026-10-31","TOT","CRY",2,0],[9,"2026-10-31","AVL","FUL",1,1],[9,"2026-11-01","LIV","ARS",0,1],[9,"2026-11-02","NEW","EVE",0,1],[10,"2026-11-06","EVE","COV",3,1],[10,"2026-11-07","LEE","TOT",1,0],[10,"2026-11-07","FUL","NEW",1,1],[10,"2026-11-07","ARS","HUL",1,0],[10,"2026-11-07","NFO","MCI",3,1],[10,"2026-11-08","SUN","CHE",1,0],[10,"2026-11-08","IPS","BOU",1,2],[10,"2026-11-08","CRY","LIV",1,3],[10,"2026-11-08","BHA","BRE",2,0],[10,"2026-11-08","MUN","AVL",4,4],[11,"2026-11-21","MCI","FUL",1,1],[11,"2026-11-21","TOT","IPS",2,0],[11,"2026-11-21","BOU","NFO",2,0],[11,"2026-11-21","AVL","SUN",0,0],[11,"2026-11-21","CHE","LEE",1,4],[11,"2026-11-21","COV","CRY",3,2],[11,"2026-11-21","NEW","ARS",2,2],[11,"2026-11-22","HUL","BHA",2,0],[11,"2026-11-22","LIV","MUN",4,0],[11,"2026-11-23","BRE","EVE",4,0],[12,"2026-11-27","NFO","CHE",3,2],[12,"2026-11-28","LEE","COV",3,0],[12,"2026-11-28","MUN","BRE",0,4],[12,"2026-11-28","IPS","AVL",2,2],[12,"2026-11-29","EVE","LIV",1,1],[12,"2026-11-29","SUN","TOT",0,2],[12,"2026-11-29","BHA","NEW",0,1],[12,"2026-11-29","FUL","BOU",1,2],[12,"2026-11-29","CRY","HUL",2,3],[12,"2026-11-29","ARS","MCI",2,2],[13,"2026-12-01","COV","IPS",2,0],[13,"2026-12-02","LIV","SUN",2,1],[13,"2026-12-02","HUL","NFO",1,1],[13,"2026-12-02","CHE","CRY",2,1],[13,"2026-12-02","MCI","LEE",2,0],[13,"2026-12-02","NEW","MUN",2,1],[13,"2026-12-02","BRE","ARS",1,1],[13,"2026-12-02","AVL","EVE",2,1],[13,"2026-12-02","BOU","BHA",0,0],[13,"2026-12-03","TOT","FUL",1,1],[14,"2026-12-05","CHE","LIV",3,0],[14,"2026-12-05","AVL","CRY",3,3],[14,"2026-12-05","LEE","IPS",2,1],[14,"2026-12-05","BOU","HUL",0,2],[14,"2026-12-05","MUN","COV",3,1],[14,"2026-12-05","NFO","BHA",0,0],[14,"2026-12-05","BRE","MCI",1,1],[14,"2026-12-06","EVE","FUL",2,2],[14,"2026-12-06","NEW","SUN",0,1],[14,"2026-12-06","TOT","ARS",1,1],[15,"2026-12-12","IPS","NEW",0,3],[15,"2026-12-12","LIV","LEE",0,0],[15,"2026-12-12","FUL","BRE",0,2],[15,"2026-12-12","MCI","CHE",3,3],[15,"2026-12-13","SUN","NFO",2,2],[15,"2026-12-13","BHA","EVE",2,1],[15,"2026-12-13","ARS","BOU",4,1],[15,"2026-12-13","COV","AVL",0,6],[15,"2026-12-13","CRY","MUN",2,1],[15,"2026-12-14","HUL","TOT",2,0]],names={"ARS":"阿森纳","MCI":"曼城","BHA":"布莱顿","LIV":"利物浦","BRE":"布伦特福德","HUL":"赫尔城","LEE":"利兹联","CHE":"切尔西","AVL":"阿斯顿维拉","NEW":"纽卡斯尔联","BOU":"伯恩茅斯","TOT":"热刺","EVE":"埃弗顿","NFO":"诺丁汉森林","COV":"考文垂","FUL":"富勒姆","SUN":"桑德兰","IPS":"伊普斯维奇","MUN":"曼联","CRY":"水晶宫"},who='MUN';
+let edits={},viewLast=true,all=false,idx=14;
+const reds=data.filter(g=>g[2]===who||g[3]===who);
+function table(n,changes){
+ let t={};for(let a of Object.keys(names))t[a]={key:a,p:0,w:0,d:0,l:0,gd:0,gf:0};
+ for(const game of data){let [w,,h,a,i,j]=game;if(w>n)continue;
+ if((h===who||a===who)&&changes[w])[i,j]=changes[w];
+ for(let [tag,f,c] of [[h,i,j],[a,j,i]]){let r=t[tag];r.gf+=f;r.gd+=f-c;if(f>c){r.w++;r.p+=3}else if(f<c)r.l++;else{r.d++;r.p++}}
+ }
+ let cmp=(a,b)=>b.p-a.p||b.gd-a.gd||b.gf-a.gf,rows=Object.values(t).sort((a,b)=>cmp(a,b)||a.key.localeCompare(b.key));
+ rows.forEach((r,i)=>{r.rank=i&&cmp(r,rows[i-1])===0?rows[i-1].rank:i+1;r.tie=Boolean(r.rank<i+1||(i<19&&!cmp(r,rows[i+1])))});return rows;
+}
+const sign=x=>x>0?'+'+x:String(x);
+reds.forEach(([w,date,h,a],i)=>{let el=document.createElement('option');el.value=String(i);el.textContent='第 '+w+' 轮 · '+date.slice(5).replace('-','/')+' · '+(h===who?'主战':'客战')+names[h===who?a:h];$("match").appendChild(el)});
+$("match").value=String(idx);
+function draw(){
+ let [w,,h,a,x,y]=reds[idx],other=h===who?a:h,n=viewLast?15:w,[f,c]=edits[w]||[x,y];
+ $("home").textContent=names[h]+' · 主';$("away").textContent=names[a]+' · 客';$("h").textContent=f;$("a").textContent=c;
+ $("hm").disabled=f===0;$("hp").disabled=f>=9;$("am").disabled=c===0;$("ap").disabled=c>=9;
+ $("undo").disabled=!edits[w];$("clear").disabled=!Object.keys(edits).length;
+ $("baseline").textContent='原比分 '+x+'–'+y+'　已改 '+Object.keys(edits).length+' 场';
+ $("now").setAttribute("aria-pressed",String(!viewLast));$("last").setAttribute("aria-pressed",String(viewLast));
+ let rs=table(n,edits),r=rs.find(t=>t.key===who),real=table(n,{}).find(t=>t.key===who);
+ $("rank").textContent=(r.tie?'并列':'')+r.rank;$("pts").textContent=r.p+' 分';$("diff").textContent=sign(r.p-real.p)+' 分';
+ let edge=rs[16],k=Object.keys(edits).filter(e=>Number(e)<=n).length;
+ $("report").textContent='第 '+n+' 轮末 · '+(edge.rank<17||edge.tie?'第 17 席附近有并列，分界为 '+edge.p+' 分':'第 17 名是'+names[edge.key]+'，积 '+edge.p+' 分')+'。本表计入 '+k+' 场改动。';
+ let out='';
+ rs.forEach((z,i)=>{
+ if(!all&&z.key!==who&&z.key!==other&&![15,16,17,18,19].includes(i))return;
+ let cl=[z.key===who?'united':z.key===other?'oppo':'',i===17&&rs[16].rank!==z.rank?'line':'',z.rank>=18?'btm':''].join(' ');
+ out+='<tr class="'+cl+'"><td>'+(z.tie?'=':'')+z.rank+'</td><td>'+names[z.key]+'</td><td>'+[z.w,z.d,z.l].join('–')+'</td><td>'+sign(z.gd)+'</td><td><b>'+z.p+'</b></td></tr>';
+ });$("standings").innerHTML=out;
+ $("toggle").textContent=all?'只看相关球队':'查看全部 20 队';$("legend").textContent=(all?'全部球队':'曼联、所选对手及末五队')+' · = 表示并列 · 本页推演不写入存档';
+}
+function change(index,dx){let [n,,, ,x,y]=reds[idx],ar=(edits[n]||[x,y]).slice();ar[index]=Math.max(0,Math.min(9,ar[index]+dx));if(ar[0]===x&&ar[1]===y)delete edits[n];else edits[n]=ar;draw()}
+$("match").onchange=()=>{idx=Number($("match").value);draw()};
+$("hm").onclick=()=>change(0,-1);$("hp").onclick=()=>change(0,1);$("am").onclick=()=>change(1,-1);$("ap").onclick=()=>change(1,1);
+$("toggle").onclick=()=>{all=!all;draw()};$("clear").onclick=()=>{edits={};draw()};$("undo").onclick=()=>{delete edits[reds[idx][0]];draw()};$("now").onclick=()=>{viewLast=false;draw()};$("last").onclick=()=>{viewLast=true;draw()};draw()
+})();
+</script>
+<footer>非官方球迷项目 · 历史数据与游戏推演分别展示 · 开发原型</footer>
+</body></html>

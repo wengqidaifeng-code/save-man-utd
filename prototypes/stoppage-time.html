@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>补时角球教学局 · 拯救曼联</title><style>body{margin:0;padding:16px;background:#0b0d10;color:#f4f4f4;font-family:system-ui,sans-serif}footer{margin:16px auto;text-align:center;font-size:12px;color:#bbc4cc}</style></head><body>
+<div class="viz-dotted-background" style="padding:10px 0">
+<section id="ot93" aria-label="右侧角球教学残局">
+<style>
+#ot93{--txt:#f7f7f4;--mut:#bcc9d1;--gold:#f9ce7d;--red:#df3029;background:#0b0d10;color:var(--txt);font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;max-width:536px;box-sizing:border-box;margin:auto;padding:18px 18px 14px;border-radius:18px;letter-spacing:0;color-scheme:dark;font-variant-numeric:tabular-nums}
+#ot93 *{box-sizing:border-box}
+#ot93 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ot93 .brand{padding-left:9px;border-left:5px solid var(--red);font-size:12px;color:var(--mut);font-weight:700;letter-spacing:1.2px}
+#ot93 .board{display:flex;gap:11px;align-items:center;padding:14px 0 7px;justify-content:center;flex-wrap:wrap}
+#ot93 .board strong{font:800 30px/1.2 system-ui,sans-serif;letter-spacing:1px}
+#ot93 .team{font-size:17px;font-weight:700}
+#ot93 .minute{color:var(--gold);font-weight:800;font-size:16px}
+#ot93 .micro{color:var(--mut);font-size:12px}
+#ot93 .pitch{margin:10px 0 6px;border-radius:8px;background:repeating-linear-gradient(90deg,#133f34 0%,#133f34 10%,#16463a 10%,#16463a 20%);overflow:hidden}
+#ot93 .pitch svg{display:block;width:100%;height:auto}
+#ot93 .head{font-weight:700;font-size:17px;margin:11px 0 4px;line-height:1.5}
+#ot93 .note{font-size:14px;color:#d8e0e7;min-height:42px}
+#ot93 .options{display:grid;gap:7px;margin:12px 0}
+#ot93 button,#ot93 select{font:inherit;letter-spacing:0;color:inherit;background:#1c242c;border:1px solid #37434d;min-height:44px;border-radius:9px;padding:9px 12px;text-align:left;white-space:normal;cursor:pointer}
+#ot93 select{font-size:16px;color:#eef2f4;max-width:100%}
+#ot93 button:hover{background:#293642}
+#ot93 button[aria-pressed="true"]{background:#33201e;border-color:#f5695d}
+#ot93 .options button{display:flex;align-items:center;gap:12px}
+#ot93 .letter{font:700 14px system-ui;color:var(--gold);width:15px}
+#ot93 .cta{background:#bc211c;border-color:transparent;color:#fff;text-align:center;width:100%;font-weight:700;min-height:46px}
+#ot93 .cta:hover{background:#d62a22}
+#ot93 .foot{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid #323a41;margin-top:14px;padding-top:10px}
+#ot93 .minor{background:transparent;border:0;padding:5px;color:var(--mut);font-size:13px}
+#ot93 [hidden]{display:none!important}
+#ot93 .key{font-weight:700;color:var(--gold)}
+@media(max-width:380px){#ot93{padding:14px 11px}#ot93 .team{font-size:15px}#ot93 .board{gap:7px}#ot93 .note{font-size:13px}#ot93 .head{font-size:16px}}
+</style>
+<div class="brand">红魔重启计划　/　补时教学局</div>
+<div class="board"><span class="team">水晶宫</span><strong data-o="score">2 – 1</strong><span class="team">曼联</span></div>
+<div class="bar"><span class="minute" data-o="clock">90+3′</span><span class="micro" data-o="count">角球 · 换人 5 / 5</span></div>
+<div class="pitch" data-o="field"></div>
+<div class="micro">红色圆点为曼联　浅色方块为对手　虚线为跑动路线</div>
+<div aria-live="polite"><div class="head" data-o="head"></div><div class="note" data-o="note"></div></div>
+<div class="options" data-o="choices"></div>
+<button type="button" data-o="next" class="cta">按这条路线开球</button>
+<div class="foot"><label class="micro">防守站位　<select data-o="def"><option value="0">前点密集</option><option value="1">后点双人</option><option value="2">边路封短</option></select></label><button type="button" class="minor" data-o="again">重开本局</button></div>
+</section></div>
+<script>
+(()=>{
+ const root=document.getElementById("ot93"), $=k=>root.querySelector('[data-o="'+k+'"]');
+ const options=[["直找后点的马奎尔","短开给拉什福德再下底","找弧顶的梅努"],["马奎尔立即回撤","继续压上，梅努保护身后","连后腰也送进禁区"]];
+ const look=[
+ ["前点聚了三名防守人。后点有空间，但传球必须越过整条防线。","短开可以把一名防守人拉出禁区，留给第二脚传中的时间会更短。","弧顶有接球角度，射门线路上却站着好几个人。"],
+ ["后点已有人一前一后夹着 5 号。强行起球，第二点会落在哪里？","后点牵制了两名对手，9 号在边线附近能接到短传。","高球盯人很紧，弧顶还能做一次横传，代价是少一个回防人。"],
+ ["边路有人追着 9 号，门前依然有人守着后点。","边路两名防守人都能扑到接球人，丢球后第一道保护很薄。","对手有两人离开中路。37 号可以在弧顶迎球，远射仍有难度。"]];
+ const chances=[["5 号摆脱盯人，头球压进远角。","短传引出了防守人，回传却晚了一步。","远射被人墙挡回，回追者收走第二点。"],["两名防守人合围，头球没有顶正。","9 号带到底线，低平回传给 19 号推射。","弧顶横传被截，最后一脚没能打成。"],["传中过了第一点，后点的争顶出了底线。","对手两人合围，球被带到了另一边。","37 号迎球虚晃，分给空出的 7 号推射。"]];
+ const read=["把 5 号叫回中线，接下来只能靠前锋抢第二点。","留一个高点，37 号堵对方的第一传。中路仍可能出现人数劣势。","禁区里多一个接应点。对手一脚解围，就能绕过中场直接找到 9 号。"];
+ let phase=0,d=0,choice=0,tied=false,palace=2,united=1,finish="",headline="",last=0;
+ function field(){
+ let w=Math.max(260,Math.floor($("field").clientWidth||320)),h=Math.round(w*.53),r=Math.max(8,Math.min(12,w*.027)),X=x=>w*x/100,Y=y=>h*y/100,con="#8eafa0",cream="#ffe091";
+ const line=(x,y,u,v,color,extra="")=>'<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(u)+'" y2="'+Y(v)+'" stroke="'+color+'" '+extra+'/>';
+ const pt=(x,y,lab,ally)=>'<g transform="translate('+X(x)+' '+Y(y)+')">'+(ally?'<circle r="'+r+'" fill="#c52021" stroke="#fff" stroke-width="1.5"/>':'<rect x="'+(-r*.82)+'" y="'+(-r*.82)+'" width="'+(r*1.64)+'" height="'+(r*1.64)+'" rx="3" fill="#cde1e9" stroke="#173848"/>')+'<text y="4" text-anchor="middle" font-size="'+Math.max(11,r+2)+'" font-family="Arial" font-weight="700" fill="'+(ally?'#fff':'#14302f')+'">'+lab+'</text></g>';
+ let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="曼联向上进攻，局部示意。'+(phase===0?options[0][choice]:options[1][choice])+'"><defs><marker id="ot-tp" markerUnits="userSpaceOnUse" orient="auto" markerWidth="10" markerHeight="10" refX="8" refY="5"><path d="M0 1 L9 5 L0 9Z" fill="'+cream+'"/></marker></defs>';
+ s+=line(3,10,97,10,con)+line(3,10,3,100,con)+line(97,10,97,100,con);
+ for(let [l,y] of [[23,56],[37,26],[43,3]])s+=line(l,10,l,y,con)+line(100-l,10,100-l,y,con)+line(l,y,100-l,y,con);
+ s+='<path d="M'+X(39)+' '+Y(56)+'Q'+X(50)+' '+Y(80)+' '+X(61)+' '+Y(56)+'" fill="none" stroke="'+con+'"/>';
+ let opp=[[[62,23],[71,32],[64,45]],[[32,20],[26,35],[63,34]],[[88,28],[75,44],[35,29]]][d].concat([[50,17],[47,38],[56,49],[49,88]]);
+ let us=[[34,44,5],[52,29,19],[66,58,7],[44,68,37],[37,87,23],[64,87,13],[82,43,9],[94,14,8]];
+ if(!tied){
+ let dest=[[31,28],[82,43],[44,68]][choice];
+ s+='<path d="M'+X(92)+' '+Y(14)+' Q'+X(choice===0?61:choice===1?88:70)+' '+Y(choice===0?1:choice===1?30:62)+' '+X(dest[0])+' '+Y(dest[1])+'" stroke="'+cream+'" stroke-width="2.2" fill="none" marker-end="url(#ot-tp)"/>';
+ s+=line(34,43,31,28,"#f9f9ec",'stroke-width="1.6" stroke-dasharray="4 3"');
+ s+='<circle r="'+(r+4)+'" cx="'+X(dest[0])+'" cy="'+Y(dest[1])+'" fill="none" stroke="'+cream+'" stroke-width="1.5"/>';
+ }else{
+ us[7]=[83,66,8]; let arrows=choice===0?[[34,44,27,83]]:choice===1?[[34,44,29,26],[44,68,48,77]]:[[34,44,29,26],[44,68,42,25]];
+ for(let ar of arrows)s+=line(...ar,cream,'stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ot-tp)"');
+ }
+ for(let [x,y] of opp)s+=pt(x,y,y==17?"1":y==88?"9":"","");
+ for(let p of us)s+=pt(...p,true);
+ $("field").innerHTML=s+'</svg>';
+ }
+ function details(){
+ $("note").textContent=phase===0?look[d][choice]:phase===1?read[choice]:finish;
+ [...$("choices").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===choice)));
+ field()
+ }
+ function paint(){
+ $("clock").textContent=phase===0?"90+3′":phase===1?"90+4′":"终场";
+ $("score").textContent=palace+" – "+united;
+ $("count").textContent=["右侧角球 · 普通换人已用完","暂列第 18 · 离开后三还差一球","教学推演 · 非真实赛果"][phase];
+ $("head").textContent=phase===0?"这次角球让谁接？":phase===1?chances[d][last]+"追平了，还压吗？":headline;
+ $("choices").replaceChildren();
+ if(phase<2)options[phase].forEach((s,i)=>{let b=document.createElement("button");b.type="button";b.innerHTML='<span class="letter">'+"ABC"[i]+'</span><span>'+s+'</span>';b.onclick=()=>{choice=i;details()};$("choices").appendChild(b)});
+ $("next").textContent=phase===0?"按这条路线开球":phase===1?"交代最后两分钟":"换一种防守再试";
+ $("def").disabled=phase===1;details()
+ }
+ function start(n){d=n;choice=0;united=1;palace=2;tied=false;phase=0;$("def").value=String(d);paint()}
+ $("again").onclick=()=>start(d);
+ $("def").onchange=()=>start(Number($("def").value));
+ $("next").onclick=()=>{
+ if(phase===2){start((d+1)%3);return}
+ if(phase===0){last=choice;
+ if(choice===d){phase=1;choice=0;united=2;tied=true}
+ else {phase=2;headline="11 分 · 第 19 名";finish=chances[d][choice]+" 这一局没扳平。再试一次，看看防守人把哪条路让了出来。"}
+ }else{
+ phase=2;
+ if(choice===0){finish="5 号赶回去解围。带走一分，但积分榜上还在后三。"}
+ if(choice===1){if(d===1){finish="对手补了后点。37 号拦回解围球，下一脚传中被门将摘走。守住一分。"}else{united=3;finish="37 号截住第一传，球又送回禁区。5 号牵走中卫，19 号推射逆转。多拿的两分把你送出后三。"}}
+ if(choice===2){palace=3;finish="禁区里站了六个人，弧顶却空了。对手解围后直找前锋，刚拿到的一分也没了。"}
+ headline=united>palace?"14 分 · 第 16 名":united===palace?"12 分 · 第 18 名":"11 分 · 第 19 名";
+ }
+ paint()
+ };
+ paint();if(typeof ResizeObserver!=="undefined")new ResizeObserver(field).observe($("field"))
+})();
+</script>
+<footer>非官方球迷项目 · 历史数据与游戏推演分别展示 · 开发原型</footer>
+</body></html>
