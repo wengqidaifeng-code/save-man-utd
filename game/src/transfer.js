@@ -1,0 +1,114 @@
+// OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
+// The site receives no saves. Only the client reads the URL fragment.
+const SITE='https://wengqidaifeng-code.github.io/save-man-utd/';
+const ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const paths=['corner','rescue','C03','P10'],identities=['coach','player','rookie'];
+function checksum(bits){
+  let crc=0x93;
+  for(let i=0;i<52;i++){
+    crc=((crc<<1)&255)^(((crc>>7)^Number(bits&1n))?7:0);
+    bits>>=1n;
+  }
+  return crc;
+}
+function encode(a){
+  const flags=paths.indexOf(a.mode)*64+identities.indexOf(a.role)*16+a.def*4+Number(a.training)*2+Number(a.screen==='result');
+  const moves=a.log.reduce((r,n)=>2*r+n,0);
+  let bits=(BigInt(a.seed)<<20n)+BigInt(flags*4096+a.log.length*256+moves);
+  bits=bits*256n+BigInt(checksum(bits));
+  let code='';
+  for(let i=0;i<12;i++){code=ALPHABET[Number(bits&31n)]+code;bits>>=5n}
+  return code.match(/.{4}/g).join('-');
+}
+function decode(raw){
+  const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  if(str.length!==12)throw Error();
+  let bits=0n;
+  for(const letter of str){
+    const n=ALPHABET.indexOf(letter);if(n===-1)throw Error();
+    bits=32n*bits+BigInt(n);
+  }
+  if(Number(bits&255n)!==checksum(bits>>8n))throw Error();
+  bits>>=8n;
+  const flags=Number((bits>>12n)&255n),len=Number((bits>>8n)&15n);
+  const mode=paths[flags>>6],role=identities[flags>>4&3],training=!!(flags&2),def=flags>>2&3;
+  if(len>8||(mode!=='corner'&&(training||def)))throw Error();
+  let data=Number(bits&255n);
+  const log=[];
+  for(let i=0;i<len;i++){log.unshift(i===len-1?data:data%2);data>>=1}
+  const a={version:VERSION,pack:PACK,seed:Number(bits>>20n),mode,role,training,def,log,screen:flags&1?'result':'match'};
+  const game=replay(a);
+  if(encode(archive(game)).replace(/-/g,'')!==str)throw Error();
+  return game;
+}
+function qrGraphic(url){
+  const qr=qrcode(0,'M');qr.addData(url);qr.make();
+  const n=qr.getModuleCount(),dots=[];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))dots.push(`M${x} ${y}h1v1h-1Z`);
+  return `<svg role="img" aria-label="手机扫码打开游戏" viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect x="-4" y="-4" width="100%" height="100%" fill="white"/><path fill="#111" d="${dots.join('')}"/></svg>`;
+}
+let incoming=null, challenger=null;
+function challengeDialog(){
+  const url=SITE+'#duel='+encode(archive(g));
+  modal('发起角球挑战',`<div class="transfer">
+    <div class="scan">${qrGraphic(url)}</div>
+    <b>90+3′　曼联 1–2 水晶宫</b>
+    <p>让朋友用相同的身份、站位和随机种子试一次。完成两次选择后，才会看到你的路线和比分。</p>
+    ${button('copyDuel','复制挑战链接','red full')}
+    <p class="fine">只分享这次角球，不含其他赛程。对方的结果不会自动发回。</p></div>`);
+  attachCopy('copyDuel',url);
+}
+function transferDialog(k){
+  const items=Object.keys(saved).sort((a,b)=>saved[b].ts-saved[a].ts);
+  const slot=k==='public'?null:k||(['match','result'].includes(screen)?g.mode:items[0]);
+  const a=saved[slot]?.game,code=a?encode(a):'';
+  const url=SITE+(code?'#play='+code:'');
+  modal(a?'换设备玩':'分享游戏',`<div class="transfer">
+    ${a&&items.length>1?`<select aria-label="选择要带走的存档" id="slot">${items.map(i=>`<option value="${i}" ${i===slot?'selected':''}>${MODES[i].name} · ${ROLES[saved[i].game.role]}</option>`).join('')}</select>`:''}
+    <div class="scan">${qrGraphic(url)}</div>
+    <b>${a?`${MODES[slot].name} · ${ROLES[a.role]} · ${a.log.length} 次决定`:'用手机浏览器扫码打开'}</b>
+    ${a?`<div class="passcode">${code}</div>`:''}
+    <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
+    ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
+    ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="20" placeholder="输入 12 位进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <div id="codeError" role="alert"></div></div>`);
+  if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
+  $('#importForm').onsubmit=ev=>{
+    ev.preventDefault();
+    try{previewSave($('#importCode').value)}catch{$('#codeError').textContent='进度码有误，请检查 12 个字母或数字。'}
+  };
+  attachCopy('copyURL',url);
+}
+function attachCopy(id,url){
+  $('#pop [data-act='+id+']').onclick=async ev=>{
+    ev.stopPropagation();const b=ev.currentTarget;
+    try{await navigator.clipboard.writeText(url);b.textContent='已复制'}
+    catch{const el=document.createElement('input');el.readOnly=true;el.value=url;b.replaceWith(el);el.select()}
+  };
+}
+function previewSave(code){
+  const run=decode(code);
+  incoming=run;
+  const m=run.current;
+  modal('接着这一局玩？',`<h4>${MODES[run.mode].name} · ${ROLES[run.role]}</h4>
+    <p>曼联 ${scoreOf(m).join('–')} ${SEASON[m.id].opp}　${run.screen==='result'?'已完场':m.clock[m.actions.length]}</p>
+    <p>${saved[run.mode]?'确认后将替换这台设备上该赛程的进度。':'确认后会在这台设备上保存一份进度。'}两台设备之后各自存档。</p>
+    <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
+}
+function checkLink(){
+  const duel=location.hash.startsWith('#duel=');
+  if(!duel&&!location.hash.startsWith('#play='))return;
+  const raw=location.hash.slice(6);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  try{
+    if(!duel){previewSave(raw);return}
+    const ref=decode(raw);
+    if(ref.mode!=='corner'||ref.screen!=='result')throw Error();
+    incoming=ref;
+    modal('朋友发来一记角球',`<h4>90+3′　曼联 1–2 水晶宫</h4>
+      <p>你是${ROLES[ref.role]}，面对${DEFENCE[ref.def][0]}。做完两次决定，就能对比你和朋友的选择。</p>
+      <p class="fine">挑战不会覆盖你的个人进度。中途退出可从原链接重新开始。</p>
+      <div class="row">${button('close','取消')}${button('acceptDuel','接受挑战','red')}</div>`);
+  }catch{notify('这个进度码无效，原来的存档已保留。')}
+}

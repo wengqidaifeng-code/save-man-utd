@@ -1,0 +1,139 @@
+const locks=new Set();
+let prior=null;
+function render(reset=true){
+  document.body.className=screen+(prefs.fast?' fast':'');
+  main.innerHTML=({home,setup,match,result:report})[screen]();
+  if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
+}
+function modal(title,content){
+  pop.innerHTML=`<div class="dialog-head"><h3>${title}</h3>${icoButton('close','关闭','close')}</div><div class="modal-content">${content}</div>`;
+  if(!pop.open)pop.showModal();
+  pop.scrollTop=0;
+}
+function help(){
+  modal('玩法与设置',`<p><b>先看球场，再下决定</b></p>
+   <p>红色是曼联，向上进攻。第一次点击预览跑位与可能露出的空当，第二次点同一项，或点确认按钮执行。每场做两次决定，战报会列出每脚射门。</p>
+   <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
+   <p>四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
+   <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
+   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
+   <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
+   ${button('device','扫码或输入进度码','full','device')}
+   <p class="fine">球迷独立创作 · Demo 0.3.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。号码为站位示意。</p>`);
+}
+function schedule(){
+  const t=table(g);
+  modal('四场救火',`<p>接手时 12 轮积 8 分。三场联赛目标 4 分，同期基准 3 分。点已结束的场次可回看。</p>
+    ${RUN.map((id,i)=>{
+      const s=SEASON[id],m=games(g)[i];
+      return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i?'进行中':'未开始'}</span></button>`;
+    }).join('')}
+    <p>已结束的联赛拿到 ${t.earned} 分，累计 ${t.pts} 分，净胜球 ${signed(t.gd)}。与同期相比，积分变化 ${signed(t.delta)} 分。</p>
+    <p>${g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
+    <p>体能负荷 · ${['轻','中','重'][g.load]}。${g.screen==='result'?'本场的高强度前插会影响下场。':'上场的高强度前插会影响本场。'}</p>
+    <p class="fine">所有比分曼联在前。缺少全联赛赛果，不推算本线排名。</p>`);
+}
+function shotLog(m=g.current,past=false){
+  const recap=past?`<h4>曼联 ${scoreOf(m).join('–')} ${SEASON[m.id].opp}</h4>`+m.actions.map(a=>`<p><b>${a.minute}　${a.title}</b><br>${a.text}</p>`).join(''):'';
+  modal(past?'比赛回看':'射门记录',recap+`<p>模拟 xG 是每次射门基础进球概率的总和，表示创造了多少得分机会。点球大战单列。</p>
+    <p class="fine">起始比分 ${m.start.join('–')}，只计入此后的射门。</p>`+
+    (m.shots.map(s=>`<div class="fixture log"><span>${s.minute}</span><b>${s.side?SEASON[m.id].opp:'曼联'} · ${s.what}</b><strong class="${s.outcome==='进球'?'gold':''}">${s.outcome}</strong><span>${s.q.toFixed(2)}</span></div>`).join('')||'<p>接管后双方都未能起脚。</p>')+
+    (m.pens?`<p>点球大战 ${m.pens.join('–')}</p>`:'')+(past?button('schedule','返回赛程','full','back'):''));
+}
+function alternatives(){
+  modal('同一站位，另外两条路',`<p>${DEFENCE[g.def][1]}</p>`+ROUTES.map((r,i)=>i===g.log[0]?'':`<h4>${r[teamIndex(g.role)]}</h4><p>${r[4]}。${r[5]}。</p>`).join('')+
+      `<p class="fine">这里只解释取舍。想看实际结果，可以保留原局重试。</p>${button('again','同局重试','red full','retry')}`);
+}
+function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0]%1000000}
+function showGame(){
+  pick=-1;screen=g.screen;
+  if(challenger){render();return}
+  save();render();
+  if(blocked||locks.has(g.mode))notify('当前赛程只能在本页暂存，关闭页面前请留意。');
+}
+function begin(k,r,seed=randomSeed(),training=false,def=0){
+  challenger=null;
+  if(g?.screen==='result')prior=g;
+  g=newGame(k,r,seed,training,def);showGame();
+}
+function askRestart(act){
+  modal('重新开局？',`<p>这会替换这条赛程的本地进度，其他赛程不受影响。</p><div class="row">${button('close','继续保留')}${button(act,'重新开局','red')}</div>`);
+}
+function choosePick(i){
+  if(i===pick){confirmPick();return}
+  pick=i;
+  const y=scrollY;render(false);window.scrollTo(0,y);
+  main.querySelector(`[data-act="pick:${pick}"]`).focus({preventScroll:true});
+  tone(0);
+}
+function confirmPick(){
+  if(pick<0||g.screen!=='match')return;
+  const before=scoreOf(g.current)[0];
+  commit(g,pick);tone(scoreOf(g.current)[0]>before?2:1);showGame();
+}
+function dispatch(act){
+  const [cmd,val]=act.split(':');
+  if(['audio','speed'].includes(cmd)){
+    if(cmd==='audio'){prefs.audio=!prefs.audio;tone(1)}
+    else prefs.fast=!prefs.fast;
+    put(pref,prefs);render(false);
+    if(pop.open)help();else notify(prefs.audio?'音效已开启':'音效已关闭');
+    return;
+  }
+  if(pop.open)pop.close();
+  switch(cmd){
+    case 'back':challenger=null;prior=null;screen='home';render();break;
+    case 'help':help();break;
+    case 'device':transferDialog();break;
+    case 'sharePlain':transferDialog('public');break;
+    case 'challenge':challengeDialog();break;
+    case 'acceptDuel':
+      if(!incoming)break;
+      prior=challenger=incoming;incoming=null;
+      g=newGame('corner',prior.role,prior.seed,prior.training,prior.def);showGame();break;
+    case 'acceptSave':if(incoming){challenger=prior=null;g=incoming;incoming=null;showGame()}break;
+    case 'corner':
+      if(saved.corner?.game.screen==='match'){g=replay(saved.corner.game);showGame()}
+      else begin('corner','coach',93,true);
+      break;
+    case 'choose':challenger=null;mode='rescue';role=saved.rescue?.game.role||'coach';screen='setup';render();break;
+    case 'chooseMode':mode=val;render(false);break;
+    case 'chooseRole':role=val;render(false);break;
+    case 'start':{
+      const old=saved[mode]?.game;
+      if(old&&(old.screen==='match'||mode==='rescue'&&old.log.length<8))askRestart('fresh');
+      else begin(mode,role);
+      break;
+    }
+    case 'fresh':begin(mode,role);break;
+    case 'resume':challenger=prior=null;g=replay(saved[val].game);showGame();break;
+    case 'roles':modal('换个身份开球',Object.keys(ROLES).map((r,i)=>`<button class="resume" data-act="swap:${r}">${ROLES[r]}　${MODES.corner.names[i]}${icon(r===g.role?'check':'go',18)}</button>`).join('')+'<p class="fine">新援按已在场的架空队员处理，不增加换人名额。</p>');break;
+    case 'swap':begin(g.mode,val,g.seed,g.training,g.def);break;
+    case 'defence':modal('对手如何布防？',DEFENCE.map(([label,hint],i)=>`<button class="resume" data-act="formation:${i}">${label}${icon(i===g.def?'check':'go',17)}</button><p class="fine">${hint}</p>`).join(''));break;
+    case 'formation':begin('corner',g.role,g.seed,g.training,+val);break;
+    case 'pick':choosePick(+val);break;
+    case 'commit':confirmPick();break;
+    case 'shots':shotLog();break;
+    case 'past':shotLog(games(g)[+val],true);break;
+    case 'other':alternatives();break;
+    case 'schedule':schedule();break;
+    case 'next':advance(g);showGame();break;
+    case 'again':
+      if(challenger){g=newGame('corner',g.role,g.seed,g.training,g.def);showGame()}
+      else if(g.mode==='rescue'&&g.done.length<3)askRestart('repeat');
+      else begin(g.mode,g.role,g.seed,g.training,g.def);break;
+    case 'repeat':begin(g.mode,g.role,g.seed,g.training,g.def);break;
+    case 'random':begin('corner',g.role,randomSeed(),false,randomSeed()%3);break;
+  }
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-act]');
+  if(b&&!b.disabled)dispatch(b.dataset.act);
+  else if(ev.target===pop){
+    const r=pop.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)pop.close();
+  }
+});
+loadSlots();render();checkLink();
+window.addEventListener('hashchange',checkLink);
+if(unreadable)notify('检测到不兼容存档，原档已保留。');
