@@ -116,10 +116,11 @@ function simulate(g,m,from,to,plan) {
     const minute=from+Math.ceil((n+1)*(to-from)/count);
     const stamp=minute>90?`90+${minute-90}′`:`${minute}′`;
     const slot=from*5+n;
+    const team=m.xi&&clubPower(g,m,minute);
     for(let side=0;side<2;side++){
-      const rnd=k=>roll(m.seed,slot,side*5+k);
+      const rnd=k=>roll(m.seed,slot,side*5+k+(k>4?18:0));
       const prob=side?(late ? .16 : .345)*setup.factor+space:(late ? .61 : .36)/setup.factor+danger;
-      const passed=rnd(0)<prob;
+      const passed=rnd(0)<prob+(team?(side?team.risk:team.up):0);
       const near=rnd(1)+(side?space:danger)*.38;
       const z=near<.31?0:near<.61?1:near<.86?2:3;
       if(side && looks<3){
@@ -130,7 +131,9 @@ function simulate(g,m,from,to,plan) {
       if(passed){
         const [what,q]=zones[z];
         const label=plan && !side && n===0 && m.id==='P15' && from===82?'角球 · '+what:what;
-        shot(m,stamp,side,q,rnd(2),label);
+        const [value,scorer]=team?finishShot(m,team,side,z,rnd):[rnd(2)];
+        const hit=shot(m,stamp,side,q,value,label);
+        if(scorer)hit.scorer=scorer;
       }
     }
   }
@@ -165,6 +168,7 @@ function openMatch(g){
   if(g.mode==='seven'&&BREAKS.indexOf(id)===g.notes.length){
     g.current=m;g.screen='story';return;
   }
+  if(g.club&&clubGate(g,m))return;
   if(isSeries(g)){
     const stop=sets.span?.[0]??60;
     for(let t=0;t<stop;t+=15)simulate(g,m,t,Math.min(t+15,stop),null);
@@ -172,12 +176,14 @@ function openMatch(g){
   if(id==='C03'&&g.role==='rookie')m.subs=1;
   g.current=m;g.screen='match';
 }
-function newGame(mode,role,seed,training=false,def=0){
+function newGame(mode,role,seed,training=false,def=0,enhanced=false){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
   if(mode==='seven')g.notes=[];
+  if(enhanced&&isSeries(g))g.club=initClub(seed);
   openMatch(g);return g;
 }
 function commit(g,index){
+  if(g.screen==='camp'||g.screen==='news')return clubDecision(g,index);
   if(g.screen==='story')return decideOffField(g,index);
   if(g.screen!=='match')throw Error('回合已结束');
   const m=g.current,phase=m.actions.length,option=cardFor(g).options[index];
@@ -188,6 +194,7 @@ function commit(g,index){
   else {
     if(m.id==='C03'&&g.role==='coach'&&!phase&&index===0)m.subs++;
     const span=SEASON[m.id].span??(m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94]);
+    if(m.xi)changePlayers(g,m,index);
     proof=simulate(g,m,span[phase],span[phase+1],option);
     if(g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
       m.subs=4;m.windows=2;
@@ -220,6 +227,7 @@ function commit(g,index){
     if(g.role==='coach'&&m.subs)g.load=Math.max(0,g.load-1);
     g.load=Math.max(0,Math.min(2,g.load));
   }
+  if(g.club)settleClub(g,m);
   g.screen='result';
 }
 function advance(g){
@@ -238,7 +246,7 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
@@ -246,6 +254,20 @@ function replay(a){
     !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
     (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
+  const enhanced=a.orders!==undefined||a.news!==undefined;
+  if(enhanced){
+    if(!isSeries(a)||a.def||a.training||!Array.isArray(a.orders)||a.orders.length>7||!Array.isArray(a.news)||a.news.length>2)throw Error('存档格式异常');
+    const run=newGame(a.mode,a.role,a.seed,false,0,true);
+    let i=0,j=0,k=0;
+    while(i<a.log.length||j<a.orders.length||k<a.news.length||run.screen==='result'&&a.screen!=='result'){
+      if(run.screen==='result'){advance(run);continue}
+      if(run.screen==='camp')commit(run,a.orders[j++]);
+      else if(run.screen==='news')commit(run,a.news[k++]);
+      else {if(![0,1].includes(a.log[i]))throw Error('无效动作');commit(run,a.log[i++])}
+    }
+    if(run.screen!==a.screen)throw Error('对局不匹配');
+    return run;
+  }
   const g=newGame(a.mode,a.role,a.seed,a.training,a.def);
   for(const pick of a.log){
     if(!Number.isInteger(pick))throw Error('动作编号无效');

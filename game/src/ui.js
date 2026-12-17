@@ -17,9 +17,7 @@ const glyphs={
   chart:'<path d="M4 20h16M6 16v-4m6 4V5m6 11V9"/>'
 };
 function icon(name,size=21){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`}
-const mark=`<svg class="crest" viewBox="0 0 48 54" fill="currentColor" aria-hidden="true">
-<path d="M2 5 24 0l22 5v22c-1 11-10 21-22 27C12 48 3 38 2 27z"/>
-<path fill="#141314" d="m24 6 6 12-4-1v9l8-4V16l-3 1 7-8v16l-12 7v11l-2 3-2-3V32l-12-7V9l7 8-3-1v6l8 4v-9l-4 1z"/></svg>`;
+const mark=`<img class="crest" src="${BADGE}" alt="曼联队徽">`;
 const key='ot-survival:'+PACK+':',pref='ot-survival:prefs';
 let blocked=false,unreadable=false,saved={},prefs={audio:false,fast:matchMedia('(prefers-reduced-motion: reduce)').matches};
 let g=null,screen='home',pick=-1,mode='rescue',role='coach',ctx,toastTimer;
@@ -76,9 +74,9 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管　/　救火与残局','book')}</div>
+    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管　/　救火与残局','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
-  <footer><span>独立球迷作品　·　非官方模拟</span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
+  <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
 function chip(act,text,active){return `<button class="chip ${active?'chosen':''}" data-act="${act}" aria-pressed="${active}">${text}</button>`}
 function setup(){
@@ -129,7 +127,7 @@ function match(){
       <div class="legend"><span><i></i>曼联</span><span><i></i>对手</span><span class="line">跑位 / 传球</span><span class="ring">空当</span></div>
     </article>
     <article class="decision pane">
-      <div class="subhead">${roleBadge()}<small>决定 ${last?2:1} / 2</small></div>
+      <div class="subhead">${roleBadge()}<small>${m.xi?PRESS[m.press]+' · '+DRILLS[m.drill]+'课　':''}决定 ${last?2:1} / 2</small></div>
       ${last?`<div class="receipt"><b>${last.title}</b>　${last.text}</div>`:''}
       <h2>${c.title}</h2><p>${c.body}</p>
       <div class="options">${c.options.map((o,i)=>`<button class="option" data-act="pick:${i}" aria-pressed="${i===pick}"><span>${'ABC'[i]}</span><div><b>${o.title}</b><small>${o.gain}</small></div>${icon(i===pick?'check':'go',17)}</button>`).join('')}</div>
@@ -186,7 +184,7 @@ function report(){
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${comparison(m)}
+      ${comparison(m)}${m.ratings?playerReport(m):''}
       ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>

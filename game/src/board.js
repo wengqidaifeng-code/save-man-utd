@@ -19,6 +19,10 @@ function pitch(g,opt) {
   const start=g.role==='rookie'&&kick?[303,232]:[bx,by];
   const seats=[[158,106,5],[230,119,9],[344,75,11],[424,135,16],[279,184,37],[182,259,6],[369,245,4],
                [kick?504:277,kick?51:231,8]];
+  if(m.xi){
+    const xi=onPitch(m,SEASON[m.id].span?.[m.actions.length]??(first?60:82));
+    seats.forEach((v,i)=>v[2]=xi[[2,8,9,10,6,3,5,7][i]]);
+  }
   const arc=kick&&zone==='far'?`Q 326 -12 ${x} ${y}`:`Q ${(start[0]+x)/2+16} ${(start[1]+y)/2-18} ${x} ${y}`;
   function marker(a,b,no,side){
     return `<g transform="translate(${a} ${b})"><circle cy="3" r="13" fill="#061c1c" opacity=".5"/><circle r="${side?10:13}" stroke="${side?'#d0e4f9':'#fff5e9'}" stroke-width="2" fill="${side?'#30486e':'#db2230'}"/>${side?'<path d="M-4 0H4" stroke="#dceaf8" stroke-width="2.5"/>':`<text y="4.6" text-anchor="middle" fill="white" font-family="Arial" font-size="13" font-weight="900">${no}</text>`}</g>`;

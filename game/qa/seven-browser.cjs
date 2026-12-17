@@ -35,12 +35,16 @@ const errors=[];
        }
        await click('pick:'+(i%2));await click('commit');
      }
-     assert.match(await p.locator('.game-meta').innerText(),new RegExp(`第 ${i+1} / 7 场`));
+     if(i===3||i===4){await verify();await click('reply:'+(i%3))}
+    await verify();
+    if(i===0&&role==='coach'){await click('profile:4');await click('subin:5:2')}
+    await click('plan:0:'+(i%3));await click('plan:1:'+((i+1)%3));await click('kickoff');
+    assert.match(await p.locator('.game-meta').innerText(),new RegExp(`第 ${i+1} / 7 场`));
      await verify();if(i===0||i===1)await snap('match'+i);
      await click('pick:'+(i%2));await click('commit');await verify();
      if(i===2)await snap('window');
      await click('pick:1');await click('commit');await verify();
-     if(i===1)await snap('europe');
+     await click('ratings');await click('close');if(i===1)await snap('europe');
      if(i<6)await click('next');
    }
    await snap('final');
@@ -50,7 +54,7 @@ const errors=[];
    await click('past:0');assert.match(await p.locator('#pop').innerText(),/利物浦/);await click('close');
    const last=await p.evaluate(()=>JSON.stringify(g));
    await click('device');const code=await p.locator('.passcode').innerText();
-   assert.match(code,/^S.{4}-.{5}-.{4}$/);await click('close');await click('back');
+   assert.match(code,/^R[A-Z0-9]{115}$/);await click('close');await click('back');
    await click('sharePlain');await p.locator('#importCode').fill(code);await p.locator('#importForm button').click();await click('acceptSave');
    assert.equal(await p.evaluate(()=>JSON.stringify(g)),last);
    await click('again');assert.equal(await p.locator('.meeting').count(),1);
