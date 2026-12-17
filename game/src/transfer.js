@@ -3,15 +3,25 @@
 const SITE='https://wengqidaifeng-code.github.io/save-man-utd/';
 const ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const paths=['corner','rescue','C03','P10'],identities=['coach','player','rookie'];
-function checksum(bits){
+function checksum(bits,width=52){
   let crc=0x93;
-  for(let i=0;i<52;i++){
+  for(let i=0;i<width;i++){
     crc=((crc<<1)&255)^(((crc>>7)^Number(bits&1n))?7:0);
     bits>>=1n;
   }
   return crc;
 }
 function encode(a){
+  // 七场线的 17 项二选一操作用最高位的 1 标记长度，旧 12 位码按原格式读取。
+  if(a.mode==='seven'){
+    const moves=a.log.reduce((r,n)=>r*2+n,1);
+    const flags=identities.indexOf(a.role)*4+['match','story','result'].indexOf(a.screen);
+    let bits=(BigInt(a.seed)<<22n)+BigInt(flags*262144+moves);
+    bits=bits*256n+BigInt(checksum(bits,54));
+    let code='';
+    for(let i=0;i<13;i++){code=ALPHABET[Number(bits&31n)]+code;bits>>=5n}
+    return 'S'+code.slice(0,4)+'-'+code.slice(4,9)+'-'+code.slice(9);
+  }
   const flags=paths.indexOf(a.mode)*64+identities.indexOf(a.role)*16+a.def*4+Number(a.training)*2+Number(a.screen==='result');
   const moves=a.log.reduce((r,n)=>2*r+n,0);
   let bits=(BigInt(a.seed)<<20n)+BigInt(flags*4096+a.log.length*256+moves);
@@ -22,6 +32,20 @@ function encode(a){
 }
 function decode(raw){
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  if(str.length===14&&str[0]==='S'){
+    let n=0n;
+    for(const ch of str.slice(1)){
+      const v=ALPHABET.indexOf(ch);if(v<0)throw Error();
+      n=n*32n+BigInt(v);
+    }
+    const bits=n>>8n;
+    if(checksum(bits,54)!==Number(n&255n))throw Error();
+    const flags=Number((bits>>18n)&15n),log=[];
+    let history=Number(bits&262143n);if(!history)throw Error();
+    while(history>1){log.unshift(history&1);history>>=1}
+    return replay({version:VERSION,pack:PACK,mode:'seven',role:identities[flags>>2],
+      screen:['match','story','result'][flags&3],seed:Number(bits>>22n),log,def:0,training:false});
+  }
   if(str.length!==12)throw Error();
   let bits=0n;
   for(const letter of str){
@@ -71,12 +95,12 @@ function transferDialog(k){
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="20" placeholder="输入 12 位进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="20" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
     ev.preventDefault();
-    try{previewSave($('#importCode').value)}catch{$('#codeError').textContent='进度码有误，请检查 12 个字母或数字。'}
+    try{previewSave($('#importCode').value)}catch{$('#codeError').textContent='进度码有误，请检查字母和数字。'}
   };
   attachCopy('copyURL',url);
 }
@@ -92,7 +116,7 @@ function previewSave(code){
   incoming=run;
   const m=run.current;
   modal('接着这一局玩？',`<h4>${MODES[run.mode].name} · ${ROLES[run.role]}</h4>
-    <p>曼联 ${scoreOf(m).join('–')} ${SEASON[m.id].opp}　${run.screen==='result'?'已完场':m.clock[m.actions.length]}</p>
+    <p>${run.screen==='story'?meeting(run).name:'曼联 '+scoreOf(m).join('–')+' '+SEASON[m.id].opp+'　'+(run.screen==='result'?'已完场':m.clock[m.actions.length])}</p>
     <p>${saved[run.mode]?'确认后将替换这台设备上该赛程的进度。':'确认后会在这台设备上保存一份进度。'}两台设备之后各自存档。</p>
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }

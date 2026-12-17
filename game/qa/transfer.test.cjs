@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
 const url=process.argv[2]||'http://127.0.0.1:49273/';
-const src=['season','cards','engine','transfer'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
+const src=['season','cards','campaign','engine','transfer'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
 const {newGame,encode,decode,commit,advance,archive,cardFor}=new Function(src+';return {newGame,encode,decode,commit,advance,archive,cardFor}')();
 let count=0;
 function walk(g){

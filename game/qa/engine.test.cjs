@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const sources = ['season', 'cards', 'engine'].map(name =>
+const sources = ['season', 'cards', 'campaign', 'engine'].map(name =>
   fs.readFileSync(path.join(__dirname, '../src', name + '.js'), 'utf8')).join('\n');
 const { CARDS, SEASON, RUN, ROLES, CORNER, VERSION, PACK, newGame, commit, advance, archive,
   replay, scoreOf, totals, table, cardFor, games, points } = Function('"use strict";\n' + sources +

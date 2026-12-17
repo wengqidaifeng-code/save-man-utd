@@ -1,6 +1,9 @@
 // 比分始终以本队在前存储。原稿的基准数据和模拟局势分开。
 const PACK='ot26-xmas.1', VERSION='0.1.0';
 const SEASON = Object.freeze({
+  P11: {date:'11.22',comp:'英超',home:false,opp:'利物浦',base:[0,4],clock:['15′','67′'],span:[15,67,96],factor:1.28,weak:'control',clue:'两名边锋向内封线，转到弱侧能绕开第一道逼抢。'},
+  U05: {date:'11.25',comp:'欧冠',home:false,opp:'葡萄牙体育',base:[2,2],clock:['中场','70′'],span:[45,70,94],factor:1.09,weak:'cover',clue:'对手把两翼拉得很开，只追着球跑会拖垮中场。'},
+  P12: {date:'11.28',comp:'英超',home:true,opp:'布伦特福德',base:[0,4],clock:['32′','74′'],span:[32,74,95],factor:1.04,weak:'cover',clue:'第一下争顶不是终点，第二个人正从远端插进来。'},
   C03: {date:'09.16',comp:'联赛杯',home:true,opp:'布莱顿',base:[2,3],start:[2,1],clock:['中场','70′'],factor:1.02,weak:'cover',clue:'对手连续冲击后点，跟住第二人能减少近门机会。'},
   P10: {date:'11.08',comp:'英超',home:true,opp:'阿斯顿维拉',base:[4,4],start:[2,4],clock:['90′','90+4′'],factor:1.05,weak:'attack',clue:'对手已经收回禁区，中卫身前只剩一层防守。'},
   P13: {date:'12.02',comp:'英超',home:false,opp:'纽卡斯尔联',base:[1,2],factor:1.14,weak:'control',clue:'两名前锋扑向持球人，绕过第一线就有空间。'},
@@ -9,8 +12,13 @@ const SEASON = Object.freeze({
   P15: {date:'12.13',comp:'英超',home:false,opp:'水晶宫',base:[1,2],factor:.93,weak:'control',clue:'第一点盯得很死，弧顶却常常没有人。'}
 });
 const RUN=['P13','P14','U06','P15'];
+const NOVEMBER=['P11','U05','P12',...RUN];
+const isSeries=g=>g.mode==='rescue'||g.mode==='seven';
+const fixtures=g=>g.mode==='seven'?NOVEMBER:RUN;
+const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&a.log.length<(a.mode==='seven'?17:8)));
 const ROLES={coach:'主帅',player:'现役',rookie:'新援'};
 const MODES={
+  seven:{name:'七场接管',tag:'11.18 换帅日',intro:'10 轮 8 分，排在第 18。四天后去安菲尔德，接着飞里斯本。圣诞前的五轮英超，你能拿到 6 分吗？',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['决定谁轮休、谁顶上。两场欧冠单独记账，别把联赛的腿跑空。','带队破压，决定什么时候交出球权。队友会记住你在更衣室说过的话。','争取站稳中场。两场欧冠没有报名，从看台找出下场能用的线索。']},
   corner:{name:'先救这一球',tag:'补时角球',names:['场边主帅','B 费 · 主罚者','青训中场 · 架空']},
   rescue:{name:'四场救火',tag:'11.29 接管',intro:'12 轮仅积 8 分。接下来的三场英超要拿到 4 分，中间还夹着一场欧冠。',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['两场内给新人 30 分钟，别让更衣室失望。','从中场组织进攻，决定自己的接应与跑位。','争取站稳中场。欧冠未报名，只能从看台传递观察。']},
   C03:{name:'布莱顿半场',tag:'09.16 联赛杯',intro:'连进两球后，半场哨前被追回一个。带着 2–1 回到更衣室，下半场该怎么守？',names:['场边主帅','莱西 · 边锋','替补边锋 · 架空'],tasks:['决定中场是否换人。打平直接进入点球大战。','跟着边卫回到底线，还是提前转身准备反击？','下半场换上，先让教练看到你能保护后点。']},

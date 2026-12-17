@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 process.chdir(__dirname);
 const read=x=>fs.readFileSync(x,'utf8');
 const cover=fs.readFileSync('assets/cover.webp');
-const script=read('assets/qrcode.js')+'\n'+['season','cards','engine','board','ui','transfer','control'].map(name=>read(`src/${name}.js`)).join('\n');
+const script=read('assets/qrcode.js')+'\n'+['season','cards','campaign','engine','board','ui','transfer','control'].map(name=>read(`src/${name}.js`)).join('\n');
 new Function(script);
 const html=read('src/shell.html')
   .replace('/*STYLES*/',()=>read('src/game.css'))

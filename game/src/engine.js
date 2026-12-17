@@ -48,7 +48,9 @@ function cornerCard(g,m){
 }
 function cardFor(g){
   const m=g.current;
-  return g.mode==='corner'?cornerCard(g,m):CARDS[m.id][g.role][m.actions.length];
+  if(g.mode==='corner')return cornerCard(g,m);
+  const card=CARDS[m.id][g.role][m.actions.length];
+  return g.mode==='seven'?liveCard(g,m,card):card;
 }
 function playCorner(g,m,index){
   const phase=m.actions.length, line=(phase?FOLLOW:ROUTES)[index];
@@ -73,7 +75,15 @@ function playCorner(g,m,index){
   return {text,success};
 }
 function applyPlan(g,m,index){
-  if(m.actions.length || g.mode!=='rescue')return '';
+  if(!isSeries(g))return '';
+  if(g.mode==='seven'&&g.role==='coach'){
+    if(m.id==='U05'&&!m.actions.length&&index===0)m.subs=2;
+    if(m.id==='P12'&&m.actions.length){
+      if(m.subs>=5||m.windows>=3)throw Error('换人机会已用完');
+      m.subs++;m.windows++;
+    }
+  }
+  if(m.actions.length)return '';
   if(m.id==='P13'||m.id==='P14'){
     if(g.role==='coach'){
       if(index===0) {
@@ -87,15 +97,16 @@ function applyPlan(g,m,index){
 }
 function simulate(g,m,from,to,plan) {
   const setup=SEASON[m.id], late=m.id==='P10', style=plan?.style;
-  const observer=m.id==='U06'&&g.role==='rookie';
+  const observer=setup.comp==='欧冠'&&g.role==='rookie';
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
   const fit=style===setup.weak ? .087 : 0;
-  const carries=g.mode==='rescue' && m.id!=='P13';
+  const carries=g.mode==='seven'||(g.mode==='rescue' && m.id!=='P13');
   const debt=carries?g.load*.022:0;
   const accord=g.role==='coach'&&['U06','P15'].includes(m.id)?(g.promise>=30 ? .022 : -.022):0;
-  const danger=(forward+fit)*influence-debt+accord;
-  const space=(exposure-fit)*influence+debt;
+  const [up,risk]=g.mode==='seven'?tactics(g,m,plan):[0,0];
+  const danger=(forward+fit)*influence-debt+accord+up;
+  const space=(exposure-fit)*influence+debt+risk;
   const before=m.shots.length;
   let stops=0,free=0,looks=0;
   // 一小段内有多组相互独立的球权。推进判定在前，位置产生质量，最后才判射门结果。
@@ -147,22 +158,27 @@ function assignment(g,style){
   return tasks[style][teamIndex(g.role)];
 }
 function openMatch(g){
-  const id=g.mode==='rescue'?RUN[g.done.length]:g.mode==='corner'?'P15':g.mode;
+  const id=isSeries(g)?fixtures(g)[g.done.length]:g.mode==='corner'?'P15':g.mode;
   const sets=SEASON[id], corner=g.mode==='corner';
   const m={id,seed:(g.seed+g.done.length*2047)>>>0,start:corner?[1,2]:(sets.start||[0,0]),
     shots:[],actions:[],subs:corner?5:0,windows:0,clock:corner?['90+3′','90+6′']:(sets.clock||['60′','82′'])};
-  if(g.mode==='rescue'){
-    // 前四个 15 分钟阶段托管。第五阶段在决定后进行，第六阶段在 82′ 切开。
-    for(let t=0;t<60;t+=15)simulate(g,m,t,t+15,null);
+  if(g.mode==='seven'&&BREAKS.indexOf(id)===g.notes.length){
+    g.current=m;g.screen='story';return;
+  }
+  if(isSeries(g)){
+    const stop=sets.span?.[0]??60;
+    for(let t=0;t<stop;t+=15)simulate(g,m,t,Math.min(t+15,stop),null);
   }
   if(id==='C03'&&g.role==='rookie')m.subs=1;
   g.current=m;g.screen='match';
 }
 function newGame(mode,role,seed,training=false,def=0){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
+  if(mode==='seven')g.notes=[];
   openMatch(g);return g;
 }
 function commit(g,index){
+  if(g.screen==='story')return decideOffField(g,index);
   if(g.screen!=='match')throw Error('回合已结束');
   const m=g.current,phase=m.actions.length,option=cardFor(g).options[index];
   if(!option)throw Error('无效动作');
@@ -171,8 +187,18 @@ function commit(g,index){
   if(g.mode==='corner')proof=playCorner(g,m,index);
   else {
     if(m.id==='C03'&&g.role==='coach'&&!phase&&index===0)m.subs++;
-    const span=m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94];
+    const span=SEASON[m.id].span??(m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94]);
     proof=simulate(g,m,span[phase],span[phase+1],option);
+    if(g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
+      m.subs=4;m.windows=2;
+      proof.text+=' 55′ 和 66′ 各换两人，只剩一窗。';
+    }
+    if(g.mode==='seven'&&m.id==='P12'&&g.role==='rookie'&&!phase&&g.done[1].actions[0].index!==index)
+      proof.text+=' 用上了里斯本的观察笔记。';
+    if(g.mode==='seven'&&m.id==='P15'&&phase){
+      const trained=tactics(g,m,option)[0]>0;
+      proof.text+=(trained?' 用上了':' 放弃了')+g.notes[2].name+'的演练。';
+    }
     if(extra)proof.text=extra+' '+proof.text;
   }
   m.actions.push({index,title:option.title,zone:option.zone,style:option.style||'',risk:option.risk,minute:m.clock[phase],before:start,after:scoreOf(m),...proof});
@@ -182,22 +208,28 @@ function commit(g,index){
   const [us,them]=scoreOf(m);
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
-  if(g.mode==='rescue'){
-    if(g.role==='coach'&&m.subs)g.promise+=8;
+  if(isSeries(g)){
+    if(g.role==='coach'&&m.subs&&['P13','P14'].includes(m.id))g.promise+=8;
     g.load=m.actions.filter(a=>a.style==='attack').length;
-    if(m.id==='U06'&&g.role==='rookie')g.load=0;
+    if(g.mode==='seven'){
+      if(g.done.length<3&&g.notes[0].k===0)g.load++;
+      if(m.id==='U05'&&g.role==='coach'&&!m.subs)g.load++;
+      if(['P13','P14'].includes(m.id)&&g.notes[1].k===0)g.load--;
+    }
+    if(SEASON[m.id].comp==='欧冠'&&g.role==='rookie')g.load=0;
     if(g.role==='coach'&&m.subs)g.load=Math.max(0,g.load-1);
+    g.load=Math.max(0,Math.min(2,g.load));
   }
   g.screen='result';
 }
 function advance(g){
-  if(g.mode!=='rescue'||g.screen!=='result'||g.done.length>=RUN.length-1)throw Error('没有下一场');
+  if(!isSeries(g)||g.screen!=='result'||g.done.length>=fixtures(g).length-1)throw Error('没有下一场');
   g.done.push(g.current);openMatch(g);
 }
 function games(g){return g.screen==='result'?[...g.done,g.current]:g.done}
 function table(g){
   const list=games(g).filter(m=>SEASON[m.id].comp==='英超');
-  let earned=0,base=0,gd=-13;
+  let earned=0,base=0,gd=g.mode==='seven'?-5:-13;
   for(const m of list){
     const score=scoreOf(m);earned+=points(score);base+=points(SEASON[m.id].base);gd+=score[0]-score[1];
   }
@@ -211,7 +243,8 @@ function archive(g) {
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
     !Object.hasOwn(MODES,a.mode)||!Object.hasOwn(ROLES,a.role)||
-    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>8||
+    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
+    (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
   const g=newGame(a.mode,a.role,a.seed,a.training,a.def);
   for(const pick of a.log){
@@ -219,7 +252,7 @@ function replay(a){
     if(g.screen==='result')advance(g);
     commit(g,pick);
   }
-  if(g.screen==='result'&&a.screen==='match')advance(g);
+  if(g.screen==='result'&&a.screen!=='result')advance(g);
   if(g.screen!==a.screen)throw Error('局势异常');
   return g;
 }

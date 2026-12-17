@@ -271,3 +271,41 @@ section.home{min-height:calc(100svh - env(safe-area-inset-top))}
  .field{position:sticky;top:0}.decision{padding:12px}
  .game-meta{font-size:12px}.score b{font-size:14px}.score strong{font-size:29px}.score{gap:8px}
 }
+
+.switch.tracks{grid-template-columns:1fr 1fr}
+.quote{margin:5px 6% 10px;padding:11px 14px;color:#ecd5ac;background:#ffd48c0d;border-left:2px solid #d6bb89;font-size:14px;line-height:1.6}
+.tracks .chip{min-height:46px}
+body.interlude:after{background:linear-gradient(90deg,#0a0c10bf,#0c1012cf 60%,#0e1116ac)}
+.meeting{width:min(1080px,92vw);margin:clamp(12px,5vh,70px) auto;display:grid;grid-template-columns:.87fr 1fr;gap:5vw;align-items:center;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+.chapter{padding:0 10px;text-shadow:0 3px 20px #000}
+.kicker{font-size:16px;font-weight:700;letter-spacing:2px}
+.big-date{font:900 clamp(56px,7.7vw,116px)/1.25 Arial;letter-spacing:-.06em;transform:skew(-8deg);color:var(--paper)}
+.at{font-size:22px;font-weight:700}
+.brief{color:#e5e5e4;margin:25px 0 30px;font-size:16px}
+.brief b{color:var(--gold);font:900 24px Arial}
+.next-games{display:flex;gap:10px}
+.next-games span{font-size:14px;padding:10px 10px 11px;color:#d6d6d6;flex:1;border-top:3px solid #d32d3e;background:#17191cdb}
+.next-games b{display:block;font-size:16px;color:white;margin:7px 0}
+.meeting .subhead strong{color:var(--gold);font-size:14px}
+.meeting h2{font-size:clamp(24px,2.2vw,34px)}
+.meeting .voice{color:#f4e2bd;border-left:3px solid #d5ac68;padding:3px 0 3px 14px;margin-top:16px}
+.meeting .option{padding-block:14px}
+.meeting .btn{margin-top:20px}
+.season-strip{display:flex;align-items:center;padding:16px 5% 0;justify-content:space-between;gap:3px;width:100%}
+.season-strip span{display:block;font-size:12px;background:#ffffff08;padding:6px 1px;flex:1;border-radius:4px}
+.season-strip b{font:700 17px/1.6 Arial;display:block;color:white}
+.outcome-3{color:#91e9ba}.outcome-0{color:#ffa39a}.outcome-1{color:#e6c58b}
+@media(max-width:850px){
+  .meeting{display:block;width:min(95vw,540px);margin:8px auto}
+  .chapter{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;margin:0 auto 10px}
+  .kicker{display:none}.big-date{grid-row:span 2;font-size:clamp(30px,9.8vw,46px)}
+  .at{font-size:16px}.brief{font-size:13px;margin:0}.brief b{font-size:16px}
+  .next-games,.chapter .text-button{grid-column:1/-1}
+  .next-games{margin-top:10px;gap:6px}.next-games span{padding:5px 6px;font-size:12px}
+  .next-games small{font-size:12px}.next-games b{font-size:14px;margin:1px 0}
+  .chapter .text-button{margin-bottom:-6px}.meeting .option{padding:10px}.meeting .option small{line-height:1.45}
+  .meeting .voice,.meeting .btn{margin-top:12px}.meeting .decision p{line-height:1.55}
+  .meeting .decision{padding:16px}.meeting .decision h2{font-size:23px}
+  .season-strip{padding:12px 10px 0}
+}
+@media(max-width:360px){.at{font-size:14px}.brief{font-size:12px}.next-games small{font-size:11px}.next-games b{font-size:13px}.next-games span{padding-inline:3px}.meeting .decision p{font-size:15px}}

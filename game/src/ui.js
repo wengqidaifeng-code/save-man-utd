@@ -69,26 +69,26 @@ function head(label){
 function button(act,text,style='',sym=''){return `<button class="btn ${style}" data-act="${act}">${sym?icon(sym,18):''}${text}</button>`}
 function heroEntry(k,title,desc,ico){
   const a=saved[k]?.game;
-  const active=a&&(a.screen==='match'||(k==='rescue'&&a.log.length<8));
+  const active=unfinished(a);
   return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
 }
 function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry('rescue','接过这支曼联','四场救火　/　经典残局','book')}</div>
+    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管　/　救火与残局','book')}</div>
   </div>
   <footer><span>独立球迷作品　·　非官方模拟</span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
 function chip(act,text,active){return `<button class="chip ${active?'chosen':''}" data-act="${act}" aria-pressed="${active}">${text}</button>`}
 function setup(){
   const card=MODES[mode],i=teamIndex(role);
-  const a=saved[mode]?.game,canResume=a&&(a.screen==='match'||(mode==='rescue'&&a.log.length<8));
+  const a=saved[mode]?.game,canResume=unfinished(a);
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
-    <div class="switch">${['rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
-    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
-    <h2>${mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
+    <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
+    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
+    <h2>${mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
     <p>${card.intro}</p></div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
@@ -99,6 +99,7 @@ function setup(){
 }
 function coachText(){
   const m=g.current,s=SEASON[m.id];
+  if(g.mode==='seven')return seasonSignal(g);
   if(g.mode==='corner')return m.actions.length?'普通换人已用完，只能调整场上站位。':`已用完 5 个换人名额　·　${DEFENCE[g.def][0]}`;
   if(g.mode==='C03')return `曼联半场换人 ${m.subs}/5　·　已用窗口 ${m.windows}/3`;
   if(g.mode==='P10')return '补时共 8 分钟　·　模拟残局';
@@ -110,7 +111,7 @@ function coachText(){
 function scoreboard(result=false){
   const m=g.current,s=SEASON[m.id],score=scoreOf(m);
   return `<div class="scoreboard">
-    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':m.clock[m.actions.length]}</strong><span>${g.mode==='rescue'?`第 ${g.done.length+1} / 4 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
+    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
     <div class="score"><b><i></i>曼联</b><strong>${score[0]} <em>–</em> ${score[1]}</strong><b>${s.opp}<i></i></b></div>
     ${result?'':`<div class="signal">${coachText()}</div>`}
   </div>`;
@@ -137,7 +138,7 @@ function match(){
       ${opt?.style?`<small class="objective">本次目标　${assignment(g,opt.style)}</small>`:''}
     </article>
     <div class="analysis-line">${g.mode==='corner'?`<span>塞尔赫斯特公园　·　81′ 姆贝乌莫扳回一球</span>${challenger?'好友挑战':!last?`<button data-act="defence">调整防守站位 ${icon('go',14)}</button>`:''}`:
-      `<span>助教观察　${SEASON[m.id].clue}</span>${g.mode==='rescue'?`<button data-act="schedule">赛程与负荷 ${icon('go',14)}</button>`:''}`}</div>
+      `<span>助教观察　${SEASON[m.id].clue}</span>${isSeries(g)?`<button data-act="schedule">赛程与负荷 ${icon('go',14)}</button>`:''}`}</div>
   </section>`;
 }
 function jumpResult(m){
@@ -152,6 +153,7 @@ function jumpResult(m){
   if(g.mode==='C03')return [m.nextCup?'守住了杯赛席位':'联赛杯止步第三轮',
     `${m.pens?'点球大战 '+m.pens.join('–')+'。':''}${m.nextCup?'晋级签位为 10.28 客战曼城，三天后还要踢切尔西。':'没有下一轮，空出一天训练。'}本局到此结束。`,'赛季对照 · 布莱顿在第 65 和 69 分钟各入一球，曼联 2–3 出局。'];
   if(g.mode==='P10')return [win?'从两球落后到逆转':level?'追平了，补时还没白等':'终场前没能追回来',`赛季对照 · 双方战成 4–4。你的结果让这轮联赛积分变化 ${signed(points(score)-1)} 分。`,'只统计接手后的补时阶段。'];
+  if(g.mode==='seven')return seasonRecap(g);
   const t=table(g),final=m.id==='P15',pass=t.earned>=4;
   const title=final?(pass?'救火成功':'未达目标，等待复审'):win?'拿下这一场':level?'终场握手言和':'没能守住这一场';
   const detail=final?`三场英超拿到 ${t.earned} 分，目标 4 分。联赛累计 ${t.pts} 分，净胜球 ${signed(t.gd)}，较同期${t.delta===0?'积分持平':`积分 ${signed(t.delta)}`}。`:
@@ -180,23 +182,62 @@ function comparison(m){
 function report(){
   const m=g.current,[title,detail,personal]=jumpResult(m);
   const totalsBySide=[totals(m,0),totals(m,1)];
-  const more=g.mode==='rescue'&&m.id!=='P15';
+  const more=isSeries(g)&&m.id!=='P15';
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
-      <div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
+      ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
       ${comparison(m)}
+      ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
-      <button class="text-button" data-act="shots">${g.mode==='rescue'?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
+      <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
     </article>
     <article class="pane recap">
       <div class="subhead">${roleBadge()}<small>${g.training?'固定教学':'模拟局'} #${g.seed}</small></div>
       ${m.actions.map(a=>`<div class="step"><b><span>${a.minute}</span>${a.title}<em>${a.after.join('–')}</em></b><p>${a.text}</p>${a.job?`<small class="task">${a.job}　${a.success?'✓ 达标':'未达标'}</small>`:''}<small>代价　${a.risk}</small></div>`).join('')}
-      ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:g.mode==='rescue'?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
+      ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:isSeries(g)?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
       <div class="result-commands">
         ${g.mode==='corner'?button('challenge','发给朋友挑战','full'):''}
-        ${more?button('next','下一场 · '+SEASON[RUN[g.done.length+1]].opp,'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
+        ${more?button('next',nextLabel(),'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
         <div class="row">${button('again',more?'从首场重来':'同局重试','','retry')}${g.mode==='corner'&&!challenger?button('random','自由重赛'):button('back','主菜单')}</div>
       </div>
     </article>
   </section>`;
+}
+
+function preferredSeries(){
+  return ['seven','rescue'].filter(k=>unfinished(saved[k]?.game)).sort((a,b)=>saved[b].ts-saved[a].ts)[0]||'seven';
+}
+function nextLabel(){
+  const id=fixtures(g)[g.done.length+1];
+  if(g.mode==='seven'&&BREAKS.includes(id))return id==='P13'?'11.29 · 走进录像室':'12.09 · 定位球会议';
+  return '下一场 · '+SEASON[id].opp;
+}
+function storyView(){
+  const scene=meeting(g),t=table(g),start=g.done.length;
+  const upcoming=NOVEMBER.slice(start,start===6?7:start+3);
+  return `${head('七场接管')}<section class="meeting">
+    <div class="chapter">
+      <span class="kicker">2026/27　·　${ROLES[g.role]}手记</span>
+      <div class="big-date">${scene.date.replace('.',' / ')}</div>
+      <div class="at">${scene.place}</div>
+      <div class="brief">${10+g.done.filter(m=>SEASON[m.id].comp==='英超').length} 轮　<b>${t.pts}</b> 分　净胜球 <b>${signed(t.gd)}</b></div>
+      <div class="next-games">${upcoming.map(id=>{
+        const s=SEASON[id];
+        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.home?'主场':'客场'}</span>`;
+      }).join('')}</div>
+      <button class="text-button" data-act="schedule">${icon('book',17)} 查看七场赛程</button>
+    </div>
+    <article class="pane decision">
+      <div class="subhead"><strong>场外决定　${g.notes.length+1} / 3</strong><small>${t.earned} / 6 联赛积分</small></div>
+      <h2>${scene.name}</h2><p>${scene.text}</p>
+      <p class="voice">${scene.voice}</p>
+      <div class="options">${scene.options.map(([title,desc],i)=>`<button class="option" data-act="pick:${i}" aria-pressed="${pick===i}"><span>${'AB'[i]}</span><div><b>${title}</b><small>${desc}</small></div></button>`).join('')}</div>
+      <button class="btn red full" data-act="commit" ${pick===-1?'disabled':''}>${pick<0?'选择下一步':`确认 · 前往${SEASON[g.current.id].home?'老特拉福德':SEASON[g.current.id].opp+'客场'}`}</button>
+    </article></section>`;
+}
+function finalStrip(){
+  return `<button class="season-strip" data-act="schedule" aria-label="查看七场赛程与战报">${games(g).map(m=>{
+    const s=scoreOf(m),p=points(s);
+    return `<span class="outcome-${p}">${SEASON[m.id].date}<b>${s.join('–')}</b>${p===3?'胜':p===1?'平':'负'}</span>`;
+  }).join('')}</button>`;
 }

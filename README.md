@@ -4,7 +4,9 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
-试玩版 0.3 可玩水晶宫补时、布莱顿半场、维拉补时和四场救火线。手机点一次看跑位，再点一次确认。角球战报支持「发给朋友挑战」，朋友完成选择后才揭晓双方的路线。普通分享链接不含存档。
+试玩版 0.4 新增 **11 月 18 日七场接管**。选择「接过这支曼联」→「七场接管」。从十轮八分、净胜球 −5 开始，五场英超争取六分，两场欧冠另计。六分是本次试玩的考核目标。三次场外决定穿插在七场比赛中，合计 17 次选择。
+
+主帅要处理换人名额与青训承诺，队长决定怎样破压，预设新援在欧冠从看台为队友提供线索。七场线有独立存档，支持跨设备进度码。还可玩水晶宫补时、布莱顿半场、维拉补时和四场救火线。手机点一次看跑位，再点一次确认。角球战报支持「发给朋友挑战」，朋友完成选择后才揭晓双方的路线。普通分享链接不含存档。
 
 免注册，进度只保存在本机浏览器中。两个入口的存档相互独立，用右上角的手机图标和 12 位进度码可换设备或换入口。连接不稳定时可以下载仓库根目录的 `index.html`，用浏览器离线打开。
 
@@ -19,7 +21,7 @@
 
 ## 开发与复测
 
-源码在 `game/src/`。运行 `node game/build.cjs` 生成根目录的单文件游戏，运行 `node game/qa/engine.test.cjs` 做引擎回归。使用 GitHub Pages 从 main 分支根目录发布。浏览器测试需安装 Playwright Core 和 Edge，在 game 目录运行 `node qa/transfer.test.cjs http://127.0.0.1:49273/`，测试前在仓库根目录启动对应的本地静态服务器。
+源码在 `game/src/`。运行 `node game/build.cjs` 生成根目录的单文件游戏，运行 `node game/qa/engine.test.cjs` 和 `node game/qa/seven.test.cjs` 做引擎回归。安装 Playwright Core 和 Edge 后可运行 `node game/qa/seven-browser.cjs`。使用 GitHub Pages 从 main 分支根目录发布。浏览器测试需安装 Playwright Core 和 Edge，在 game 目录运行 `node qa/transfer.test.cjs http://127.0.0.1:49273/`，测试前在仓库根目录启动对应的本地静态服务器。
 
 封面为生成的匿名球员插画，标题由 Noto Sans SC 字形转为轮廓。[二维码组件及许可](game/THIRD_PARTY.md)。
 

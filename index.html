@@ -284,6 +284,44 @@ section.home{min-height:calc(100svh - env(safe-area-inset-top))}
  .field{position:sticky;top:0}.decision{padding:12px}
  .game-meta{font-size:12px}.score b{font-size:14px}.score strong{font-size:29px}.score{gap:8px}
 }
+
+.switch.tracks{grid-template-columns:1fr 1fr}
+.quote{margin:5px 6% 10px;padding:11px 14px;color:#ecd5ac;background:#ffd48c0d;border-left:2px solid #d6bb89;font-size:14px;line-height:1.6}
+.tracks .chip{min-height:46px}
+body.interlude:after{background:linear-gradient(90deg,#0a0c10bf,#0c1012cf 60%,#0e1116ac)}
+.meeting{width:min(1080px,92vw);margin:clamp(12px,5vh,70px) auto;display:grid;grid-template-columns:.87fr 1fr;gap:5vw;align-items:center;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+.chapter{padding:0 10px;text-shadow:0 3px 20px #000}
+.kicker{font-size:16px;font-weight:700;letter-spacing:2px}
+.big-date{font:900 clamp(56px,7.7vw,116px)/1.25 Arial;letter-spacing:-.06em;transform:skew(-8deg);color:var(--paper)}
+.at{font-size:22px;font-weight:700}
+.brief{color:#e5e5e4;margin:25px 0 30px;font-size:16px}
+.brief b{color:var(--gold);font:900 24px Arial}
+.next-games{display:flex;gap:10px}
+.next-games span{font-size:14px;padding:10px 10px 11px;color:#d6d6d6;flex:1;border-top:3px solid #d32d3e;background:#17191cdb}
+.next-games b{display:block;font-size:16px;color:white;margin:7px 0}
+.meeting .subhead strong{color:var(--gold);font-size:14px}
+.meeting h2{font-size:clamp(24px,2.2vw,34px)}
+.meeting .voice{color:#f4e2bd;border-left:3px solid #d5ac68;padding:3px 0 3px 14px;margin-top:16px}
+.meeting .option{padding-block:14px}
+.meeting .btn{margin-top:20px}
+.season-strip{display:flex;align-items:center;padding:16px 5% 0;justify-content:space-between;gap:3px;width:100%}
+.season-strip span{display:block;font-size:12px;background:#ffffff08;padding:6px 1px;flex:1;border-radius:4px}
+.season-strip b{font:700 17px/1.6 Arial;display:block;color:white}
+.outcome-3{color:#91e9ba}.outcome-0{color:#ffa39a}.outcome-1{color:#e6c58b}
+@media(max-width:850px){
+  .meeting{display:block;width:min(95vw,540px);margin:8px auto}
+  .chapter{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;margin:0 auto 10px}
+  .kicker{display:none}.big-date{grid-row:span 2;font-size:clamp(30px,9.8vw,46px)}
+  .at{font-size:16px}.brief{font-size:13px;margin:0}.brief b{font-size:16px}
+  .next-games,.chapter .text-button{grid-column:1/-1}
+  .next-games{margin-top:10px;gap:6px}.next-games span{padding:5px 6px;font-size:12px}
+  .next-games small{font-size:12px}.next-games b{font-size:14px;margin:1px 0}
+  .chapter .text-button{margin-bottom:-6px}.meeting .option{padding:10px}.meeting .option small{line-height:1.45}
+  .meeting .voice,.meeting .btn{margin-top:12px}.meeting .decision p{line-height:1.55}
+  .meeting .decision{padding:16px}.meeting .decision h2{font-size:23px}
+  .season-strip{padding:12px 10px 0}
+}
+@media(max-width:360px){.at{font-size:14px}.brief{font-size:12px}.next-games small{font-size:11px}.next-games b{font-size:13px}.next-games span{padding-inline:3px}.meeting .decision p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -2609,6 +2647,9 @@ var qrcode = function() {
 // 比分始终以本队在前存储。原稿的基准数据和模拟局势分开。
 const PACK='ot26-xmas.1', VERSION='0.1.0';
 const SEASON = Object.freeze({
+  P11: {date:'11.22',comp:'英超',home:false,opp:'利物浦',base:[0,4],clock:['15′','67′'],span:[15,67,96],factor:1.28,weak:'control',clue:'两名边锋向内封线，转到弱侧能绕开第一道逼抢。'},
+  U05: {date:'11.25',comp:'欧冠',home:false,opp:'葡萄牙体育',base:[2,2],clock:['中场','70′'],span:[45,70,94],factor:1.09,weak:'cover',clue:'对手把两翼拉得很开，只追着球跑会拖垮中场。'},
+  P12: {date:'11.28',comp:'英超',home:true,opp:'布伦特福德',base:[0,4],clock:['32′','74′'],span:[32,74,95],factor:1.04,weak:'cover',clue:'第一下争顶不是终点，第二个人正从远端插进来。'},
   C03: {date:'09.16',comp:'联赛杯',home:true,opp:'布莱顿',base:[2,3],start:[2,1],clock:['中场','70′'],factor:1.02,weak:'cover',clue:'对手连续冲击后点，跟住第二人能减少近门机会。'},
   P10: {date:'11.08',comp:'英超',home:true,opp:'阿斯顿维拉',base:[4,4],start:[2,4],clock:['90′','90+4′'],factor:1.05,weak:'attack',clue:'对手已经收回禁区，中卫身前只剩一层防守。'},
   P13: {date:'12.02',comp:'英超',home:false,opp:'纽卡斯尔联',base:[1,2],factor:1.14,weak:'control',clue:'两名前锋扑向持球人，绕过第一线就有空间。'},
@@ -2617,8 +2658,13 @@ const SEASON = Object.freeze({
   P15: {date:'12.13',comp:'英超',home:false,opp:'水晶宫',base:[1,2],factor:.93,weak:'control',clue:'第一点盯得很死，弧顶却常常没有人。'}
 });
 const RUN=['P13','P14','U06','P15'];
+const NOVEMBER=['P11','U05','P12',...RUN];
+const isSeries=g=>g.mode==='rescue'||g.mode==='seven';
+const fixtures=g=>g.mode==='seven'?NOVEMBER:RUN;
+const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&a.log.length<(a.mode==='seven'?17:8)));
 const ROLES={coach:'主帅',player:'现役',rookie:'新援'};
 const MODES={
+  seven:{name:'七场接管',tag:'11.18 换帅日',intro:'10 轮 8 分，排在第 18。四天后去安菲尔德，接着飞里斯本。圣诞前的五轮英超，你能拿到 6 分吗？',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['决定谁轮休、谁顶上。两场欧冠单独记账，别把联赛的腿跑空。','带队破压，决定什么时候交出球权。队友会记住你在更衣室说过的话。','争取站稳中场。两场欧冠没有报名，从看台找出下场能用的线索。']},
   corner:{name:'先救这一球',tag:'补时角球',names:['场边主帅','B 费 · 主罚者','青训中场 · 架空']},
   rescue:{name:'四场救火',tag:'11.29 接管',intro:'12 轮仅积 8 分。接下来的三场英超要拿到 4 分，中间还夹着一场欧冠。',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['两场内给新人 30 分钟，别让更衣室失望。','从中场组织进攻，决定自己的接应与跑位。','争取站稳中场。欧冠未报名，只能从看台传递观察。']},
   C03:{name:'布莱顿半场',tag:'09.16 联赛杯',intro:'连进两球后，半场哨前被追回一个。带着 2–1 回到更衣室，下半场该怎么守？',names:['场边主帅','莱西 · 边锋','替补边锋 · 架空'],tasks:['决定中场是否换人。打平直接进入点球大战。','跟着边卫回到底线，还是提前转身准备反击？','下半场换上，先让教练看到你能保护后点。']},
@@ -3058,6 +3104,215 @@ const CARDS = {
   },
 };
 
+// 七场线是独立赛段。场外选择只影响此后的机会，不改已发生的射门。
+function choice(title,style,zone,gain,risk,note){return {title,style,zone,gain,risk,note}}
+function pair(title,body,...options){return {title,body,options}}
+Object.assign(CARDS,{
+ P11:{
+  coach:[
+    pair('安菲尔德，第一脚给谁？','门将第三次摆好球。两名中卫被贴死，利物浦的右后卫却已经站到中线。',
+      choice('越过中场找左翼','attack','wide','直接打边卫身后','前锋孤立，第二点很难收','边锋从边线起跑，门将越过两条线。'),
+      choice('引到门前，再转弱侧','control','edge','吸出前锋，腾出远侧通道','禁区前丢一次就会被打门','后腰回到两名中卫之间，把球导向远端。')),
+    pair('这波压力，要不要顶回去？','对面中卫接回传时停了两脚。咱们右边锋朝替补席比了个手势，他还能再冲一趟。',
+      choice('封回传，逼他走边','cover','guard','中路留人，切断直塞','边后卫得独自应付推进','中场压紧两线，边锋只封内侧。'),
+      choice('三人同时压门将','attack','press','抢下就能直接起脚','一脚过顶就只剩中卫','前锋追门将，双翼扑向两名中卫。'))],
+  player:[
+    pair('队长，要回去接球吗？','中卫抬头找你，对方后腰正拽着你的衣角。远端边锋还在空位上。',
+      choice('回撤做墙，转到远端','control','edge','给中卫一个安全出口','禁区前少了最后一传','你背身接球，顺势敲向另一侧。'),
+      choice('带走后腰，让中卫带','attack','box','让出中路推进通道','队友要单独面对上抢','你带走后腰，向禁区前沿移动。')),
+    pair('脚下有球，身后有人','球刚过半场。中锋突然反跑，身边的队友却指着身后漏掉的红衣人。',
+      choice('第一时间塞身后','attack','far','赶在防线回身前送到','传丢就要全速回追','你抢在后卫转身前把球送出。'),
+      choice('踩住球，等搭档归位','cover','guard','先把丢球后的保护补齐','中锋这次反跑白费了','你示意搭档落位，再把球交给边卫。'))],
+  rookie:[
+    pair('这是你的第一次客场首发','看台的声音盖过了教练。队长朝你连指两次边线，身后却有人喊你回来帮中卫。',
+      choice('靠近中卫接短传','control','edge','缩短队友传球距离','接球时背后有两个人','你退了五步，侧身给中卫留出角度。'),
+      choice('去边线接长球','attack','wide','越过中场的包围圈','边线拿球没法再退','你贴住边线，伸手要过顶球。')),
+    pair('第一趟回追要追到哪？','对手从你身侧冲出去，边卫已经过去了。点球点附近还有一个后插上的人。',
+      choice('交给边卫，自己补中路','cover','guard','堵住倒三角传球','队友要独自守住边路','你喊了一声交接，回到点球点前。'),
+      choice('跟到边线合抢','attack','press','两人夹住持球人','禁区前没人接第二点','你压向边线，和边卫围住对手。'))]
+ },
+ U05:{
+  coach:[
+    pair('更衣室里，两条冰袋','边锋和后腰都坐着没动。三天后回到主场，对面替补席上却已有两名快马在热身。',
+      choice('半场一口气换两人','cover','guard','消耗两人，不占换人窗口','场上少了原来的连线','两名替补随队走出通道，保留三个窗口。'),
+      choice('原班人马再顶一段','attack','press','保留熟悉的前场配合','主力会带着负荷回曼彻斯特','首发继续压上，两名替补留在场边。')),
+    pair('左边线突然空了','对方右后卫站得比边锋还高。中圈那脚球，正好落在我们脚下。',
+      choice('把球直接打到身后','attack','wide','趁对方落位前冲刺','周末的体力又要少一截','左翼顺着边线冲了出去。'),
+      choice('让中场多倒一脚','control','edge','拉开两线，留力回国','快攻会变成阵地战','队长示意压下节奏，等后排接应。'))],
+  player:[
+    pair('把袖标往上推一推','助教把战术板递给你。对手后腰拿球总爱先转左脚，前锋问你下半场还抢不抢。',
+      choice('只在回传时领抢','attack','press','把压迫集中在一次回传','周末少一次冲刺储备','你指着回传线，带头冲了出去。'),
+      choice('让队友守住身后','cover','guard','留出回追距离','对手有时间转身','你把前锋叫回半步，守在中圈。')),
+    pair('七十分钟，谁送这一脚？','队友扯到右边线，转头看你。后腰在身后要球，示意他能接手。',
+      choice('自己直传禁区','attack','box','抢在中卫合拢前传进去','需要再冲进禁区接应','你传出直塞，向前要回传。'),
+      choice('交给后腰，绕到弱侧','control','wide','让队友分担出球','少一次直接传威胁球的机会','你把球回给搭档，绕到远端。'))],
+  rookie:[
+    pair('没进名单，手里还有支笔','你随队看录像。葡体门将开球前总会瞥一眼右边，助教让你先记最有用的一条。',
+      choice('提醒前锋封右脚','attack','press','提示一次高位夺回的时机','对手可能直接越过前场','你把开球习惯发给了教练组。'),
+      choice('标出长球落点','cover','guard','帮队友提前守住第二点','放弃门前逼抢','助教收到了你画的落点图。')),
+    pair('镜头里还有谁？','对方边后卫已经两次来不及回防。你只能给替补席再递一条观察。',
+      choice('提示左翼冲空当','attack','wide','指出一次反击路线','可能透支周末的冲刺','你圈出左路空当，交给分析师。'),
+      choice('提示后腰回接','control','edge','给后场多一个短传点','锋线要多等一脚','你画出后腰接球前的转身方向。'))]
+ },
+ P12:{
+  coach:[
+    pair('第二根门柱谁来守？','布伦特福德的中锋往前点跑，身后却跟着另一个高个。边锋正等你的手势。',
+      choice('远侧边锋跟到底','cover','guard','后点不再一打二','反击第一脚没人接','远侧边锋退到底线，接走后插上球员。'),
+      choice('中卫外移，后腰补中','control','far','保住边路反击出口','弧顶的第二点无人保护','中卫跟到后点，后腰填进禁区。')),
+    pair('替补席只剩一次窗口','前两次调整已换四人。边锋抽筋，后腰也快跑不动了，最后一张牌给谁？',
+      choice('换后腰收第二点','cover','guard','禁区外多一双新鲜的腿','边锋只能靠站位接应','第五名替补踢后腰，换人窗口用尽。'),
+      choice('换边锋冲身后','attack','wide','留下最后一个爆点','中路只能靠老腿回追','新边锋上场，最后一个换人窗口关闭。'))],
+  player:[
+    pair('队长，身后是谁在喊？','中卫伸手指着后门柱。边锋没听见，禁区外还站着对手的远射手。',
+      choice('跟回去盯后点','cover','guard','中卫可以放心争第一点','禁区外的球没人拿','你一路退到门柱边，接走后插上球员。'),
+      choice('喊边锋回去，自己守弧顶','control','edge','准备接住解围球','如果没人听见就漏后点','你指挥边锋退回，站在禁区线上。')),
+    pair('球解围到你的脚下','前锋已经冲到中圈，左边还有一名接应人。你听到身后有人越来越近。',
+      choice('转身直接找前锋','attack','box','第一脚就能穿过中场','转身被抢会丢掉保护','你迎着逼抢转身，抬头找中锋。'),
+      choice('向左分球再跟进','control','wide','摆脱贴防再组织','对面中卫来得及回收','你顺势把球送到边路，跟上接应。'))],
+  rookie:[
+    pair('看台上的笔记用得上吗？','高球飞过来的时候，中卫先往前冲了。后点和弧顶，只来得及去一个地方。',
+      choice('回到后门柱补位','cover','far','跟上第二个抢点人','离反击出口更远','你补到中卫身后，扛住远端来人。'),
+      choice('守在禁区外接应','control','edge','把解围变成一次推进','后点少一层保护','你留在弧顶，等队友把球顶出来。')),
+    pair('替补席喊了你的号码','助教两手往下压，队长却把球传到你身前。这是你今天最后一趟全速跑的机会。',
+      choice('直插两名中卫之间','attack','box','创造一次近门机会','失去回追的体力','你跑向两名中卫之间，指着身前。'),
+      choice('回做后留在中圈','cover','guard','先保护丢球后的空间','错过一次被记住的机会','你把球敲回去，留在中圈。'))]
+ }
+});
+
+const BREAKS=['P11','P13','P15'];
+function meeting(g){
+  const chapter=g.notes.length,who=teamIndex(g.role),t=table(g);
+  const previous=g.done.at(-1),good=t.earned>=3;
+  if(!chapter)return {
+    date:'11.18',place:'卡灵顿 · 第一次合练',name:'白板上的第一笔',
+    text:'下雨了。草皮上只剩一小块地方能练球。四天后是利物浦，随后是里斯本，再回主场。助教把两件训练背心挂在门把上，只够磨合一套打法。',
+    voice:['“先教他们什么时候往前扑，还是先教他们怎么一起退？”','队友都在等你发口令。你先带他们练哪一种？','梯队教练发来短信。“别抢镜头，先让他们知道去哪找你。”'][who],
+    options:[
+      [['练回传逼抢','我来领第一波压迫','跟前锋一起封线'][who],'前三场提高前场夺回机会。压上后身后更空，下一场多一档负荷。','回传逼抢'],
+      [['练双层保护','带中场守住两线','留在中卫身前'][who],'前三场减少对手穿透。反击时少一个接应人。','双层保护']
+    ]};
+  if(chapter===1){
+    const run=g.done.filter(m=>points(scoreOf(m))===3).length;
+    return {
+      date:'11.29',place:'老特拉福德 · 录像室',name:good?'赢了以后，谁肯坐下？':'先让他们喘口气',
+      text:`昨天对布伦特福德踢成了 ${scoreOf(previous).join('–')}。六天三场${run?`赢下 ${run} 场`:'一胜难求'}。${good?'有人刚踢出状态，却在下一轮的名单上看见了铅笔写的问号。':'理疗室的灯还亮着。早上八点，门口已经排了三个人。'}`,
+      voice:['你答应过青年队，纽卡和考文垂两场给新人凑够半小时。两天准备时间，打算怎么用？','你面前放着两张训练表。搭档想休息，青年队的孩子却已经换好了鞋。','第一次有人问你，想和主力练一次配合，还是认真养好双腿？'][who],
+      options:[
+        ['让全队休整一天','消除上场负荷，接下来两场每场少积一档。放弃额外的合练。','恢复日'],
+        ['留下来合练接应','保留负荷。对纽卡和考文垂时，地面接应更容易形成射门。','组合合练']
+      ]};
+  }
+  const record=g.done.filter(m=>SEASON[m.id].comp==='英超');
+  const recent=record.slice(-2).reduce((n,m)=>n+m.shots.filter(s=>s.side===1&&s.q>=.15).length,0);
+  const gap=6-t.earned;
+  return {
+    date:'12.09',place:'卡灵顿 · 定位球会议',name:gap>3?'最后的三分仍然值得争':gap<=0?'达标了，还要再赌吗？':gap===1?'一分够不够？':'最后一轮，必须赢',
+    text:`昨晚欧冠 ${scoreOf(previous).join('–')}。联赛已经拿到 ${t.earned} 分。${gap>3?'六分目标已经够不到，下一场仍会计入复审。':gap<=0?'提前完成考核，队里开始讨论怎么收尾。':gap===1?'对水晶宫打平就能交差。':'要完成考核，最后一轮只能带走三分。'}最近两轮联赛，对手有 ${recent} 次近门机会。`,
+    voice:['助教把两枚磁铁放在战术板上。“练一次后点掩护，还是练角球被顶出去之后的那一脚？”','角球教练递给你一支笔。“你负责发球，想让谁跑出来？”','昨天只能隔着玻璃看比赛，今天你站进了定位球小组。第一趟往哪跑？'][who],
+    options:[
+      ['演练后点交叉','对水晶宫的角球选择门前抢点时，增加射门机会，但对方更容易反击。','后点交叉'],
+      ['演练弧顶保护','角球短开或回做时提高二次进攻机会，同时减少被反击的风险。','弧顶保护']
+    ]};
+}
+function decideOffField(g,k){
+  if(g.screen!=='story'||![0,1].includes(k))throw Error('场外决定无效');
+  const scene=meeting(g);
+  g.notes.push({date:scene.date,k,name:scene.options[k][2],effect:scene.options[k][1]});
+  if(g.notes.length===2&&k===0)g.load=0;
+  g.log.push(k);
+  openMatch(g);
+}
+function tactics(g,m,plan){
+  const n=g.done.length;
+  if(g.role==='rookie'&&m.id==='P12'&&!m.actions.length&&plan){
+    const clue=g.done[1].actions[0].index;
+    const base=g.notes[0].k===0?[.063,.041]:[-.034,-.063];
+    if(clue===0&&plan.zone==='edge')base[0]+=.08;
+    if(clue===1&&plan.zone==='far')base[1]-=.08;
+    return base;
+  }
+  if(n<3)return g.notes[0].k===0?[.063,.041]:[-.034,-.063];
+  if(n<5&&g.notes[1].k===1&&plan?.style==='control')return [.115,0];
+  if(n===6&&m.actions.length===1&&plan){
+    const high=plan.style==='attack';
+    if(high===(g.notes[2].k===0))return high?[.16,.075]:[.07,-.085];
+  }
+  return [0,0];
+}
+function seasonSignal(g){
+  const m=g.current,stage=g.done.length;
+  const goal=table(g).earned;
+  if(m.id==='U05'&&g.role==='coach')return `已换 ${m.subs}/5 人 · 已用 ${m.windows}/3 窗 · 半场不占窗`;
+  if(m.id==='P12'&&g.role==='coach'&&m.actions.length)return '已换 4/5 人 · 剩最后 1 个窗口';
+  if(g.role==='rookie'&&SEASON[m.id].comp==='欧冠')return '未注册 · 仅看台观察，不计出场';
+  if(g.role==='coach'&&[3,4].includes(stage))return `青训轮换 ${g.promise}/30 分钟 · ${stage===3?'两场内兑现':'本场到期'}`;
+  if(m.id==='P15'&&m.actions.length)return `赛前演练 · ${g.notes[2].name}　联赛 ${goal}/6 分`;
+  return `联赛 ${goal}/6 分 · ${g.notes.at(-1).name} · 负荷${['轻','中','重'][g.load]}`;
+}
+function progressNote(g){
+  if(g.role==='coach'){
+    if(g.done.length<3)return '下一阶段将核对青训轮换。';
+    return `新人已踢 ${g.promise} 分钟。${g.promise>=30?'轮换承诺兑现。':g.done.length===3||g.done.length===4&&g.screen!=='result'?'考文垂终场前须凑够 30 分钟。':'轮换承诺未兑现。'}`;
+  }
+  const eligible=games(g).filter(f=>g.role!=='rookie'||SEASON[f.id].comp!=='欧冠');
+  const acts=eligible.flatMap(f=>f.actions);
+  return `个人任务 ${acts.filter(a=>a.success).length}/${acts.length} 次达标。${g.role==='rookie'?'欧战观察不计入场上任务。':''}`;
+}
+function seasonRecap(g){
+  const m=g.current,t=table(g),[u,v]=scoreOf(m),coach=g.role==='coach',obs=g.role==='rookie';
+  const s=SEASON[m.id],won=u>v,draw=u===v,load=['轻','中','重'][g.load];
+  const sc=`${s.comp}基准 ${s.base.join('–')}。${s.comp==='欧冠'?'本场不计联赛积分。':`本阶段联赛拿到 ${t.earned} 分，目标 6 分。`}`;
+  const badge=progressNote(g);
+  switch(m.id){
+    case 'P11':return [won?'客队看台唱到最后':draw?'从安菲尔德带走一分':v-u>=4?'客队更衣室一片安静':'第一封考卷没及格',sc,`第一套打法选了${g.notes[0].name}，离场负荷为${load}。三天后远征里斯本，${obs?'你没进欧冠名单，下一场要在看台交作业。':'队医已经在统计谁需要轮休。'}`];
+    case 'U05':return ['里斯本的末班机',sc,obs?'你没进欧冠名单。两条观察已送到替补席，周末回到联赛可以登场。':`${coach?(m.subs?'半场两人一起换下，没用换人窗口。':'半场留住主力，给周末多留了一档负荷。'):'队长把身上的冰袋换了一遍。'}回国负荷为${load}，下一场要守后点。`];
+    case 'P12':return [won?'主场终于可以唱歌':draw?'两边都差最后一脚':'回到主场也没能赢',sc,`${coach?'最后一窗用在了「'+m.actions[1].title+'」。':''}六天三场结束。明早八点，教练组和球员代表在录像室碰面。`];
+    case 'P13':return [won?'带着三分回家':draw?'从纽卡带回一分':'回程的大巴很安静',sc,`${g.notes[1].name}之后，周末负荷为${load}。${badge}`];
+    case 'P14':return [coach?(g.promise>=30?'那张纸条可以收起来了':'新人还在等那半小时'):'三天后，欧冠的灯要亮了',sc,badge+(coach?(g.promise>=30?'接下来两场多一条接应线路。':'接下来两场接应会变少。'):'')];
+    case 'U06':return ['最后一张欧洲成绩单',sc,`${obs?'你完成了第二次场外观察，周末重新回到联赛。':''}两场欧冠${games(g).filter(f=>SEASON[f.id].comp==='欧冠'&&points(scoreOf(f))===3).length}胜。明天只练一种角球。`];
+    case 'P15':{
+      const shut=games(g).filter(f=>scoreOf(f)[1]===0).length;
+      const eligible=games(g).filter(f=>!obs||SEASON[f.id].comp==='英超').flatMap(f=>f.actions);
+      const hit=eligible.filter(a=>a.success).length;
+      const title=coach?(g.promise<30?'更衣室里的欠条':shut>=2?'先把门关好':'还坐在这儿'):obs?(hit>=7?'说明书找到了':'球衣刚好合身'):(hit>=10?'更衣室的另一把钥匙':'下次还叫我');
+      return [t.earned>=6?'七场接管 · 达标':'七场接管 · 待复审',`五轮英超拿到 ${t.earned} 分，目标 6 分。联赛累计 ${t.pts} 分，净胜球 ${signed(t.gd)}，较同期积分变化 ${signed(t.delta)}。两场欧冠单列。`,`个人结局「${title}」　${badge}七场共 ${shut} 次零封。`];
+    }
+  }
+}
+
+function liveCard(g,m,card){
+  const phase=m.actions.length, [u,v]=scoreOf(m);
+  const coach=g.role==='coach',rookie=g.role==='rookie';
+  if(m.id==='P14'&&!phase){
+    const state=u>v?'领先了，现在换吗？':u===v?'还没分胜负，谁破局？':'还落后，先换谁？';
+    if(coach)return {...card,title:state,body:(g.promise<30?'还欠新人 30 分钟。现在不上，这笔账就要逾期。':'新人上轮已经踢够半小时，今天可以让他再来一次。')+'再过三天就要踢莱比锡，主力组织者正弯着腰喘气。'};
+    return {...card,body:(u>v?'领先时不能让他们轻易打反击。':u===v?'双方都在等对面先露出空当。':'扳平还差一脚，先把球抢回来。')+card.body};
+  }
+  if(m.id==='U06'&&!phase&&coach)return {...card,body:(g.promise>=30?'轮换兑现，年轻人主动陪主力练了出球。':'新人没等到上场机会，今天的合练少了一组搭档。')+'一位联赛能用的中场没进欧冠名单，谁来接中卫的球？'};
+  if(m.id==='P12'&&!phase&&rookie)return {...card,body:g.done[1].actions[0].index?'你在里斯本画过长球落点。提前退到后点能限制抢点，但谁来接解围球？':'在里斯本，你记下了对方右脚出球的角度。现在能预判弧顶落点，但后门柱也缺人。'};
+  if(m.id==='P15'&&phase){
+    const earned=table(g).earned,projected=earned+points([u,v]);
+    const state=u>v?'领先，没人愿意再送出一次反击。':u===v?'比分还平着，门将正往前点挪。':'还在追分，禁区里已经挤满人。';
+    return {...card,body:`${state}按当前比分，五轮拿 ${projected} 分。${['后点的人在等你的手势。','队友正等你开球。','你得先挑一条跑动路线。'][teamIndex(g.role)]}`};
+  }
+  return card;
+}
+function standLine(g){
+  const m=g.current,[u,v]=scoreOf(m),s=SEASON[m.id];
+  const onFrame=m.shots.filter(x=>x.side===1&&onTarget(x)).length;
+  if(v===0&&g.done.length>=5&&g.done.slice(-5).every(prev=>scoreOf(prev)[1]>0))
+    return '成就 · 终于零封了　“终场哨响了？那右边的零可以带回家了？”';
+  if(!onFrame)return '数据台　“门将球衣可以折好放回去。草渍都在后腰身上。”';
+  if(m.id==='P14'&&g.role==='coach')return g.promise>=30?`更衣室　“半小时写在纸上，${g.promise} 分钟踢在场上。下次我还信你。”`:'更衣室　“下次谈上场时间，能写上具体是哪一天吗？”';
+  if(m.actions.some(a=>a.before[0]<a.before[1])&&u>v)return '看台　“刚才提前走的人，快看一眼手机！”';
+  if(v===0)return `门将手记　“${onFrame} 次射正都挡住了，今天这副手套先别洗。”`;
+  if(!s.home&&u===v+1)return '远征看台　“回去的路还有几个小时？这首歌够我们唱到底。”';
+  if(g.role==='rookie'&&s.comp==='欧冠')return '看台笔记　“这次我坐在玻璃后面。下次，我想自己去追那个球。”';
+  if(m.actions[1].before[0]>m.actions[1].before[1]&&u<=v)return '看台　“我们已经在算三分了。最后十几分钟，能再看一遍吗？”';
+  if(m.id==='P11')return '客队通道　“先把钉鞋收好，去里斯本的箱子就在门口。”';
+  return '';
+}
+
 // 每个随机数按事件地址取得。改变一个决策不重抽此前事件和不相关的机会。
 function roll(seed, slot, stream=0) {
   let x = (seed ^ Math.imul(slot+11,0x9e3779b9) ^ Math.imul(stream+1,0x85ebca6b)) >>> 0;
@@ -3108,7 +3363,9 @@ function cornerCard(g,m){
 }
 function cardFor(g){
   const m=g.current;
-  return g.mode==='corner'?cornerCard(g,m):CARDS[m.id][g.role][m.actions.length];
+  if(g.mode==='corner')return cornerCard(g,m);
+  const card=CARDS[m.id][g.role][m.actions.length];
+  return g.mode==='seven'?liveCard(g,m,card):card;
 }
 function playCorner(g,m,index){
   const phase=m.actions.length, line=(phase?FOLLOW:ROUTES)[index];
@@ -3133,7 +3390,15 @@ function playCorner(g,m,index){
   return {text,success};
 }
 function applyPlan(g,m,index){
-  if(m.actions.length || g.mode!=='rescue')return '';
+  if(!isSeries(g))return '';
+  if(g.mode==='seven'&&g.role==='coach'){
+    if(m.id==='U05'&&!m.actions.length&&index===0)m.subs=2;
+    if(m.id==='P12'&&m.actions.length){
+      if(m.subs>=5||m.windows>=3)throw Error('换人机会已用完');
+      m.subs++;m.windows++;
+    }
+  }
+  if(m.actions.length)return '';
   if(m.id==='P13'||m.id==='P14'){
     if(g.role==='coach'){
       if(index===0) {
@@ -3147,15 +3412,16 @@ function applyPlan(g,m,index){
 }
 function simulate(g,m,from,to,plan) {
   const setup=SEASON[m.id], late=m.id==='P10', style=plan?.style;
-  const observer=m.id==='U06'&&g.role==='rookie';
+  const observer=setup.comp==='欧冠'&&g.role==='rookie';
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
   const fit=style===setup.weak ? .087 : 0;
-  const carries=g.mode==='rescue' && m.id!=='P13';
+  const carries=g.mode==='seven'||(g.mode==='rescue' && m.id!=='P13');
   const debt=carries?g.load*.022:0;
   const accord=g.role==='coach'&&['U06','P15'].includes(m.id)?(g.promise>=30 ? .022 : -.022):0;
-  const danger=(forward+fit)*influence-debt+accord;
-  const space=(exposure-fit)*influence+debt;
+  const [up,risk]=g.mode==='seven'?tactics(g,m,plan):[0,0];
+  const danger=(forward+fit)*influence-debt+accord+up;
+  const space=(exposure-fit)*influence+debt+risk;
   const before=m.shots.length;
   let stops=0,free=0,looks=0;
   // 一小段内有多组相互独立的球权。推进判定在前，位置产生质量，最后才判射门结果。
@@ -3207,22 +3473,27 @@ function assignment(g,style){
   return tasks[style][teamIndex(g.role)];
 }
 function openMatch(g){
-  const id=g.mode==='rescue'?RUN[g.done.length]:g.mode==='corner'?'P15':g.mode;
+  const id=isSeries(g)?fixtures(g)[g.done.length]:g.mode==='corner'?'P15':g.mode;
   const sets=SEASON[id], corner=g.mode==='corner';
   const m={id,seed:(g.seed+g.done.length*2047)>>>0,start:corner?[1,2]:(sets.start||[0,0]),
     shots:[],actions:[],subs:corner?5:0,windows:0,clock:corner?['90+3′','90+6′']:(sets.clock||['60′','82′'])};
-  if(g.mode==='rescue'){
-    // 前四个 15 分钟阶段托管。第五阶段在决定后进行，第六阶段在 82′ 切开。
-    for(let t=0;t<60;t+=15)simulate(g,m,t,t+15,null);
+  if(g.mode==='seven'&&BREAKS.indexOf(id)===g.notes.length){
+    g.current=m;g.screen='story';return;
+  }
+  if(isSeries(g)){
+    const stop=sets.span?.[0]??60;
+    for(let t=0;t<stop;t+=15)simulate(g,m,t,Math.min(t+15,stop),null);
   }
   if(id==='C03'&&g.role==='rookie')m.subs=1;
   g.current=m;g.screen='match';
 }
 function newGame(mode,role,seed,training=false,def=0){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
+  if(mode==='seven')g.notes=[];
   openMatch(g);return g;
 }
 function commit(g,index){
+  if(g.screen==='story')return decideOffField(g,index);
   if(g.screen!=='match')throw Error('回合已结束');
   const m=g.current,phase=m.actions.length,option=cardFor(g).options[index];
   if(!option)throw Error('无效动作');
@@ -3231,8 +3502,18 @@ function commit(g,index){
   if(g.mode==='corner')proof=playCorner(g,m,index);
   else {
     if(m.id==='C03'&&g.role==='coach'&&!phase&&index===0)m.subs++;
-    const span=m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94];
+    const span=SEASON[m.id].span??(m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94]);
     proof=simulate(g,m,span[phase],span[phase+1],option);
+    if(g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
+      m.subs=4;m.windows=2;
+      proof.text+=' 55′ 和 66′ 各换两人，只剩一窗。';
+    }
+    if(g.mode==='seven'&&m.id==='P12'&&g.role==='rookie'&&!phase&&g.done[1].actions[0].index!==index)
+      proof.text+=' 用上了里斯本的观察笔记。';
+    if(g.mode==='seven'&&m.id==='P15'&&phase){
+      const trained=tactics(g,m,option)[0]>0;
+      proof.text+=(trained?' 用上了':' 放弃了')+g.notes[2].name+'的演练。';
+    }
     if(extra)proof.text=extra+' '+proof.text;
   }
   m.actions.push({index,title:option.title,zone:option.zone,style:option.style||'',risk:option.risk,minute:m.clock[phase],before:start,after:scoreOf(m),...proof});
@@ -3242,22 +3523,28 @@ function commit(g,index){
   const [us,them]=scoreOf(m);
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
-  if(g.mode==='rescue'){
-    if(g.role==='coach'&&m.subs)g.promise+=8;
+  if(isSeries(g)){
+    if(g.role==='coach'&&m.subs&&['P13','P14'].includes(m.id))g.promise+=8;
     g.load=m.actions.filter(a=>a.style==='attack').length;
-    if(m.id==='U06'&&g.role==='rookie')g.load=0;
+    if(g.mode==='seven'){
+      if(g.done.length<3&&g.notes[0].k===0)g.load++;
+      if(m.id==='U05'&&g.role==='coach'&&!m.subs)g.load++;
+      if(['P13','P14'].includes(m.id)&&g.notes[1].k===0)g.load--;
+    }
+    if(SEASON[m.id].comp==='欧冠'&&g.role==='rookie')g.load=0;
     if(g.role==='coach'&&m.subs)g.load=Math.max(0,g.load-1);
+    g.load=Math.max(0,Math.min(2,g.load));
   }
   g.screen='result';
 }
 function advance(g){
-  if(g.mode!=='rescue'||g.screen!=='result'||g.done.length>=RUN.length-1)throw Error('没有下一场');
+  if(!isSeries(g)||g.screen!=='result'||g.done.length>=fixtures(g).length-1)throw Error('没有下一场');
   g.done.push(g.current);openMatch(g);
 }
 function games(g){return g.screen==='result'?[...g.done,g.current]:g.done}
 function table(g){
   const list=games(g).filter(m=>SEASON[m.id].comp==='英超');
-  let earned=0,base=0,gd=-13;
+  let earned=0,base=0,gd=g.mode==='seven'?-5:-13;
   for(const m of list){
     const score=scoreOf(m);earned+=points(score);base+=points(SEASON[m.id].base);gd+=score[0]-score[1];
   }
@@ -3271,7 +3558,8 @@ function archive(g) {
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
     !Object.hasOwn(MODES,a.mode)||!Object.hasOwn(ROLES,a.role)||
-    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>8||
+    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
+    (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
   const g=newGame(a.mode,a.role,a.seed,a.training,a.def);
   for(const pick of a.log){
@@ -3279,7 +3567,7 @@ function replay(a){
     if(g.screen==='result')advance(g);
     commit(g,pick);
   }
-  if(g.screen==='result'&&a.screen==='match')advance(g);
+  if(g.screen==='result'&&a.screen!=='result')advance(g);
   if(g.screen!==a.screen)throw Error('局势异常');
   return g;
 }
@@ -3406,26 +3694,26 @@ function head(label){
 function button(act,text,style='',sym=''){return `<button class="btn ${style}" data-act="${act}">${sym?icon(sym,18):''}${text}</button>`}
 function heroEntry(k,title,desc,ico){
   const a=saved[k]?.game;
-  const active=a&&(a.screen==='match'||(k==='rescue'&&a.log.length<8));
+  const active=unfinished(a);
   return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
 }
 function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry('rescue','接过这支曼联','四场救火　/　经典残局','book')}</div>
+    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管　/　救火与残局','book')}</div>
   </div>
   <footer><span>独立球迷作品　·　非官方模拟</span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
 function chip(act,text,active){return `<button class="chip ${active?'chosen':''}" data-act="${act}" aria-pressed="${active}">${text}</button>`}
 function setup(){
   const card=MODES[mode],i=teamIndex(role);
-  const a=saved[mode]?.game,canResume=a&&(a.screen==='match'||(mode==='rescue'&&a.log.length<8));
+  const a=saved[mode]?.game,canResume=unfinished(a);
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
-    <div class="switch">${['rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
-    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
-    <h2>${mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
+    <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
+    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
+    <h2>${mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
     <p>${card.intro}</p></div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
@@ -3436,6 +3724,7 @@ function setup(){
 }
 function coachText(){
   const m=g.current,s=SEASON[m.id];
+  if(g.mode==='seven')return seasonSignal(g);
   if(g.mode==='corner')return m.actions.length?'普通换人已用完，只能调整场上站位。':`已用完 5 个换人名额　·　${DEFENCE[g.def][0]}`;
   if(g.mode==='C03')return `曼联半场换人 ${m.subs}/5　·　已用窗口 ${m.windows}/3`;
   if(g.mode==='P10')return '补时共 8 分钟　·　模拟残局';
@@ -3447,7 +3736,7 @@ function coachText(){
 function scoreboard(result=false){
   const m=g.current,s=SEASON[m.id],score=scoreOf(m);
   return `<div class="scoreboard">
-    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':m.clock[m.actions.length]}</strong><span>${g.mode==='rescue'?`第 ${g.done.length+1} / 4 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
+    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
     <div class="score"><b><i></i>曼联</b><strong>${score[0]} <em>–</em> ${score[1]}</strong><b>${s.opp}<i></i></b></div>
     ${result?'':`<div class="signal">${coachText()}</div>`}
   </div>`;
@@ -3474,7 +3763,7 @@ function match(){
       ${opt?.style?`<small class="objective">本次目标　${assignment(g,opt.style)}</small>`:''}
     </article>
     <div class="analysis-line">${g.mode==='corner'?`<span>塞尔赫斯特公园　·　81′ 姆贝乌莫扳回一球</span>${challenger?'好友挑战':!last?`<button data-act="defence">调整防守站位 ${icon('go',14)}</button>`:''}`:
-      `<span>助教观察　${SEASON[m.id].clue}</span>${g.mode==='rescue'?`<button data-act="schedule">赛程与负荷 ${icon('go',14)}</button>`:''}`}</div>
+      `<span>助教观察　${SEASON[m.id].clue}</span>${isSeries(g)?`<button data-act="schedule">赛程与负荷 ${icon('go',14)}</button>`:''}`}</div>
   </section>`;
 }
 function jumpResult(m){
@@ -3489,6 +3778,7 @@ function jumpResult(m){
   if(g.mode==='C03')return [m.nextCup?'守住了杯赛席位':'联赛杯止步第三轮',
     `${m.pens?'点球大战 '+m.pens.join('–')+'。':''}${m.nextCup?'晋级签位为 10.28 客战曼城，三天后还要踢切尔西。':'没有下一轮，空出一天训练。'}本局到此结束。`,'赛季对照 · 布莱顿在第 65 和 69 分钟各入一球，曼联 2–3 出局。'];
   if(g.mode==='P10')return [win?'从两球落后到逆转':level?'追平了，补时还没白等':'终场前没能追回来',`赛季对照 · 双方战成 4–4。你的结果让这轮联赛积分变化 ${signed(points(score)-1)} 分。`,'只统计接手后的补时阶段。'];
+  if(g.mode==='seven')return seasonRecap(g);
   const t=table(g),final=m.id==='P15',pass=t.earned>=4;
   const title=final?(pass?'救火成功':'未达目标，等待复审'):win?'拿下这一场':level?'终场握手言和':'没能守住这一场';
   const detail=final?`三场英超拿到 ${t.earned} 分，目标 4 分。联赛累计 ${t.pts} 分，净胜球 ${signed(t.gd)}，较同期${t.delta===0?'积分持平':`积分 ${signed(t.delta)}`}。`:
@@ -3517,25 +3807,64 @@ function comparison(m){
 function report(){
   const m=g.current,[title,detail,personal]=jumpResult(m);
   const totalsBySide=[totals(m,0),totals(m,1)];
-  const more=g.mode==='rescue'&&m.id!=='P15';
+  const more=isSeries(g)&&m.id!=='P15';
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
-      <div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
+      ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
       ${comparison(m)}
+      ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
-      <button class="text-button" data-act="shots">${g.mode==='rescue'?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
+      <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
     </article>
     <article class="pane recap">
       <div class="subhead">${roleBadge()}<small>${g.training?'固定教学':'模拟局'} #${g.seed}</small></div>
       ${m.actions.map(a=>`<div class="step"><b><span>${a.minute}</span>${a.title}<em>${a.after.join('–')}</em></b><p>${a.text}</p>${a.job?`<small class="task">${a.job}　${a.success?'✓ 达标':'未达标'}</small>`:''}<small>代价　${a.risk}</small></div>`).join('')}
-      ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:g.mode==='rescue'?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
+      ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:isSeries(g)?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
       <div class="result-commands">
         ${g.mode==='corner'?button('challenge','发给朋友挑战','full'):''}
-        ${more?button('next','下一场 · '+SEASON[RUN[g.done.length+1]].opp,'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
+        ${more?button('next',nextLabel(),'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
         <div class="row">${button('again',more?'从首场重来':'同局重试','','retry')}${g.mode==='corner'&&!challenger?button('random','自由重赛'):button('back','主菜单')}</div>
       </div>
     </article>
   </section>`;
+}
+
+function preferredSeries(){
+  return ['seven','rescue'].filter(k=>unfinished(saved[k]?.game)).sort((a,b)=>saved[b].ts-saved[a].ts)[0]||'seven';
+}
+function nextLabel(){
+  const id=fixtures(g)[g.done.length+1];
+  if(g.mode==='seven'&&BREAKS.includes(id))return id==='P13'?'11.29 · 走进录像室':'12.09 · 定位球会议';
+  return '下一场 · '+SEASON[id].opp;
+}
+function storyView(){
+  const scene=meeting(g),t=table(g),start=g.done.length;
+  const upcoming=NOVEMBER.slice(start,start===6?7:start+3);
+  return `${head('七场接管')}<section class="meeting">
+    <div class="chapter">
+      <span class="kicker">2026/27　·　${ROLES[g.role]}手记</span>
+      <div class="big-date">${scene.date.replace('.',' / ')}</div>
+      <div class="at">${scene.place}</div>
+      <div class="brief">${10+g.done.filter(m=>SEASON[m.id].comp==='英超').length} 轮　<b>${t.pts}</b> 分　净胜球 <b>${signed(t.gd)}</b></div>
+      <div class="next-games">${upcoming.map(id=>{
+        const s=SEASON[id];
+        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.home?'主场':'客场'}</span>`;
+      }).join('')}</div>
+      <button class="text-button" data-act="schedule">${icon('book',17)} 查看七场赛程</button>
+    </div>
+    <article class="pane decision">
+      <div class="subhead"><strong>场外决定　${g.notes.length+1} / 3</strong><small>${t.earned} / 6 联赛积分</small></div>
+      <h2>${scene.name}</h2><p>${scene.text}</p>
+      <p class="voice">${scene.voice}</p>
+      <div class="options">${scene.options.map(([title,desc],i)=>`<button class="option" data-act="pick:${i}" aria-pressed="${pick===i}"><span>${'AB'[i]}</span><div><b>${title}</b><small>${desc}</small></div></button>`).join('')}</div>
+      <button class="btn red full" data-act="commit" ${pick===-1?'disabled':''}>${pick<0?'选择下一步':`确认 · 前往${SEASON[g.current.id].home?'老特拉福德':SEASON[g.current.id].opp+'客场'}`}</button>
+    </article></section>`;
+}
+function finalStrip(){
+  return `<button class="season-strip" data-act="schedule" aria-label="查看七场赛程与战报">${games(g).map(m=>{
+    const s=scoreOf(m),p=points(s);
+    return `<span class="outcome-${p}">${SEASON[m.id].date}<b>${s.join('–')}</b>${p===3?'胜':p===1?'平':'负'}</span>`;
+  }).join('')}</button>`;
 }
 
 // OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
@@ -3543,15 +3872,25 @@ function report(){
 const SITE='https://wengqidaifeng-code.github.io/save-man-utd/';
 const ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const paths=['corner','rescue','C03','P10'],identities=['coach','player','rookie'];
-function checksum(bits){
+function checksum(bits,width=52){
   let crc=0x93;
-  for(let i=0;i<52;i++){
+  for(let i=0;i<width;i++){
     crc=((crc<<1)&255)^(((crc>>7)^Number(bits&1n))?7:0);
     bits>>=1n;
   }
   return crc;
 }
 function encode(a){
+  // 七场线的 17 项二选一操作用最高位的 1 标记长度，旧 12 位码按原格式读取。
+  if(a.mode==='seven'){
+    const moves=a.log.reduce((r,n)=>r*2+n,1);
+    const flags=identities.indexOf(a.role)*4+['match','story','result'].indexOf(a.screen);
+    let bits=(BigInt(a.seed)<<22n)+BigInt(flags*262144+moves);
+    bits=bits*256n+BigInt(checksum(bits,54));
+    let code='';
+    for(let i=0;i<13;i++){code=ALPHABET[Number(bits&31n)]+code;bits>>=5n}
+    return 'S'+code.slice(0,4)+'-'+code.slice(4,9)+'-'+code.slice(9);
+  }
   const flags=paths.indexOf(a.mode)*64+identities.indexOf(a.role)*16+a.def*4+Number(a.training)*2+Number(a.screen==='result');
   const moves=a.log.reduce((r,n)=>2*r+n,0);
   let bits=(BigInt(a.seed)<<20n)+BigInt(flags*4096+a.log.length*256+moves);
@@ -3562,6 +3901,20 @@ function encode(a){
 }
 function decode(raw){
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  if(str.length===14&&str[0]==='S'){
+    let n=0n;
+    for(const ch of str.slice(1)){
+      const v=ALPHABET.indexOf(ch);if(v<0)throw Error();
+      n=n*32n+BigInt(v);
+    }
+    const bits=n>>8n;
+    if(checksum(bits,54)!==Number(n&255n))throw Error();
+    const flags=Number((bits>>18n)&15n),log=[];
+    let history=Number(bits&262143n);if(!history)throw Error();
+    while(history>1){log.unshift(history&1);history>>=1}
+    return replay({version:VERSION,pack:PACK,mode:'seven',role:identities[flags>>2],
+      screen:['match','story','result'][flags&3],seed:Number(bits>>22n),log,def:0,training:false});
+  }
   if(str.length!==12)throw Error();
   let bits=0n;
   for(const letter of str){
@@ -3611,12 +3964,12 @@ function transferDialog(k){
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="20" placeholder="输入 12 位进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="20" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
     ev.preventDefault();
-    try{previewSave($('#importCode').value)}catch{$('#codeError').textContent='进度码有误，请检查 12 个字母或数字。'}
+    try{previewSave($('#importCode').value)}catch{$('#codeError').textContent='进度码有误，请检查字母和数字。'}
   };
   attachCopy('copyURL',url);
 }
@@ -3632,7 +3985,7 @@ function previewSave(code){
   incoming=run;
   const m=run.current;
   modal('接着这一局玩？',`<h4>${MODES[run.mode].name} · ${ROLES[run.role]}</h4>
-    <p>曼联 ${scoreOf(m).join('–')} ${SEASON[m.id].opp}　${run.screen==='result'?'已完场':m.clock[m.actions.length]}</p>
+    <p>${run.screen==='story'?meeting(run).name:'曼联 '+scoreOf(m).join('–')+' '+SEASON[m.id].opp+'　'+(run.screen==='result'?'已完场':m.clock[m.actions.length])}</p>
     <p>${saved[run.mode]?'确认后将替换这台设备上该赛程的进度。':'确认后会在这台设备上保存一份进度。'}两台设备之后各自存档。</p>
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
@@ -3656,8 +4009,8 @@ function checkLink(){
 const locks=new Set();
 let prior=null;
 function render(reset=true){
-  document.body.className=screen+(prefs.fast?' fast':'');
-  main.innerHTML=({home,setup,match,result:report})[screen]();
+  document.body.className=(screen==='story'?'interlude':screen)+(prefs.fast?' fast':'');
+  main.innerHTML=({home,setup,match,result:report,story:storyView})[screen]();
   if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function modal(title,content){
@@ -3669,22 +4022,23 @@ function help(){
   modal('玩法与设置',`<p><b>先看球场，再下决定</b></p>
    <p>红色是曼联，向上进攻。第一次点击预览跑位与可能露出的空当，第二次点同一项，或点确认按钮执行。每场做两次决定，战报会列出每脚射门。</p>
    <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
-   <p>四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
+   <p>七场接管从 11 月 18 日开始，五轮联赛目标 6 分。四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
    <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
-   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
+   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.3.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。号码为站位示意。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.4.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。号码为站位示意。</p>`);
 }
 function schedule(){
   const t=table(g);
-  modal('四场救火',`<p>接手时 12 轮积 8 分。三场联赛目标 4 分，同期基准 3 分。点已结束的场次可回看。</p>
-    ${RUN.map((id,i)=>{
+  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>
+    ${fixtures(g).map((id,i)=>{
       const s=SEASON[id],m=games(g)[i];
-      return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i?'进行中':'未开始'}</span></button>`;
+      return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i&&g.screen!=='story'?'进行中':'未开始'}</span></button>`;
     }).join('')}
     <p>已结束的联赛拿到 ${t.earned} 分，累计 ${t.pts} 分，净胜球 ${signed(t.gd)}。与同期相比，积分变化 ${signed(t.delta)} 分。</p>
-    <p>${g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
+    ${g.mode==='seven'?g.notes.map(n=>`<p><b>${n.date} · ${n.name}</b><br>${n.effect}</p>`).join(''):''}
+    <p>${g.mode==='seven'?progressNote(g):g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
     <p>体能负荷 · ${['轻','中','重'][g.load]}。${g.screen==='result'?'本场的高强度前插会影响下场。':'上场的高强度前插会影响本场。'}</p>
     <p class="fine">所有比分曼联在前。缺少全联赛赛果，不推算本线排名。</p>`);
 }
@@ -3722,7 +4076,9 @@ function choosePick(i){
   tone(0);
 }
 function confirmPick(){
-  if(pick<0||g.screen!=='match')return;
+  if(pick<0)return;
+  if(g.screen==='story'){commit(g,pick);tone(1);showGame();return}
+  if(g.screen!=='match')return;
   const before=scoreOf(g.current)[0];
   commit(g,pick);tone(scoreOf(g.current)[0]>before?2:1);showGame();
 }
@@ -3751,12 +4107,12 @@ function dispatch(act){
       if(saved.corner?.game.screen==='match'){g=replay(saved.corner.game);showGame()}
       else begin('corner','coach',93,true);
       break;
-    case 'choose':challenger=null;mode='rescue';role=saved.rescue?.game.role||'coach';screen='setup';render();break;
+    case 'choose':challenger=null;mode=preferredSeries();role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'chooseMode':mode=val;render(false);break;
     case 'chooseRole':role=val;render(false);break;
     case 'start':{
       const old=saved[mode]?.game;
-      if(old&&(old.screen==='match'||mode==='rescue'&&old.log.length<8))askRestart('fresh');
+      if(unfinished(old))askRestart('fresh');
       else begin(mode,role);
       break;
     }
@@ -3775,7 +4131,7 @@ function dispatch(act){
     case 'next':advance(g);showGame();break;
     case 'again':
       if(challenger){g=newGame('corner',g.role,g.seed,g.training,g.def);showGame()}
-      else if(g.mode==='rescue'&&g.done.length<3)askRestart('repeat');
+      else if(isSeries(g)&&g.done.length<fixtures(g).length-1)askRestart('repeat');
       else begin(g.mode,g.role,g.seed,g.training,g.def);break;
     case 'repeat':begin(g.mode,g.role,g.seed,g.training,g.def);break;
     case 'random':begin('corner',g.role,randomSeed(),false,randomSeed()%3);break;

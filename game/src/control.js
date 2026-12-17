@@ -1,8 +1,8 @@
 const locks=new Set();
 let prior=null;
 function render(reset=true){
-  document.body.className=screen+(prefs.fast?' fast':'');
-  main.innerHTML=({home,setup,match,result:report})[screen]();
+  document.body.className=(screen==='story'?'interlude':screen)+(prefs.fast?' fast':'');
+  main.innerHTML=({home,setup,match,result:report,story:storyView})[screen]();
   if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function modal(title,content){
@@ -14,22 +14,23 @@ function help(){
   modal('玩法与设置',`<p><b>先看球场，再下决定</b></p>
    <p>红色是曼联，向上进攻。第一次点击预览跑位与可能露出的空当，第二次点同一项，或点确认按钮执行。每场做两次决定，战报会列出每脚射门。</p>
    <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
-   <p>四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
+   <p>七场接管从 11 月 18 日开始，五轮联赛目标 6 分。四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
    <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
-   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
+   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.3.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。号码为站位示意。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.4.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。号码为站位示意。</p>`);
 }
 function schedule(){
   const t=table(g);
-  modal('四场救火',`<p>接手时 12 轮积 8 分。三场联赛目标 4 分，同期基准 3 分。点已结束的场次可回看。</p>
-    ${RUN.map((id,i)=>{
+  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>
+    ${fixtures(g).map((id,i)=>{
       const s=SEASON[id],m=games(g)[i];
-      return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i?'进行中':'未开始'}</span></button>`;
+      return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i&&g.screen!=='story'?'进行中':'未开始'}</span></button>`;
     }).join('')}
     <p>已结束的联赛拿到 ${t.earned} 分，累计 ${t.pts} 分，净胜球 ${signed(t.gd)}。与同期相比，积分变化 ${signed(t.delta)} 分。</p>
-    <p>${g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
+    ${g.mode==='seven'?g.notes.map(n=>`<p><b>${n.date} · ${n.name}</b><br>${n.effect}</p>`).join(''):''}
+    <p>${g.mode==='seven'?progressNote(g):g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
     <p>体能负荷 · ${['轻','中','重'][g.load]}。${g.screen==='result'?'本场的高强度前插会影响下场。':'上场的高强度前插会影响本场。'}</p>
     <p class="fine">所有比分曼联在前。缺少全联赛赛果，不推算本线排名。</p>`);
 }
@@ -67,7 +68,9 @@ function choosePick(i){
   tone(0);
 }
 function confirmPick(){
-  if(pick<0||g.screen!=='match')return;
+  if(pick<0)return;
+  if(g.screen==='story'){commit(g,pick);tone(1);showGame();return}
+  if(g.screen!=='match')return;
   const before=scoreOf(g.current)[0];
   commit(g,pick);tone(scoreOf(g.current)[0]>before?2:1);showGame();
 }
@@ -96,12 +99,12 @@ function dispatch(act){
       if(saved.corner?.game.screen==='match'){g=replay(saved.corner.game);showGame()}
       else begin('corner','coach',93,true);
       break;
-    case 'choose':challenger=null;mode='rescue';role=saved.rescue?.game.role||'coach';screen='setup';render();break;
+    case 'choose':challenger=null;mode=preferredSeries();role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'chooseMode':mode=val;render(false);break;
     case 'chooseRole':role=val;render(false);break;
     case 'start':{
       const old=saved[mode]?.game;
-      if(old&&(old.screen==='match'||mode==='rescue'&&old.log.length<8))askRestart('fresh');
+      if(unfinished(old))askRestart('fresh');
       else begin(mode,role);
       break;
     }
@@ -120,7 +123,7 @@ function dispatch(act){
     case 'next':advance(g);showGame();break;
     case 'again':
       if(challenger){g=newGame('corner',g.role,g.seed,g.training,g.def);showGame()}
-      else if(g.mode==='rescue'&&g.done.length<3)askRestart('repeat');
+      else if(isSeries(g)&&g.done.length<fixtures(g).length-1)askRestart('repeat');
       else begin(g.mode,g.role,g.seed,g.training,g.def);break;
     case 'repeat':begin(g.mode,g.role,g.seed,g.training,g.def);break;
     case 'random':begin('corner',g.role,randomSeed(),false,randomSeed()%3);break;
