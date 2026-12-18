@@ -4,7 +4,21 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
-**[0.8 夏天重来 · 四线争冠](https://wengqidaifeng-code.github.io/save-man-utd/?v=080#summer)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/#summer)
+### 0.9 卡灵顿纪事
+
+[首训无人机事件](https://wengqidaifeng-code.github.io/save-man-utd/?v=090#drone) · [全部九份档案](https://wengqidaifeng-code.github.io/save-man-utd/?v=090#stories) · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/?v=090#drone)
+
+独立试玩不改存档。选好首训方案后，比赛引擎会用同一组 32 场模拟对比半场机会质量。预期进球是游戏内估算，每次重试只改变赛前决定。
+
+正式比赛中，在比赛中心点「卡灵顿纪事」下的「去决定」。夏天开局有九条，11 月接管有六条，四场救火有四条。比赛开始后未选的事件会归档。存档与进度码会记录已做的决定。旧引擎存档仍沿用原规则。
+
+- 夏天带队时，可以按[曼联披露的巴莱巴伤情](https://www.manutd.com/en/news/baleba-closing-on-return-to-fitness-brighton-16-sept)安排康复。选择任一计划后，他会暂别阵容，仍能帮队友分析布莱顿。费用、天数与再伤风险均属推演。
+- [首训录像外流](https://www.skysports.com/football/news/13614159/manchester-united-drone-footage-of-mauricio-pochettinos-first-training)后，拍摄者[表示已撤片并道歉](https://www.skysports.com/football/news/13614271/manchester-united-drone-operator-removes-training-footage-of-mauricio-pochettinos-first-training-session-and-apologises)。选择保留口令，客战葡体时会核对上半场有没有变阵。
+- [11 月 29 日抗议](https://news.sky.com/story/police-called-to-manchester-uniteds-training-ground-after-protest-13617991)时留下的电话会影响 12 月 5 日的大巴事件。选不选直接通话，又会影响欧冠赛前发布会。其余报道可在档案内查阅。
+
+每份档案区分报道和虚构决策。现实比分仅供对照，不覆盖本局结果。手机浏览器如仍显示旧版，请刷新。同一设备上的不同域名分别保存进度，可以使用游戏里的进度码转移。
+
+**[夏天重来 · 四线争冠](https://wengqidaifeng-code.github.io/save-man-utd/?v=090#summer)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/#summer)
 
 选主帅，从 8 月 22 日客场挑战赫尔城开始。巴莱巴 8 月 25 日报到。11 月 12 日董事会复审，第 15 轮保留圣诞前快照，联赛在 5 月 30 日收官。若打进欧冠决赛，最后一战是 6 月 5 日。赛前可独立执教或委托助教一场。
 
@@ -58,6 +72,8 @@
 - [补时角球](prototypes/stoppage-time.html)与[积分榜试算](prototypes/standings-sandbox.html)：下载后用浏览器打开，无需安装或联网。GitHub 文件预览不执行 HTML。
 
 ## 开发与复测
+
+运行 `node game/qa/chronicle.test.cjs` 检查九条事件、跨场反馈及进度码。用 `node game/qa/chronicle-browser.cjs http://127.0.0.1:8317/` 检查试玩、备战、存读档与赛后反馈。请先在仓库根目录启动相应端口的静态服务器。
 
 源码在 `game/src/`。运行 `node game/build.cjs` 生成根目录的单文件游戏，运行 `node game/qa/engine.test.cjs` 、`node game/qa/seven.test.cjs` 和 `node game/qa/squad.test.cjs` 做引擎回归。安装 Playwright Core 和 Edge 后可运行 `node game/qa/seven-browser.cjs`。使用 GitHub Pages 从 main 分支根目录发布。浏览器测试需安装 Playwright Core 和 Edge，在 game 目录运行 `node qa/transfer.test.cjs http://127.0.0.1:49273/`，测试前在仓库根目录启动对应的本地静态服务器。
 

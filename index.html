@@ -621,6 +621,43 @@ dialog:has(.scoutfacts) .modal-content .fine a{color:var(--gold)}
  .target b{font-size:13px}
  .target em small{font-size:11px}
 }
+.file-promo,.file-promo button,.press-desk button,.press-desk button span,.file-row,.file-actions{display:flex;align-items:center}
+.file-promo{background:linear-gradient(112deg,#7b1722,#32151b 70%);border:1px solid #ea68754d;border-radius:9px;justify-content:space-between}
+.file-promo button{min-height:46px;justify-content:center;gap:6px;font-weight:750;font-size:14px;padding:0 10px}
+.file-promo button+button{font-weight:500;font-size:13px;color:#ffe1be}
+.file-promo small,.file-row time{font:bold 13px monospace;color:var(--gold)}
+.press-desk{border:1px solid var(--line);border-radius:9px;background:#ffffff04;margin:10px 0;padding:0 12px;font-size:14px}
+.press-desk strong{display:block;margin:10px 0 4px;color:var(--gold)}
+.press-desk button{justify-content:space-between;text-align:left;width:100%;gap:6px;padding:8px 0;min-height:41px}
+.press-desk button:first-child span{color:var(--quiet);font-size:12px}
+.press-desk button+button,.press-desk p+button{border-top:1px solid var(--line)}
+.press-desk button:not(:first-child) b{color:var(--gold);white-space:nowrap;font-size:13px}
+.press-desk p{margin:0 0 10px;color:#dddfdf;font-size:13px}
+.file-row{gap:15px;text-align:left;width:100%;border-top:1px solid var(--line);padding:11px 1px}
+.file-row span{flex:1;font-size:15px}
+.file-row small,.case-file .reply small{display:block;margin-top:3px;color:var(--quiet);line-height:1.55}
+.file-row:hover,.file-promo button:hover{background:#ffffff0f}
+.case-file header{display:block;position:relative;padding:16px;border-left:4px solid #fa4257;background:repeating-linear-gradient(-53deg,transparent 0 16px,#ffffff08 16px 17px),linear-gradient(108deg,#851625,#380f17 90%);overflow:hidden}
+.case-file header small{font:700 12px monospace;color:#ffd6b1}
+.case-file h2{position:relative;text-wrap:balance;font-size:clamp(19px,5vw,23px);line-height:1.3;margin:6px 0 0}
+.drone{position:absolute;right:-4px;top:1%;height:96%;transform:rotate(9deg);opacity:.29}
+.case-file{font-size:14px;line-height:1.65}
+.file-fact{background:#efe9dc;color:#27211e;padding:13px 15px}
+.file-fact a{display:inline-block;margin:6px 14px 0 0;color:#8b1526;font-weight:650;font-size:13px}
+.case-file h4{color:var(--gold);margin:16px 0 4px}
+.case-file p{margin:5px 0 9px}
+.case-file aside,.file-solved{border-left:3px solid var(--gold);background:#ffd38510;padding:9px 12px;margin-top:10px}
+.case-file .reply{padding:10px 12px;margin:8px 0}
+.case-file .reply:hover{border-color:#fa6574}
+.case-file .reply:disabled{opacity:.6}
+.trial-data{background:#142b24;border:1px solid #7be3aa44;border-radius:9px;padding:11px 14px;margin:12px 0}
+.trial-data div{display:flex;justify-content:space-between;align-items:center;margin:5px 0}
+.trial-data strong{font:700 17px monospace;color:#96ecc3}
+.trial-data small{display:block;color:#c9dad2}
+.file-actions{gap:9px;flex-wrap:wrap;margin:14px 0}
+.file-actions .btn{flex:1;padding-inline:8px;font-size:14px}
+.file-actions .full{flex-basis:100%}
+@media(max-width:380px){.file-promo button,.file-promo button+button{font-size:12px;padding-inline:6px;gap:3px}.file-row{gap:8px}.file-promo small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3486,7 +3523,7 @@ function meeting(g){
   const chapter=g.notes.length,who=teamIndex(g.role),t=table(g);
   const previous=g.done.at(-1),good=t.earned>=3;
   if(!chapter)return {
-    date:'11.18',place:'卡灵顿 · 第一次合练',name:'白板上的第一笔',
+    date:'11.18',place:'卡灵顿 · 接管会议',name:'白板上的第一笔',
     text:'下雨了。草皮上只剩一小块地方能练球。四天后是利物浦，随后是里斯本，再回主场。助教把两件训练背心挂在门把上，只够磨合一套打法。',
     voice:['“先教他们什么时候往前扑，还是先教他们怎么一起退？”','队友都在等你发口令。你先带他们练哪一种？','梯队教练发来短信。“别抢镜头，先让他们知道去哪找你。”'][who],
     options:[
@@ -4116,8 +4153,9 @@ function staffPower(g,m,minute,slot){
  const rival=minute>=60?Math.sign(a-b):0;
  const change=m.plans.at(-1)[0],adapting=change&&minute-change<=9?(s.authority<55?.035:.012):0;
  const demand=m.talk===2?(minute<=25?.033:minute>70?-.025:0):0;
- const up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
- const risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
+ let up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
+ let risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
+ if(s.press)[up,risk]=pressPower(g,m,minute,xi,up,risk);
  // 长赛季对手会针对连续使用的阵型，场上优势也有上限。
  if(g.career){
   const repeats=g.done.slice(-4).filter(v=>v.scheme===m.scheme).length;
@@ -5996,6 +6034,183 @@ function registerSigning(g,n){
   return shirtNo;
 }
 
+// 顺序即存档编号。每条报道与玩家能改变的部分分开，追加条目时不重排。
+const PRESS_FILES=[
+ {id:'P02',date:'08.25',tag:'引援',title:'体检单上的问号',
+ fact:'曼联从布莱顿签下卡洛斯·巴莱巴。新援到队时已有伤在身，加盟并不意味着立即可以首发。',
+ links:[['曼联官网','https://www.manutd.com/en/teams/mens-team/carlos-baleba'],['伤情更新','https://www.manutd.com/en/news/baleba-closing-on-return-to-fitness-brighton-16-sept']],
+ ask:'选择后按带伤报到推演，巴莱巴暂离可用阵容。医疗组估算常规康复需 46 天。如何安排？',
+ options:[['拨 £150k 做专项康复','每 4 天多恢复 1 天。复出更早，但初期再伤风险更高。'],['先养好，稳妥复出','不额外支出。复出体能 86，再伤风险较低。']]},
+ {id:'K03',date:'09.16',tag:'联赛杯',title:'旧东家来敲门',
+ fact:'联赛杯第三轮，曼联在老特拉福德对阵布莱顿。赛前卡里克表示，巴莱巴仍在恢复，预计要等国际比赛日后才能参赛。',
+ links:[['曼联官网','https://www.manutd.com/en/news/baleba-closing-on-return-to-fitness-brighton-16-sept']],
+ ask:'录像室里，助教按下暂停。谁来讲布莱顿的第一脚出球？',
+ options:[['让巴莱巴画出接应点','团结 +2。即使还在养伤，也能通过讲解让全队开局半小时反抢更有威胁。'],['分析师重新拆解录像','权威 +2。开场半小时降低失位风险，进攻投入也略少。']]},
+ {id:'P08',date:'10.21',tag:'客场看台',title:'远征军还在等人',
+ fact:'曼联在欧冠客场 1 比 4 负于科莫。卡里克赛后向随队远征的球迷道歉，谈到球队在强度上的不足。',
+ links:[['曼联官网','https://www.manutd.com/en/news/press-conference-q-and-a-carrick-apologises-to-fans-after-como']],
+ ask:'球迷联络员想收一段给远征军的语音。周末主场，敢把什么话说满？',
+ options:[['承诺从开场就高压','球迷 +3。下一场用最高档压迫开局，赛后看台会对账。'],['不许诺场面，先守住后场','团结 +2。下一场失球不超过 1 个，董事会才认可。']]},
+ {id:'P11',date:'11.19',tag:'训练保密',title:'卡灵顿上空的十二分钟',
+ fact:'波切蒂诺带曼联首训，一架无人机拍下训练，约 12 分钟的片段被传到 YouTube。11 月 20 日，拍摄者表示已撤下视频并道歉。没有证据表明利物浦看过录像。',
+ links:[['曼联首训','https://www.manutd.com/en/news/training-update-ahead-of-anfield-clash-nov-2026'],['天空体育','https://www.skysports.com/football/news/13614159/manchester-united-drone-footage-of-mauricio-pochettinos-first-training'],['撤片回应','https://www.skysports.com/football/news/13614271/manchester-united-drone-operator-removes-training-footage-of-mauricio-pochettinos-first-training-session-and-apologises']],
+ ask:'距安菲尔德开球还有两天。队长拿着两套角球手势走过来。「教练，明天还练原来那套吗？」',
+ options:[['关门重练，换掉口令','可出场球员体能 −3。上半场回防更稳，前 20 分钟磨合会拖慢进攻。'],['保留口令，给球员放半天假','可出场球员体能 +3。要求上半场不变阵，去里斯本时复盘执行情况。'],['只在白板上改第一套跑位','权威 −2。开场 20 分钟进攻更积极，身后空当也更大。']]},
+ {id:'U05',date:'11.25',tag:'欧冠客场',title:'里斯本的客队更衣室',
+ fact:'离开葡萄牙体育将近七年，布鲁诺·费尔南德斯以曼联球员身份重返老东家。他说自己仍会看葡体的比赛。',
+ links:[['曼联官网','https://www.manutd.com/en/news/bruno-i-still-watch-sportings-games-nov-2026?t=y']],
+ ask:'客队通道口，老熟人都想和 B 费打个招呼。赛前最后十分钟交给谁？',
+ options:[['让 B 费带队认场','队长士气 +4。上半场他在场时，进攻组织更顺畅。'],['助教领队，给旧友留点时间','团结 +3。安排其他人分担组织，队长休息至少 20 分钟再奖励士气。']]},
+ {id:'P13',date:'11.29',tag:'球迷联络',title:'训练基地门外，警车来了',
+ fact:'一小群球迷在卡灵顿训练基地抗议，警方接报到场，抗议和平结束。这次发生在对布伦特福德的比赛之后。',
+ links:[['天空新闻','https://news.sky.com/story/police-called-to-manchester-uniteds-training-ground-after-protest-13617991']],
+ ask:'散场了，联络员的手机上还有几条未读消息。要不要给球迷代表留一条直线？',
+ options:[['留电话，承诺下次直接对话','球迷 +5、董事会 −3。下回遇到抗议，队长需要接电话。'],['请俱乐部统一回复','董事会 +3、球迷 −3。下回若愿意开口，还有机会修复关系。']]},
+ {id:'P13',date:'12.01',tag:'管理层',title:'总监走了，谁签冬窗计划？',
+ fact:'曼联发布公告，足球总监杰森·威尔科克斯离任。距离一月转会窗还有一个月。',
+ links:[['曼联官网','https://www.manutd.com/en/news/club-statement-jason-wilcox-departs-role-at-man-united']],
+ ask:'球探报告堆在桌边。新负责人要接手一份怎样的预算？',
+ options:[['保住工资空间，先谈续约','董事会 +3。新版长赛季在预算和三档上限允许时，将 £5.20m 转会费折成每周 £100k 薪资空间。'],['不动引援预算，要求成绩背书','权威 +3。接下来两轮联赛至少拿 4 分，否则董事会追责。']]},
+ {id:'U06',date:'12.06',tag:'高层回应',title:'大巴开走了，问题还在',
+ fact:'对考文垂一战后，阿夫拉姆·格雷泽表示能理解球迷的挫败感，同时对抗议者采取的做法感到失望。',
+ links:[['卫报','https://www.theguardian.com/football/2026/dec/06/manchester-united-coventry-protest-glazer-family-jim-ratcliffe']],
+ ask:'记者把话筒推过来。「车上答应的事，谁来跟进？」',
+ options:[['公布球迷意见回执','董事会 −3。大巴上直接沟通过，球迷 +6。若当时关窗，球迷 +2。'],['让球员专心备战欧冠','团结 +3、球迷 −2。主场赢球才能挽回看台。']]},
+ {id:'P15',date:'12.11',tag:'更衣室',title:'缺席战术会，晚饭谁请？',
+ fact:'波切蒂诺谈到伤员也要参加战术会议。利桑德罗·马丁内斯主动要求参会，另一位未具名的伤员缺席后，主帅提到了请客吃饭。',
+ links:[['独立报','https://www.independent.co.uk/bulletin/sport/man-utd-mauricio-pochettino-injured-player-demands-b3101238.html']],
+ ask:'白板前多摆几把椅子，还是让康复组自己安排时间？',
+ options:[['伤员也来讲对手的跑位','团结 +3、权威 −1。存档中有伤员参会，前半小时协防更稳。'],['送录像到康复室','权威 +2。每名伤员士气 +5，不改变医疗恢复日期。']]}
+];
+function pressRecord(g,i){return g.staff.press?.find(r=>r.i===i)}
+function pressSquad(g){return g.career?registered(g):numbers}
+function pressInjured(g){return pressSquad(g).filter(n=>g.career?g.club.squad[n].med:g.club.squad[n].injury||n===30)}
+function pressReady(g,i){
+ const story=PRESS_FILES[i];
+ return g.screen==='camp'&&story&&story.id===g.current.id&&!pressRecord(g,i);
+}
+function pressMissing(g,i,k){
+ if(i===0&&k===0&&g.career.fund<150)return '专项康复需要 £150k，预算不足';
+ if(i===4&&k===0)return ruledOut(g,8);
+ return '';
+}
+function respondPress(g,cmd){
+ const code=cmd[2],i=Math.floor(code/3),k=code%3;
+ if(cmd.length!==3||!Number.isInteger(code)||!pressReady(g,i)||!PRESS_FILES[i].options[k]||pressMissing(g,i,k))throw Error('该事件当前不可处理');
+ const s=g.staff,c=g.club,p=c.squad,r={i,k,notes:[]},a=k===0;
+ (s.press??=[]).push(r);
+ const adjust=(obj,key,d)=>obj[key]=bound(obj[key]+d);
+ switch(i){
+ case 0:
+  noteInjury(g,20,'带伤加盟 · 复健计划',46);
+  p[20].med.plan=a?1:2;p[20].med.setAt=g.current.id;
+  if(a){g.career.fund-=150;g.career.ledger.unshift('巴莱巴专项康复 · 支出 £150k')}
+  r.notes.push('巴莱巴进入康复室。下一场起教练可调整康复计划。');
+  break;
+ case 1:adjust(s,a?'unity':'authority',2);break;
+ case 2:adjust(a?c:s,a?'fans':'unity',a?3:2);break;
+ case 3:
+  if(k===2)adjust(s,'authority',-2);
+  else for(const n of pressSquad(g))if(!ruledOut(g,n))adjust(p[n],'energy',a?-3:3);
+  break;
+ case 4:adjust(a?p[8]:s,a?'mood':'unity',a?4:3);break;
+ case 5:adjust(c,'fans',a?5:-3);adjust(s,'board',a?-3:3);break;
+ case 6:{
+  adjust(s,a?'board':'authority',3);
+  if(a&&g.career?.escrow!==undefined){
+   const b=g.career,w=b.rebalance<3&&b.fund>=5200?100:0;
+   if(w)b.rebalance++;
+   b.fund-=52*w;b.cap+=w;
+   const msg=!w?'预算不足一档或已到上限，维持原分配。':`冬窗规划 · 转会费 ${gameMoney(52*w)} 转为周薪空间 £${w}k。`;
+   b.ledger.unshift(msg);r.notes.push(msg);
+  }
+  break;
+ }
+ case 7:adjust(s,a?'board':'unity',a?-3:3);adjust(c,'fans',a?(c.news[1]===1?2:6):-2);break;
+ case 8:
+  r.present=pressInjured(g);
+  adjust(s,'authority',a?-1:2);
+  if(a)adjust(s,'unity',3);
+  else for(const n of r.present)adjust(p[n],'mood',5);
+  break;
+ }
+ return r;
+}
+function pressPower(g,m,t,xi,up,risk){
+ if(m.id==='P11'&&t<=45){
+  const k=pressRecord(g,3)?.k;
+  if(k===0){risk-=.023;if(t<=20)up-=.016}
+  if(k===2&&t<=20){up+=.035;risk+=.018}
+ }
+ if(m.id==='K03'&&t<=30){
+  const k=pressRecord(g,1)?.k;
+  if(k===0)up+=.026;
+  if(k===1){risk-=.021;up-=.009}
+ }
+ if(m.id==='U05'&&t<=45&&pressRecord(g,4)?.k===0&&xi.includes(8))up+=.024;
+ const meeting=pressRecord(g,8);
+ if(m.id==='P15'&&t<=30&&meeting?.k===0&&meeting.present.length)risk-=.018;
+ return [up,risk];
+}
+function settlePress(g,m){
+ const s=g.staff,c=g.club,[a,b]=scoreOf(m),pts=a>b?3:a===b?1:0;
+ const mins=n=>m.ratings.find(row=>row.n===n)?.mins||0;
+ for(const r of s.press){
+  const first=r.k===0;
+  function note(msg,obj,key,delta){
+   if(obj){
+    const prev=obj[key];obj[key]=bound(prev+delta);
+    const label={fans:'球迷',authority:'权威',board:'董事会',mood:'士气',unity:'团结'}[key];
+    msg+=` · ${label} ${obj[key]-prev>=0?'+':''}${obj[key]-prev}`;
+   }
+   r.notes.push(`${SEASON[m.id].date}　${msg}`);
+   (m.pressReport??=[]).push(msg);m.log.push(msg);
+  }
+  switch(m.id){
+  case 'P06':
+   if(r.i===0)note(c.squad[20].med&&mins(20)===0?'巴莱巴仍在康复，继续保护。':`巴莱巴回到可选名单，出场 ${mins(20)} 分钟。`);
+   break;
+  case 'K03':
+   if(r.i===1)note(first?'巴莱巴的讲解用在了开局反抢中。':'开场半小时优先守住身后。');
+   break;
+  case 'P08':
+   if(r.i===2){
+    if(first)note(m.plans[0][2]===2?'兑现开场高压':'开场强度没达到承诺',c,'fans',m.plans[0][2]===2?4:-6);
+    else note(`主场丢了 ${b} 球`,s,'board',b<=1?3:-3);
+   }
+   break;
+  case 'P11':
+   if(r.i===3){
+    r.changed=m.plans.some(([t,shape])=>t<45&&shape!==m.plans[0][1]);
+    note(['上半场用了新口令，开局多花了些时间磨合。',r.changed?'上半场临时改阵，队长记在了本子上。':'半场没改阵，队长把白板拍了下来。','新跑位只在开局二十分钟投入使用。'][r.k]);
+   }
+   break;
+  case 'U05':
+   if(r.i===3&&r.k===1)note(r.changed?'里斯本复盘，半场前打破约定':'里斯本复盘，保留原阵兑现约定',s,'unity',r.changed?-3:3);
+   if(r.i===4){
+    if(first)note(`回到里斯本，B 费上场 ${mins(8)} 分钟。`);
+    else if(!g.career?.sold[8])note(`B 费上场 ${mins(8)} 分钟`,c.squad[8],'mood',mins(8)<=70?4:0);
+   }
+   break;
+  case 'P13':
+   if(r.i===6&&!first)r.first=pts;
+   break;
+  case 'P14':
+   if(r.i===5){
+    const call=c.news[1]===0;
+    note(first?(call?'队长接通了之前留下的电话':'留了电话，却没等到队长回电'):'俱乐部统一回复后的第一次接触',c,'fans',first?(call?5:-6):(c.news[1]===1?0:3));
+   }
+   if(r.i===6&&!first)note(`总监离任后两轮拿到 ${r.first+pts} 分`,s,'board',r.first+pts>=4?5:-5);
+   break;
+  case 'U06':
+   if(r.i===7&&!first)note(pts===3?'主场取胜，看台回应了球员':'没能用胜利平息追问',c,'fans',pts===3?4:-2);
+   break;
+  case 'P15':
+   if(r.i===8)note(`康复组 ${r.present.length} 人${first?'参加会议':'收到录像'}，恢复计划不变。`);
+  }
+ }
+}
+
 function staffSettle(g,m){
  const s=g.staff,ps=g.club.squad,[a,b]=scoreOf(m),res=Math.sign(a-b),comp=compOf(m.id);
  const gap=g.career?nextGap(g):{P11:3,U05:3,P12:4,P13:3,P14:3,U06:5,P15:0}[m.id];
@@ -6058,6 +6273,7 @@ function staffSettle(g,m){
  s.familiar[m.scheme]=bound(s.familiar[m.scheme]+1,0,6);
  m.ratings=rows.sort((a,b)=>b.rating-a.rating);
  m.terrace=m.cards.some(c=>c.second||c.straight)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
+ if(s.press)settlePress(g,m);
  m.final=[s.board,s.unity,s.authority,g.club.fans];
  if(g.career){
   s.debrief=m.log.filter(l=>/约定|红牌|休息|获准|康复计划|承诺|复审/.test(l)).join(' ');
@@ -6068,7 +6284,8 @@ function staffSettle(g,m){
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
+ else if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
  else if(g.screen==='camp'){
   const err=planError(g,cmd);if(err)throw Error(err);
   weekly(g,cmd);clubDecision(g,cmd.slice(0,13));
@@ -6080,7 +6297,7 @@ function staffCommit(g,cmd){
  g.staff.moves.push(Array.isArray(cmd)?cmd.slice():cmd);
 }
 function restoreStaff(a){
- if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>54)throw Error('无法恢复教练记录');
+ if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>64)throw Error('无法恢复教练记录');
  const g=newGame(a.mode,a.role,a.seed,false,0,true,true);
  for(const cmd of a.moves){
   if(g.screen==='result')advance(g);
@@ -6562,7 +6779,7 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}${pressEntry()}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -6677,7 +6894,7 @@ function report(){
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
+      ${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
       ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
@@ -6876,7 +7093,7 @@ function matchBulletin(preview=false){
  const event=bulletin(preview?{current:{id:'P14'},club:catalogue}:g);
  return `<div class="pressphoto"><img src="${PHOTOS[event.photo].img}" alt="${event.place}"><small>${event.place}资料照 · 非事发现场</small></div>
  <p class="newsfact"><b>现实记录</b>　${event.fact} ${external(event.source,'报道')}</p>
- <h3>如果你在场</h3><p>${event.body}</p>${event.options.map(([t,e,m,f,v],i)=>`<button class="reply" data-act="${preview?'tryreply':'reply'}:${i}"><b>${t}</b><small>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(v)}</small></button>`).join('')}
+ ${preview?'':pressCall(g)}<h3>如果你在场</h3><p>${event.body}</p>${event.options.map(([t,e,m,f,v],i)=>`<button class="reply" data-act="${preview?'tryreply':'reply'}:${i}"><b>${t}</b><small>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(v)}</small></button>`).join('')}
  <p class="fine">选项和后果为虚构推演。${credit(event.photo)}</p>`;
 }
 function news(){
@@ -7004,7 +7221,7 @@ function staffPrep(){
  return `${head('比赛中心')}<section class="staffbook">
  <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
   ${g.career?careerDesk():''}${modern(g)?competitionDesk():''}
- ${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
+ ${pressDesk(g)}${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}
  <div class="staff-tabs">${['战术部署',`阵容${warning?' · '+warning+'疲劳':''}`,`周计划 · 余${remaining}`].map((v,i)=>chip('staffpage:'+i,v,staffPage===i)).join('')}</div>
@@ -7482,6 +7699,89 @@ function seasonAction(cmd,val){
  return true;
 }
 
+function pressEntry(){
+ return `<div class="file-promo"><button data-act="paper:3"><small>11.19</small>首训无人机事件</button><button data-act="files">真实档案 · ${PRESS_FILES.length} ${icon('go',14)}</button></div>`;
+}
+function pressDesk(g){
+ const stories=PRESS_FILES.map((e,i)=>e.id===g.current.id?i:-1).filter(i=>i>=0);
+ return `<section class="press-desk">
+ <button data-act="journal"><b>卡灵顿纪事</b><span>${stories.length?'赛前可选 · 开球后归档':'查看本局档案'} ${icon('go',14)}</span></button>
+ ${stories.map(i=>{
+  const e=PRESS_FILES[i],r=pressRecord(g,i);
+  return `<button data-act="readfile:${i}"><span>${e.date}　${e.title}</span><b>${r?'已回应':'去决定'}</b></button>${r?`<p>${e.options[r.k][0]}</p>`:''}`;
+ }).join('')}</section>`;
+}
+function pressRecap(m){
+ if(!g.staff?.press)return '';
+ return `<section class="press-desk"><button data-act="journal"><b>场外回响</b><span>本局档案 ${icon('go',14)}</span></button>${(m.pressReport||[]).map(t=>`<p>${t}</p>`).join('')}</section>`;
+}
+function pressCall(g){
+ if(!g.staff||g.current.id!=='P14')return '';
+ const r=pressRecord(g,5);
+ return r?`<p class="desk-note">11.29　${r.k===0?'你给代表留了电话。只有队长亲自通话，才算兑现了约定。':'上次是俱乐部统一回复。这次通话或录音，可以赢回一些信任。'}</p>`:'';
+}
+function pressList(live){
+ const arrived=live?[...g.done,g.current].map(m=>m.id):[];
+ const rows=PRESS_FILES.map((e,i)=>{
+  if(live&&!arrived.includes(e.id))return '';
+  const r=live&&pressRecord(g,i);
+  const hint=live?(r?e.options[r.k][0]:pressReady(g,i)?'待决定':'已略过'):e.tag+'　·　对阵'+SEASON[e.id].opp;
+  return `<button class="file-row" data-act="${live?'readfile':'paper'}:${i}"><time>${e.date}</time><span><b>${e.title}</b><small>${hint}</small></span>${icon('go',15)}</button>`;
+ }).filter(Boolean);
+ modal(live?'本局档案':'卡灵顿纪事',`<p class="fine">${live?'点开查看赛后反馈。略过的报道不会扣分。':'2026 / 27　真实报道 × 虚构决策。这里可单独试玩，不会改动你的存档。'}</p>${rows.join('')||'<p>首份报道将在下一场备战时送达。</p>'}${live?'':button('bus','另案 · 12.05 大巴围堵','full')}`);
+}
+function pressContext(i){
+ const prev=g.done.find(m=>m.id==='U03');
+ if(i===1&&pressRecord(g,0))return '加盟时的安排 · '+PRESS_FILES[0].options[pressRecord(g,0).k][0]+'。';
+ if(i===2&&prev?.id==='U03')return `本局对科莫 ${scoreOf(prev).join('–')}。${scoreOf(prev)[0]>=scoreOf(prev)[1]?'你的客场改写了历史，远征军希望把强度带回主场。':'回到曼彻斯特，远征军想知道下一场会有什么改变。'}`;
+ if(i===4&&pressRecord(g,3))return '上周决定 · '+PRESS_FILES[3].options[pressRecord(g,3).k][0]+'。'+pressRecord(g,3).notes.join(' ');
+ if(i===7)return ['大巴上，队长接通了代表的电话。','大巴上，你选择关窗热身。','大巴上，球员给球迷录了音。'][g.club.news[1]];
+ if(i===8)return '本局康复组 · '+((pressRecord(g,8)?.present||pressInjured(g)).map(n=>SQUAD[n][0]).join('、')||'无人伤停，会议照常。');
+ return '';
+}
+// 试玩只跑独立的上半场。固定同一组随机种子、阵容和临场指令，换方案时可直接比较。
+function droneTrial(k){
+ const count=32,sum=[0,0],goals=[0,0];
+ for(let seed=1;seed<=count;seed++){
+  const trial=newGame('seven','coach',seed,false,0,true,true);
+  commit(trial,0);
+  const plan=staffDraft(trial);
+  commit(trial,[-1,63,9+k]);commit(trial,plan);
+  const m=trial.current;
+  for(let step=0;m.minute<45&&step<8;step++)commit(trial,trial.screen==='touch'?[-1,m.scheme,m.press]:0);
+  for(const side of [0,1]){
+   sum[side]+=Number(totals(m,side)[2]);
+   goals[side]+=scoreOf(m)[side];
+  }
+ }
+ return `<section class="trial-data"><b>安菲尔德 · 半场推演</b><div><span>曼联</span><strong>${(sum[0]/count).toFixed(2)}　–　${(sum[1]/count).toFixed(2)}</strong><span>利物浦</span></div>
+ <small>场均预期进球 · 共 ${count} 个模拟上半场，累计进球 ${goals.join(' 比 ')}。重试沿用同一组赛况，仅更换赛前决定。</small></section>`;
+}
+function pressArticle(i,live,trial){
+ const e=PRESS_FILES[i],r=live&&pressRecord(g,i),context=live&&pressContext(i);
+ const picked=live?r?.k:trial,active=!live||pressReady(g,i);
+ const answer=k=>i===6&&k===0&&live&&g.career?.escrow===undefined?'董事会 +3。本赛程不调整冬窗预算。':e.options[k][1];
+ const demo=!live&&picked!==undefined;
+ const more=live&&PRESS_FILES.findIndex((x,j)=>pressReady(g,j));
+ const drone=i===3;
+ const art=drone?`<svg class="drone" viewBox="0 0 120 76" aria-hidden="true" stroke="currentColor" stroke-width="3" fill="none"><path d="M6 20V5h15m77 0h16v15M6 57v14h15m77 0h16V57M14 20h27m38 0h27M28 22v9l25 9m39-18v9L67 40"/><rect x="45" y="30" width="30" height="15" rx="6" fill="currentColor"/><circle cx="60" cy="53" r="6"/></svg>`:'';
+ modal(live?'卡灵顿纪事 · 本局':'真实档案 · 独立试玩',`<article class="case-file">
+ <header>${art}<small>2026.${e.date}　/　${e.tag}</small><h2>${e.title}</h2></header>
+ <div class="file-fact"><b>报道记录</b>　${e.fact}<div>${e.links.map(([t,url])=>external(url,t)).join('')}</div></div>
+ ${context?`<aside>${context}</aside>`:''}
+ <h4>${live&&g.role!=='coach'?'给教练组的建议':'教练席决定'}　·　虚构推演</h4><p>${e.ask}</p>
+ ${picked!==undefined?`<section class="file-solved"><b>${demo?'试玩':'已选择'}　${e.options[picked][0]}</b><p>${answer(picked)}</p>${r?r.notes.map(t=>`<p>${t}</p>`).join(''):''}</section>`:
+ active?e.options.map(([t],k)=>{
+  const reason=live&&pressMissing(g,i,k);
+  return `<button class="reply" data-act="${live?'filechoice':'tryfile'}:${i}:${k}" ${reason?'disabled':''}><b>${t}</b><small>${reason||answer(k)}</small></button>`;
+ }).join(''):'<p>本场开球前未回应，未计入影响。</p>'}
+ ${demo&&drone?droneTrial(picked):''}
+ <div class="file-actions">${demo?button('storymode:'+(i<3?'summer':'seven'),i<3?'从夏天开始':'从 11.18 接管','red full')+button('paper:'+i,'重新试玩'):''}
+ ${live&&r?more>=0?button('readfile:'+more,'处理下一条','red'):button('close','回到备战','red'):''}
+ ${button(live?'journal':'files',live?'本局档案':'全部档案')}</div>
+ <p class="fine">${live?'仅赛前可决定一次。':'独立试玩不写入存档。正式赛程需重新选择。'}${SEASON[e.id].date}　曼联 vs ${SEASON[e.id].opp}</p></article>`);
+}
+
 // OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
 // The site receives no saves. Only the client reads the URL fragment.
 const SITE='https://wengqidaifeng-code.github.io/save-man-utd/';
@@ -7611,11 +7911,12 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#coach','#summer'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#drone','#stories','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
     if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
+    else if(target==='drone'||target==='stories'){dispatch('back');dispatch(target==='drone'?'paper:3':'files')}
     else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
     return;
@@ -7689,7 +7990,7 @@ function help(){
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.8.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.9.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   if(g.career)return careerSchedule();
@@ -7760,6 +8061,20 @@ function dispatch(act){
   if(pop.open)pop.close();
   switch(cmd){
     case 'close':break;
+    case 'files':pressList(false);break;
+    case 'journal':pressList(true);break;
+    case 'paper':pressArticle(+val,false);break;
+    case 'readfile':pressArticle(+val,true);break;
+    case 'tryfile':pressArticle(+val,false,+idx);break;
+    case 'filechoice':
+      commit(g,[-1,63,+val*3+(+idx)]);
+      if(g.role!=='coach'||(+val===0&&draft.slice(2,13).includes(20))){
+        const xi=autoXI(g);
+        draft.splice(2,11,...xi);
+        if(xi[7]!==8)draft[14]&=~(1<<4);
+      }
+      save();render(false);pressArticle(+val,true);break;
+    case 'storymode':mode=val;role='coach';prior=challenger=null;screen='setup';render();break;
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
     case 'help':help();break;

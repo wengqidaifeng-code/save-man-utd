@@ -127,11 +127,12 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#coach','#summer'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#drone','#stories','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
     if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
+    else if(target==='drone'||target==='stories'){dispatch('back');dispatch(target==='drone'?'paper:3':'files')}
     else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
     return;

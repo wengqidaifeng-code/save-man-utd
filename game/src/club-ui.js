@@ -68,7 +68,7 @@ function matchBulletin(preview=false){
  const event=bulletin(preview?{current:{id:'P14'},club:catalogue}:g);
  return `<div class="pressphoto"><img src="${PHOTOS[event.photo].img}" alt="${event.place}"><small>${event.place}资料照 · 非事发现场</small></div>
  <p class="newsfact"><b>现实记录</b>　${event.fact} ${external(event.source,'报道')}</p>
- <h3>如果你在场</h3><p>${event.body}</p>${event.options.map(([t,e,m,f,v],i)=>`<button class="reply" data-act="${preview?'tryreply':'reply'}:${i}"><b>${t}</b><small>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(v)}</small></button>`).join('')}
+ ${preview?'':pressCall(g)}<h3>如果你在场</h3><p>${event.body}</p>${event.options.map(([t,e,m,f,v],i)=>`<button class="reply" data-act="${preview?'tryreply':'reply'}:${i}"><b>${t}</b><small>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(v)}</small></button>`).join('')}
  <p class="fine">选项和后果为虚构推演。${credit(event.photo)}</p>`;
 }
 function news(){

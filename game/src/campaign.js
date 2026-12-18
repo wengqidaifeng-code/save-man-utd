@@ -78,7 +78,7 @@ function meeting(g){
   const chapter=g.notes.length,who=teamIndex(g.role),t=table(g);
   const previous=g.done.at(-1),good=t.earned>=3;
   if(!chapter)return {
-    date:'11.18',place:'卡灵顿 · 第一次合练',name:'白板上的第一笔',
+    date:'11.18',place:'卡灵顿 · 接管会议',name:'白板上的第一笔',
     text:'下雨了。草皮上只剩一小块地方能练球。四天后是利物浦，随后是里斯本，再回主场。助教把两件训练背心挂在门把上，只够磨合一套打法。',
     voice:['“先教他们什么时候往前扑，还是先教他们怎么一起退？”','队友都在等你发口令。你先带他们练哪一种？','梯队教练发来短信。“别抢镜头，先让他们知道去哪找你。”'][who],
     options:[
