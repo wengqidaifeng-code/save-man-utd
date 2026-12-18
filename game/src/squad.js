@@ -49,6 +49,7 @@ function initClub(seed){
  return {squad,fans:43,orders:[],news:[],history:[]};
 }
 function teamChoices(g,i){
+ if(g.staff)return eligible(g,i);
  if(g.role!=='coach')return [POOL[i][0]];
  return POOL[i];
 }

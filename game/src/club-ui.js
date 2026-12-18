@@ -42,15 +42,15 @@ function gallery(n,i=0){
  ${button('profile:'+n,'查看球员卡','full')}`);
 }
 function profile(n,studio=false){
- const club=cardClub(),p=club.squad[n],h=HIGHLIGHTS[n],slot=screen==='camp'?draft.slice(2).indexOf(n):-1;
- const options=slot<0||g.role!=='coach'?[]:POOL[slot].filter(x=>!draft.slice(2).includes(x));
- const hint=n===30?'伤停观察，本篇不能出场。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
+ const club=cardClub(),p=club.squad[n],h=HIGHLIGHTS[n],slot=screen==='camp'?draft.slice(2,13).indexOf(n):-1;
+ const options=slot<0||g.role!=='coach'?[]:(g.staff?eligible(g,slot):POOL[slot]).filter(x=>!draft.slice(2,13).includes(x));
+ const hint=n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
  modal(`${SQUAD[n][0]} · ${SQUAD[n][1]}`,`${playerTile(n,-1,true,studio)}
  <div class="lookswitch">${SPECIAL[n]||n===7?`<button class="viewgallery" data-act="face:${n}:${studio?0:1}">${studio?'切回高光卡':'官方定妆照'}</button>`:''}${matchPhotos(n).length?`<button class="viewgallery" data-act="photo:${n}:0">球场影集 · ${matchPhotos(n).length} 张 ${icon('go',16)}</button>`:''}</div>
  <div class="skillset">${(SQUAD[n][1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${SQUAD[n][i+2]}</b></span>`).join('')}</div>
  <div class="formline">体能 ${p.energy}　士气 ${p.mood}　状态 ${FORM[p.form+2]}</div>
- <p><b>${SQUAD[n][8]}</b>　${hint}</p>
- ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球</p>`}
+ <p><b>${SQUAD[n][8]}</b>　${hint}${screen==='camp'&&g.staff?riskText(n):''}</p>
+ ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球${g.staff?` · ${p.assists} 助攻<br>累计黄牌　英超 ${p.yellow.英超}　欧冠 ${p.yellow.欧冠} · 连续长时间出场 ${p.streak} 场`:''}</p>`}
  ${options.length?`<h4>调整首发 · ${POS[slot]}</h4>${options.map(x=>`<button class="benchpick" data-act="subin:${x}:${slot}"><b>${overall(x)}　${SQUAD[x][0]}</b><small>体 ${club.squad[x].energy}　士 ${club.squad[x].mood}　${FORM[club.squad[x].form+2]}　换上 ›</small></button>`).join('')}`:''}
  ${h?`<div class="historic"><small>生涯高光　/　${h[0]}</small><h3>${h[1]}</h3>${h[4]?`<img src="${PHOTOS[h[4]].img}" alt="当场资料照">`:''}<p>${h[2]} ${external(h[3],'比赛回顾')}</p>${h[4]?`<small>当场资料照 · ${credit(h[4])}</small>`:''}</div>`:''}
  <p class="fine">${PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
@@ -100,7 +100,7 @@ function ratings(){
  const m=g.current;
  modal('赛后评分',`<p>${PRESS[m.press]} · ${DRILLS[m.drill]}课　/　球迷支持 ${g.club.fans}</p>
  <p class="fine">体能为终场数值。球员卡显示恢复后的最新状态，补时计入常规 90 分钟。</p>
- ${m.ratings.map(r=>`<button class="benchpick" data-act="profile:${r.n}"><b>${r.rating}　${SQUAD[r.n][0]}</b><small>${r.mins}′　${r.goals} 球　体 ${r.end} ›</small></button>`).join('')}`);
+ ${m.ratings.map(r=>`<button class="benchpick" data-act="profile:${r.n}"><b>${r.rating}　${SQUAD[r.n][0]}</b><small>${r.mins}′　${r.goals} 球${g.staff?' '+r.assists+' 助':''}　体 ${r.end} ›</small></button>`).join('')}`);
 }
 function clubCommand(cmd,val,idx){
  switch(cmd){
@@ -116,10 +116,11 @@ function clubCommand(cmd,val,idx){
    modal(title,`<p>${msg}</p><p>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(e)}</p><p>试玩不写入存档。四场或七场模式里，这个决定会带进考文垂一战。</p>${button('choose','进入赛程','red full')}${button('bus','再试一次','full')}`);break;
   }
   case 'reply':commit(g,+val);showGame();break;
-  case 'subin':draft[+idx+2]=+val;render(false);notify(SQUAD[+val][0]+' 进入首发');break;
+  case 'subin':draft[+idx+2]=+val;if(g.staff&&draft[9]!==8)draft[14]&=~16;render(false);notify(SQUAD[+val][0]+' 进入首发');break;
   case 'plan':draft[+val]=+idx;render(false);break;
-  case 'recommend':draft=[...draft.slice(0,2),...suggested(g).slice(2)];render(false);notify('已按体能、状态和能力选择首发');break;
-  case 'kickoff':commit(g,draft);showGame();break;
+  case 'recommend':draft=g.staff?[...draft.slice(0,2),...autoXI(g,false),...draft.slice(13)]:[...draft.slice(0,2),...suggested(g).slice(2)];if(g.staff&&draft[9]!==8)draft[14]&=~16;render(false);notify('已按体能、状态和能力选择首发');break;
+  case 'kickoff':if(g.staff&&planError(g,draft)){notify(planError(g,draft));break}commit(g,draft);showGame();break;
   case 'ratings':ratings();break;
+  default:manageAction(cmd,val);break;
  }
 }

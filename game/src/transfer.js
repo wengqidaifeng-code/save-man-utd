@@ -12,6 +12,7 @@ function checksum(bits,width=52){
   return crc;
 }
 function encode(a){
+  if(a.moves)return encodeStaff(a);
   if(a.orders)return encodeClub(a);
   // 七场线的 17 项二选一操作用最高位的 1 标记长度，旧 12 位码按原格式读取。
   if(a.mode==='seven'){
@@ -32,6 +33,7 @@ function encode(a){
   return code.match(/.{4}/g).join('-');
 }
 function decode(raw){
+  if(raw.trim().startsWith('M6.'))return decodeStaff(raw.trim());
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   if(str.length>=13&&str[0]==='R')return decodeClub(str);
   if(str.length===14&&str[0]==='S'){
@@ -86,18 +88,18 @@ function challengeDialog(){
 }
 function transferDialog(k){
   const items=Object.keys(saved).sort((a,b)=>saved[b].ts-saved[a].ts);
-  const slot=k==='public'?null:k||(['match','result','story','camp','news'].includes(screen)?g.mode:items[0]);
+  const slot=k==='public'?null:k||(['match','result','story','camp','news','touch'].includes(screen)?g.mode:items[0]);
   const a=saved[slot]?.game,code=a?encode(a):'';
   const url=SITE+(code?'#play='+code:'');
   modal(a?'换设备玩':'分享游戏',`<div class="transfer">
     ${a&&items.length>1?`<select aria-label="选择要带走的存档" id="slot">${items.map(i=>`<option value="${i}" ${i===slot?'selected':''}>${MODES[i].name} · ${ROLES[saved[i].game.role]}</option>`).join('')}</select>`:''}
     <div class="scan">${qrGraphic(url)}</div>
-    <b>${a?`${MODES[slot].name} · ${ROLES[a.role]} · ${a.log.length+(a.news?.length||0)+(a.orders?.length||0)} 次决定`:'用手机浏览器扫码打开'}</b>
+    <b>${a?`${MODES[slot].name} · ${ROLES[a.role]} · ${a.moves?.length??(a.log.length+(a.news?.length||0)+(a.orders?.length||0))} 次决定`:'用手机浏览器扫码打开'}</b>
     ${a?`<div class="passcode">${code}</div>`:''}
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="characters" maxlength="140" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="700" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
@@ -118,16 +120,17 @@ function previewSave(code){
   incoming=run;
   const m=run.current;
   modal('接着这一局玩？',`<h4>${MODES[run.mode].name} · ${ROLES[run.role]}</h4>
-    <p>${run.screen==='story'?meeting(run).name:run.screen==='camp'?'赛前备战 · '+SEASON[m.id].opp:run.screen==='news'?bulletin(run).title:'曼联 '+scoreOf(m).join('–')+' '+SEASON[m.id].opp+'　'+(run.screen==='result'?'已完场':m.clock[m.actions.length])}</p>
+    <p>${run.screen==='story'?meeting(run).name:run.screen==='touch'?m.minute+'′ 临场指挥':run.screen==='camp'?'赛前备战 · '+SEASON[m.id].opp:run.screen==='news'?bulletin(run).title:'曼联 '+scoreOf(m).join('–')+' '+SEASON[m.id].opp+'　'+(run.screen==='result'?'已完场':m.clock[m.actions.length])}</p>
     <p>${saved[run.mode]?'确认后将替换这台设备上该赛程的进度。':'确认后会在这台设备上保存一份进度。'}两台设备之后各自存档。</p>
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#coach'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
-    if(target==='bus'){dispatch('back');dispatch('bus')}
+    if(target==='coach'){mode='seven';role='coach';screen='setup';render()}
+    else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
     return;
   }

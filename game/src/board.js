@@ -20,7 +20,7 @@ function pitch(g,opt) {
   const seats=[[158,106,5],[230,119,9],[344,75,11],[424,135,16],[279,184,37],[182,259,6],[369,245,4],
                [kick?504:277,kick?51:231,8]];
   if(m.xi){
-    const xi=onPitch(m,SEASON[m.id].span?.[m.actions.length]??(first?60:82));
+    const xi=g.staff?activeXI(m):onPitch(m,SEASON[m.id].span?.[m.actions.length]??(first?60:82));
     seats.forEach((v,i)=>v[2]=xi[[2,8,9,10,6,3,5,7][i]]);
   }
   const arc=kick&&zone==='far'?`Q 326 -12 ${x} ${y}`:`Q ${(start[0]+x)/2+16} ${(start[1]+y)/2-18} ${x} ${y}`;
@@ -47,7 +47,7 @@ function pitch(g,opt) {
     <g font-family="Arial" font-size="14" fill="#d1ebdf" opacity=".85" text-anchor="middle"><path d="M60 172V137L54 144M60 137L66 144" stroke="currentColor" stroke-width="2" fill="none"/><text x="60" y="192">进攻</text></g>
     <circle cx="270" cy="49" r="11" stroke="#fff" fill="#d6a040" stroke-width="2"/>
     ${forms[def].map(([a,b])=>marker(a,b,0,1)).join('')}
-    ${seats.map(([a,b,num])=>marker(a,b,num,0)).join('')}
+    ${seats.map(([a,b,num])=>num?marker(a,b,num,0):'').join('')}
     ${trail}
     <g transform="translate(${bx} ${by})"><circle r="8" fill="#fff" stroke="#162123" stroke-width="1.5"/><path d="M0 -4L4 -1L3 3H-3L-4 -1Z" fill="#1e2929"/></g>
   </svg>`;

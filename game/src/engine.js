@@ -50,7 +50,8 @@ function cardFor(g){
   const m=g.current;
   if(g.mode==='corner')return cornerCard(g,m);
   const card=CARDS[m.id][g.role][m.actions.length];
-  return g.mode==='seven'?liveCard(g,m,card):card;
+  const live=g.mode==='seven'?liveCard(g,m,card):card;
+  return g.staff?staffCard(g,m,live):live;
 }
 function playCorner(g,m,index){
   const phase=m.actions.length, line=(phase?FOLLOW:ROUTES)[index];
@@ -97,7 +98,7 @@ function applyPlan(g,m,index){
 }
 function simulate(g,m,from,to,plan) {
   const setup=SEASON[m.id], late=m.id==='P10', style=plan?.style;
-  const observer=setup.comp==='欧冠'&&g.role==='rookie';
+  const observer=setup.comp==='欧冠'&&g.role==='rookie'||g.staff&&g.role==='player'&&!activeXI(m).includes(8);
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
   const fit=style===setup.weak ? .087 : 0;
@@ -116,13 +117,15 @@ function simulate(g,m,from,to,plan) {
     const minute=from+Math.ceil((n+1)*(to-from)/count);
     const stamp=minute>90?`90+${minute-90}′`:`${minute}′`;
     const slot=from*5+n;
-    const team=m.xi&&clubPower(g,m,minute);
+    const team=g.staff?staffPower(g,m,minute,slot):m.xi&&clubPower(g,m,minute);
     for(let side=0;side<2;side++){
       const rnd=k=>roll(m.seed,slot,side*5+k+(k>4?18:0));
       const prob=side?(late ? .16 : .345)*setup.factor+space:(late ? .61 : .36)/setup.factor+danger;
-      const passed=rnd(0)<prob+(team?(side?team.risk:team.up):0);
+      const threshold=prob+(team?(side?team.risk:team.up):0);
       const near=rnd(1)+(side?space:danger)*.38;
       const z=near<.31?0:near<.61?1:near<.86?2:3;
+      const passed=rnd(0)<threshold+(g.staff?shapeChance(m,team,side,z,minute):0);
+      if(g.staff&&passed&&z>=2)m.dangers[side]++;
       if(side && looks<3){
         looks++;
         if(!passed)stops++;
@@ -131,9 +134,14 @@ function simulate(g,m,from,to,plan) {
       if(passed){
         const [what,q]=zones[z];
         const label=plan && !side && n===0 && m.id==='P15' && from===82?'角球 · '+what:what;
-        const [value,scorer]=team?finishShot(m,team,side,z,rnd):[rnd(2)];
+        const [value,scorer,provider]=g.staff?staffFinish(g,m,team,minute,side,z,rnd):team?finishShot(m,team,side,z,rnd):[rnd(2)];
         const hit=shot(m,stamp,side,q,value,label);
         if(scorer)hit.scorer=scorer;
+        if(provider)hit.provider=provider;
+        if(g.staff&&hit.outcome==='进球'){
+          const who=side?setup.opp:SQUAD[scorer][0];
+          m.log.push(`${stamp} 进球 · ${who} ${label}${provider?'，'+SQUAD[provider][0]+' 助攻':''}　${scoreOf(m).join('–')}`);
+        }
       }
     }
   }
@@ -169,6 +177,7 @@ function openMatch(g){
     g.current=m;g.screen='story';return;
   }
   if(g.club&&clubGate(g,m))return;
+  if(g.staff)return startStaffMatch(g,m);
   if(isSeries(g)){
     const stop=sets.span?.[0]??60;
     for(let t=0;t<stop;t+=15)simulate(g,m,t,Math.min(t+15,stop),null);
@@ -176,27 +185,31 @@ function openMatch(g){
   if(id==='C03'&&g.role==='rookie')m.subs=1;
   g.current=m;g.screen='match';
 }
-function newGame(mode,role,seed,training=false,def=0,enhanced=false){
+function newGame(mode,role,seed,training=false,def=0,enhanced=false,staff=false){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
   if(mode==='seven')g.notes=[];
   if(enhanced&&isSeries(g))g.club=initClub(seed);
+  if(staff&&g.club)createStaff(g);
   openMatch(g);return g;
 }
 function commit(g,index){
+  return g.staff?staffCommit(g,index):basicCommit(g,index);
+}
+function basicCommit(g,index){
   if(g.screen==='camp'||g.screen==='news')return clubDecision(g,index);
   if(g.screen==='story')return decideOffField(g,index);
   if(g.screen!=='match')throw Error('回合已结束');
   const m=g.current,phase=m.actions.length,option=cardFor(g).options[index];
   if(!option)throw Error('无效动作');
-  const start=scoreOf(m),extra=applyPlan(g,m,index);
+  const start=scoreOf(m),extra=g.staff?'':applyPlan(g,m,index);
   let proof;
   if(g.mode==='corner')proof=playCorner(g,m,index);
   else {
     if(m.id==='C03'&&g.role==='coach'&&!phase&&index===0)m.subs++;
     const span=SEASON[m.id].span??(m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94]);
-    if(m.xi)changePlayers(g,m,index);
-    proof=simulate(g,m,span[phase],span[phase+1],option);
-    if(g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
+    if(m.xi&&!g.staff)changePlayers(g,m,index);
+    proof=g.staff?stepClock(g,m,option):simulate(g,m,span[phase],span[phase+1],option);
+    if(!g.staff&&g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
       m.subs=4;m.windows=2;
       proof.text+=' 55′ 和 66′ 各换两人，只剩一窗。';
     }
@@ -216,7 +229,7 @@ function commit(g,index){
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
   if(isSeries(g)){
-    if(g.role==='coach'&&m.subs&&['P13','P14'].includes(m.id))g.promise+=8;
+    if(!g.staff&&g.role==='coach'&&m.subs&&['P13','P14'].includes(m.id))g.promise+=8;
     g.load=m.actions.filter(a=>a.style==='attack').length;
     if(g.mode==='seven'){
       if(g.done.length<3&&g.notes[0].k===0)g.load++;
@@ -227,7 +240,8 @@ function commit(g,index){
     if(g.role==='coach'&&m.subs)g.load=Math.max(0,g.load-1);
     g.load=Math.max(0,Math.min(2,g.load));
   }
-  if(g.club)settleClub(g,m);
+  if(g.staff)staffSettle(g,m);
+  else if(g.club)settleClub(g,m);
   g.screen='result';
 }
 function advance(g){
@@ -246,7 +260,7 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
@@ -254,6 +268,7 @@ function replay(a){
     !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
     (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
+  if(a.moves!==undefined)return restoreStaff(a);
   const enhanced=a.orders!==undefined||a.news!==undefined;
   if(enhanced){
     if(!isSeries(a)||a.def||a.training||!Array.isArray(a.orders)||a.orders.length>7||!Array.isArray(a.news)||a.news.length>2)throw Error('存档格式异常');

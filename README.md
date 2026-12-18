@@ -4,6 +4,14 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+**[0.6 主帅开局](https://wengqidaifeng-code.github.io/save-man-utd/#coach)** · 选择七场接管或四场救火，新开局进入比赛中心。旧进度保留旧版规则，续玩旧档不会中途更换模拟引擎。
+
+- 六种战术会改变站位、关键搭档和攻守倾向。赛前有对手情报，录像分析提前揭示下半场的应对。周计划每周两点，双赛周共享。
+- 主帅可在中场、比赛后段和剧情暂停时调整战术与人员。每次暂停只提交一次，可以同时换多人。常规五人三窗，中场不扣窗。两黄变红后不能补人，黄牌与停赛按赛事分别记录。
+- 首发在比赛后积累默契和疲劳，连续高负荷可能导致下场伤停。场边快报可查看射正、进球及换人。教练复盘记录权威、凝聚、高层信任和球迷支持的变化。队长提前下场和青训 30 分钟按实踢分钟考核。
+- 开局累计牌数、欧战报名、体能与伤停均为游戏假设。参照 [英超换人说明](https://www.premierleague.com/en/news/2669074)、[英超停赛说明](https://www.premierleague.com/en/news/4425344) 及 [欧冠第 63 条](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-63-Yellow-and-red-cards-Online)。本篇只模拟两黄变红及相应单场停赛，未模拟直接红牌、申诉和特殊替换。
+- 新版 M6 进度码区分大小写，推荐扫码或复制链接。用 `node game/qa/staff.test.cjs` 检查赛程、换人、伤停和存档，安装 Playwright Core 与 Edge 后运行 `node game/qa/staff-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 测试手机与桌面流程。
+
 **[0.5 球员图鉴](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#cards)** · [球场影集](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#gallery) · [卡灵顿大巴试玩](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#bus)
 
 新版有 30 张曼联队服球员卡、6 张高光卡和 38 张赛场资料照。卡面评分和模拟状态由游戏设定。球员六项能力按位置加权，状态等级 A 到 E 受体能、士气、近况影响。点开球员卡可看详细属性。高光和星级是展示信息。

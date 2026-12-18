@@ -1,8 +1,9 @@
 const locks=new Set();
 let prior=null;
 function render(reset=true){
+  if(!pop.open)pop.replaceChildren();
   document.body.className=(screen==='story'?'interlude':screen)+(prefs.fast?' fast':'');
-  main.innerHTML=({home,album,camp:prep,news,setup,match,result:report,story:storyView})[screen]();
+  main.innerHTML=({home,album,camp:g?.staff?staffPrep:prep,touch:touchView,news,setup,match,result:report,story:storyView})[screen]();
   if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
 function modal(title,content){
@@ -16,10 +17,10 @@ function help(){
    <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
    <p>七场接管从 11 月 18 日开始，五轮联赛目标 6 分。四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
    <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
-   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
+   ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.5.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验训练、球员卡和新闻事件。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.6.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   const t=table(g);
@@ -39,7 +40,7 @@ function shotLog(m=g.current,past=false){
   const recap=past?`<h4>曼联 ${scoreOf(m).join('–')} ${SEASON[m.id].opp}</h4>`+m.actions.map(a=>`<p><b>${a.minute}　${a.title}</b><br>${a.text}</p>`).join(''):'';
   modal(past?'比赛回看':'射门记录',recap+`<p>模拟 xG 是每次射门基础进球概率的总和，表示创造了多少得分机会。点球大战单列。</p>
     <p class="fine">起始比分 ${m.start.join('–')}，只计入此后的射门。</p>`+
-    (m.shots.map(s=>`<div class="fixture log"><span>${s.minute}</span><b>${s.side?SEASON[m.id].opp:s.scorer?SQUAD[s.scorer][0]:'曼联'} · ${s.what}</b><strong class="${s.outcome==='进球'?'gold':''}">${s.outcome}</strong><span>${s.q.toFixed(2)}</span></div>`).join('')||'<p>接管后双方都未能起脚。</p>')+
+    (m.shots.map(s=>`<div class="fixture log"><span>${s.minute}</span><b>${s.side?SEASON[m.id].opp:s.scorer?SQUAD[s.scorer][0]:'曼联'} · ${s.what}${s.provider&&s.outcome==='进球'?' · '+SQUAD[s.provider][0]+' 助攻':''}</b><strong class="${s.outcome==='进球'?'gold':''}">${s.outcome}</strong><span>${s.q.toFixed(2)}</span></div>`).join('')||'<p>接管后双方都未能起脚。</p>')+
     (m.pens?`<p>点球大战 ${m.pens.join('–')}</p>`:'')+(past?button('schedule','返回赛程','full','back'):''));
 }
 function alternatives(){
@@ -49,7 +50,8 @@ function alternatives(){
 function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0]%1000000}
 function showGame(){
   pick=-1;screen=g.screen;
-  if(screen==='camp')draft=[1,0,...(g.role==='coach'?(g.club.orders.at(-1)?.slice(2)||POOL.map(x=>x[0])):POOL.map(x=>x[0]))];
+  if(screen==='camp'&&g.staff){staffPage=0;draft=staffDraft(g)}
+  else if(screen==='camp')draft=[1,0,...(g.role==='coach'?(g.club.orders.at(-1)?.slice(2)||POOL.map(x=>x[0])):POOL.map(x=>x[0]))];
   if(challenger){render();return}
   save();render();
   if(blocked||locks.has(g.mode))notify('当前赛程只能在本页暂存，关闭页面前请留意。');
@@ -57,7 +59,7 @@ function showGame(){
 function begin(k,r,seed=randomSeed(),training=false,def=0){
   challenger=null;
   if(g?.screen==='result')prior=g;
-  g=newGame(k,r,seed,training,def,true);showGame();
+  g=newGame(k,r,seed,training,def,true,true);showGame();
 }
 function askRestart(act){
   modal('重新开局？',`<p>这会替换这条赛程的本地进度，其他赛程不受影响。</p><div class="row">${button('close','继续保留')}${button(act,'重新开局','red')}</div>`);

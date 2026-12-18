@@ -23,7 +23,7 @@ const url=process.argv[2]||pathToFileURL(path.resolve(__dirname,require('fs').ex
  assert.equal(info[0],68);assert.equal(info[1],390);
  await hit('back');await hit('bus');await hit('tryreply:1');await hit('close');
  await hit('choose');await hit('chooseMode:rescue');await hit('start');await hit('reply:0');
- await hit('profile:8');await hit('subin:7:7');await hit('kickoff');
+ await hit('staffpage:1');await hit('profile:8');await hit('subin:7:7');await hit('kickoff');
  assert.equal(await p.evaluate(()=>g.current.xi[7]),7);
  assert.deepEqual(errors,[]);
  console.log('PASS 30 cards, 6 highlights, 38 gallery photos, preview, substitution',info);

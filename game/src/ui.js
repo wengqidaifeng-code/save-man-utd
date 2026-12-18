@@ -74,7 +74,7 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管　/　救火与残局','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -90,13 +90,14 @@ function setup(){
     <p>${card.intro}</p></div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
-    <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${card.tasks[i]}</p></div>
+    <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>
     <div class="row">${canResume?button('resume:'+mode,`续玩 · ${ROLES[a.role]}`):''}${button('start',canResume?'重新开局':'进入比赛','red','play')}</div>
-    <small class="footnote">${blocked?'存储受限，进度只在本页保留。':'每条赛程自动保存最近一局，可随时退出。'}</small>
+    <small class="footnote">${a?.orders&&!a.moves?'旧档沿用旧规则，新开局体验 0.6 战术和换人。':blocked?'存储受限，进度只在本页保留。':'每条赛程自动保存最近一局，可随时退出。'}</small>
   </section>`;
 }
 function coachText(){
   const m=g.current,s=SEASON[m.id];
+  if(g.staff&&g.role==='coach')return `${SHAPES[m.scheme][1]}　·　换人 ${m.subs}/5　·　窗口 ${m.windows}/3`;
   if(g.mode==='seven')return seasonSignal(g);
   if(g.mode==='corner')return m.actions.length?'普通换人已用完，只能调整场上站位。':`已用完 5 个换人名额　·　${DEFENCE[g.def][0]}`;
   if(g.mode==='C03')return `曼联半场换人 ${m.subs}/5　·　已用窗口 ${m.windows}/3`;
@@ -109,7 +110,7 @@ function coachText(){
 function scoreboard(result=false){
   const m=g.current,s=SEASON[m.id],score=scoreOf(m);
   return `<div class="scoreboard">
-    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
+    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':g.staff?m.minute+'′':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
     <div class="score"><b><i></i>曼联</b><strong>${score[0]} <em>–</em> ${score[1]}</strong><b>${s.opp}<i></i></b></div>
     ${result?'':`<div class="signal">${coachText()}</div>`}
   </div>`;
@@ -128,6 +129,7 @@ function match(){
     </article>
     <article class="decision pane">
       <div class="subhead">${roleBadge()}<small>${m.xi?PRESS[m.press]+' · '+DRILLS[m.drill]+'课　':''}决定 ${last?2:1} / 2</small></div>
+      ${g.staff?staffPanel():''}
       ${last?`<div class="receipt"><b>${last.title}</b>　${last.text}</div>`:''}
       <h2>${c.title}</h2><p>${c.body}</p>
       <div class="options">${c.options.map((o,i)=>`<button class="option" data-act="pick:${i}" aria-pressed="${i===pick}"><span>${'ABC'[i]}</span><div><b>${o.title}</b><small>${o.gain}</small></div>${icon(i===pick?'check':'go',17)}</button>`).join('')}</div>
@@ -158,7 +160,7 @@ function jumpResult(m){
     `${s.comp}基准 ${s.base.join('–')}。${m.id==='U06'?'本场不计入联赛。':`联赛已拿 ${t.earned} 分，目标 4 分。`}下一场对阵${SEASON[RUN[g.done.length+1]].opp}。`;
   let personal='';
   if(g.role==='coach'){
-    personal=`新人上场 ${g.promise} 分钟。${m.id==='P13'?(g.promise?'已兑现轮换承诺。':'下一场还欠整整半小时。'):g.promise>=30?'兑现承诺，队友愿意接应。':'轮换失约，队友接应变少。'}`;
+    personal=`新人上场 ${g.promise} 分钟。${m.id==='P13'?(g.promise>=30?'已兑现轮换承诺。':`下一场还欠 ${30-g.promise} 分钟。`):g.promise>=30?'兑现承诺，队友愿意接应。':'轮换失约，队友接应变少。'}`;
   } else{
     const via=g.role==='rookie'?'新援':'队长';
     const acts=games(g).filter(f=>g.role!=='rookie'||f.id!=='U06').flatMap(f=>f.actions);
@@ -184,7 +186,7 @@ function report(){
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${comparison(m)}${m.ratings?playerReport(m):''}
+      ${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
       ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>

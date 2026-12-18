@@ -137,6 +137,7 @@ function seasonSignal(g){
   const m=g.current,stage=g.done.length;
   const goal=table(g).earned;
   if(m.id==='U05'&&g.role==='coach')return `已换 ${m.subs}/5 人 · 已用 ${m.windows}/3 窗 · 半场不占窗`;
+  if(g.staff&&g.role==='coach')return `已换 ${m.subs}/5 人 · 已用 ${m.windows}/3 窗 · 青训 ${g.promise}′`;
   if(m.id==='P12'&&g.role==='coach'&&m.actions.length)return '已换 4/5 人 · 剩最后 1 个窗口';
   if(g.role==='rookie'&&SEASON[m.id].comp==='欧冠')return '未注册 · 仅看台观察，不计出场';
   if(g.role==='coach'&&[3,4].includes(stage))return `青训轮换 ${g.promise}/30 分钟 · ${stage===3?'两场内兑现':'本场到期'}`;
@@ -159,8 +160,8 @@ function seasonRecap(g){
   const badge=progressNote(g);
   switch(m.id){
     case 'P11':return [won?'客队看台唱到最后':draw?'从安菲尔德带走一分':v-u>=4?'客队更衣室一片安静':'第一封考卷没及格',sc,`第一套打法选了${g.notes[0].name}，离场负荷为${load}。三天后远征里斯本，${obs?'你没进欧冠名单，下一场要在看台交作业。':'队医已经在统计谁需要轮休。'}`];
-    case 'U05':return ['里斯本的末班机',sc,obs?'你没进欧冠名单。两条观察已送到替补席，周末回到联赛可以登场。':`${coach?(m.subs?'半场两人一起换下，没用换人窗口。':'半场留住主力，给周末多留了一档负荷。'):'队长把身上的冰袋换了一遍。'}回国负荷为${load}，下一场要守后点。`];
-    case 'P12':return [won?'主场终于可以唱歌':draw?'两边都差最后一脚':'回到主场也没能赢',sc,`${coach?'最后一窗用在了「'+m.actions[1].title+'」。':''}六天三场结束。明早八点，教练组和球员代表在录像室碰面。`];
+    case 'U05':return ['里斯本的末班机',sc,obs?'你没进欧冠名单。两条观察已送到替补席，周末回到联赛可以登场。':`${coach?g.staff?`中场换了 ${m.changes.filter(c=>c[0]===45).length} 人，全场用了 ${m.windows} 窗。`:(m.subs?'半场两人一起换下，没用换人窗口。':'半场留住主力，给周末多留了一档负荷。'):'队长把身上的冰袋换了一遍。'}回国负荷为${load}，下一场要守后点。`];
+    case 'P12':return [won?'主场终于可以唱歌':draw?'两边都差最后一脚':'回到主场也没能赢',sc,`${coach?g.staff?`全场调整 ${m.subs} 人，使用 ${m.windows} 窗。`:'最后一窗用在了「'+m.actions[1].title+'」。':''}六天三场结束。明早八点，教练组和球员代表在录像室碰面。`];
     case 'P13':return [won?'带着三分回家':draw?'从纽卡带回一分':'回程的大巴很安静',sc,`${g.notes[1].name}之后，周末负荷为${load}。${badge}`];
     case 'P14':return [coach?(g.promise>=30?'那张纸条可以收起来了':'新人还在等那半小时'):'三天后，欧冠的灯要亮了',sc,badge+(coach?(g.promise>=30?'接下来两场多一条接应线路。':'接下来两场接应会变少。'):'')];
     case 'U06':return ['最后一张欧洲成绩单',sc,`${obs?'你完成了第二次场外观察，周末重新回到联赛。':''}两场欧冠${games(g).filter(f=>SEASON[f.id].comp==='欧冠'&&points(scoreOf(f))===3).length}胜。明天只练一种角球。`];

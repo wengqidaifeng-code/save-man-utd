@@ -1,0 +1,78 @@
+
+.livefeed{background:#1e2c32;border-radius:7px;padding:0 12px;margin-top:9px;font-size:14px;color:#daedf2}
+.livefeed summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:700}
+.livefeed small{display:block;color:#f0cf8b;font-weight:normal;font-size:14px;margin-top:4px}
+.livefeed p{border-top:1px solid var(--line);padding:8px 0}
+.staffbook,.dugout{margin:0 auto 36px;width:min(94vw,1000px);font-size:16px}
+.coach-head,.sideline,.benchline,.benchfoot,.staff-select,.agendas b{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coach-head h2,.dugout h2{font-size:clamp(20px,3vw,30px);margin:3px 0 7px}
+.coach-head h2 i{font:900 16px Arial;color:#ff6971}
+.coach-head small,.benchline small,.agendas small,.staffbook small{font-size:14px;color:#c3c8d2}
+.coach-head .btn,.sideline .btn{min-height:44px;padding:8px 14px}
+.gauges,.staff-tabs,.formations,.agendas,.coachcols{display:grid;gap:10px}
+.gauges{grid-template-columns:repeat(4,1fr);margin:12px 0;padding:16px 18px;background:#191e24;border:1px solid var(--line);border-radius:10px}
+.gauges small{display:block;font-size:14px;line-height:1.2;color:#cdd4dc}
+.gauges b{font:800 25px/1.4 Arial;font-variant-numeric:tabular-nums}
+.gauges em{font-size:13px;color:var(--gold);font-style:normal;margin-left:4px}
+.gauges i,.coach-pitch i{display:block;background:linear-gradient(90deg,var(--t,#9ce4b3) var(--v),#ffffff30 var(--v));height:4px;border-radius:2px}
+.staff-tabs,.formations{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.staff-tabs .chip{padding:8px 3px}
+.staff-section,.dugout{padding:20px;background:#11161af5;border:1px solid var(--line);border-radius:12px}
+.staff-section p,.desk-note,.analysis-strip,.agendas span,.benchline,#changeinfo,.adjustment,.modal-content .review-line{line-height:1.6;color:#c9d0d6;font-size:15px}
+.staff-section p,.desk-note,.analysis-strip,.review-line{margin:10px 0}
+.desk-note,.analysis-strip,.review-line{padding:10px 13px;border-left:3px solid #e6aa50;background:#e7bb6710}
+.desk-note,.analysis-strip b,.forecast,.review-line b{color:#ffdb9f}
+.coachcols{grid-template-columns:1fr 1.1fr;gap:22px}
+.coach-pitch{min-height:410px;display:flex;flex-direction:column-reverse;justify-content:space-around;margin:10px 0;background:radial-gradient(circle at 50% 50%,transparent 16%,#e2fff957 16.2%,transparent 16.8%),linear-gradient(transparent 49.7%,#d7f3e25c 50%,transparent 50.3%),repeating-linear-gradient(0deg,#144339 0% 10%,#16493d 10% 20%);outline:1px solid #ffffff40;outline-offset:-8px;position:relative;border-radius:7px;padding:10px 5px}
+.coach-pitch:before,.coach-pitch:after{position:absolute;content:"";height:13%;width:48%;left:26%;border:1px solid #ffffff50;pointer-events:none}
+.coach-pitch:before{top:7px}.coach-pitch:after{bottom:7px}
+.coach-pitch>div{display:flex;justify-content:space-around;z-index:1}
+.coach-pitch button,.vacancy{width:24%;display:grid;justify-items:center;align-content:center}
+.coach-pitch b{display:grid;place-items:center;border-radius:50%;border:2px solid #fff;background:#bc1b31;width:33px;height:33px;font:900 16px Arial;box-shadow:0 3px 6px #0005}
+.coach-pitch .keyman b{border-color:#ffdf8b;outline:2px solid #fac971;outline-offset:3px}
+.coach-pitch small{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px #001;color:white;font-weight:bold;margin-block:4px 2px}
+.coach-pitch i{width:70%}.tired i{--t:#ff9d71}
+.formations .chip{padding:9px 2px;font-size:15px}
+.formations small,.benchline small{display:block}
+.agendas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.agendas button{border:1px solid #ffffff29;background:#1b2027;border-radius:9px;text-align:left;padding:16px}
+.agendas b{margin-bottom:5px}.agendas button.selected{background:#402130;border-color:#ff6c78}.agendas .selected small{color:#ffbaba}
+.agendas button:disabled{opacity:.65}
+.absences{display:flex;flex-wrap:wrap;gap:8px}
+.absences span{padding:5px 8px;border:1px solid #e8946945;background:#e79d660b;color:#ffbe92;border-radius:5px;font-size:14px}
+.startbar{box-shadow:0 -12px 24px #09090960}
+.dugout{max-width:630px}.dugout h2{margin-top:12px}
+.sideline{padding-top:5px}.sideline .btn{background:#e7d6ac;color:#161716;font-size:15px}
+.benchline{padding:7px 0;border-bottom:1px solid var(--line)}
+.staff-select{margin-block:8px}
+.adjustment select{background:#242932;color:white;border-radius:6px;border:1px solid #ffffff36;min-height:44px;padding:5px 8px;font-size:15px;font-weight:bold;max-width:57%}
+.staff-select select{width:72%;max-width:80%}
+.benchline strong{color:#97eec9}.benchline .drained{color:#ff916e}
+.benchfoot{position:sticky;bottom:0;padding:10px 2px max(10px,env(safe-area-inset-bottom));background:#14181dfc;z-index:2}
+.benchfoot .btn{flex-shrink:0;padding:10px 16px}
+.meetingpoint{margin-top:12px;border-radius:10px;padding:18px;background:#192126;border-left:3px solid #77cfba}
+.meetingpoint p{margin:7px 0 14px;color:var(--quiet);font-size:15px}
+.meetingpoint>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px}
+.meetingpoint button{padding:9px 10px;font-size:14px;text-align:left}
+.coach-pitch{row-gap:10px}
+.staffbook .startbar{margin-top:12px}
+
+.modal-content .gauges{padding:10px 6px;gap:6px}
+.modal-content .gauges small{font-size:12px}
+@media(max-width:760px){
+ .coachcols,.agendas{grid-template-columns:1fr;gap:11px}
+ .coach-pitch{min-height:320px}
+ .staff-section,.dugout{padding:13px}
+ .gauges{padding:12px;gap:8px}
+ .formations,.staff-tabs{gap:6px}
+ .staff-tabs .chip,.formations .chip,.staffbook .coach-head small,.coach-pitch small{font-size:14px}
+ .staffbook .chip{min-height:46px}
+ .staffbook .startbar{padding:9px 11px max(10px,env(safe-area-inset-bottom))}
+ .staffbook .startbar .btn{flex-shrink:0}
+ .staffbook .startbar small{font-size:13px}
+ .staffbook .coach-head .btn{padding:6px 9px}
+ .benchline{font-size:14px}
+ .coach-pitch b{height:29px;width:29px}
+ .map-pane .coach-tip{font-size:14px}
+ .decision .desk-note{margin:6px 0;font-size:14px}
+}

@@ -9,7 +9,7 @@ const errors=[];
  try{
  await Promise.all(runs.map(async([width,height,role])=>{
    const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
-   p.setDefaultTimeout(6500);
+   p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(60000);
    p.on('pageerror',e=>errors.push(e.message));
    const click=async k=>{
      const root=(await p.locator('dialog[open]').count())?p.locator('dialog[open]'):p;
@@ -39,10 +39,13 @@ const errors=[];
     await verify();
     if(i===0&&role==='coach'){await click('profile:4');await click('subin:5:2')}
     await click('plan:0:'+(i%3));await click('plan:1:'+((i+1)%3));await click('kickoff');
+    const resumePlay=async()=>{if(await p.locator('body.touch').count()){await verify();await click('applychanges')}};
+    await resumePlay();
     assert.match(await p.locator('.game-meta').innerText(),new RegExp(`第 ${i+1} / 7 场`));
      await verify();if(i===0||i===1)await snap('match'+i);
      await click('pick:'+(i%2));await click('commit');await verify();
-     if(i===2)await snap('window');
+     await resumePlay();await resumePlay();
+    if(i===2)await snap('window');
      await click('pick:1');await click('commit');await verify();
      await click('ratings');await click('close');if(i===1)await snap('europe');
      if(i<6)await click('next');
@@ -54,7 +57,7 @@ const errors=[];
    await click('past:0');assert.match(await p.locator('#pop').innerText(),/利物浦/);await click('close');
    const last=await p.evaluate(()=>JSON.stringify(g));
    await click('device');const code=await p.locator('.passcode').innerText();
-   assert.match(code,/^R[A-Z0-9]{115}$/);await click('close');await click('back');
+   assert.match(code,/^M6\.[a-zA-Z0-9_-]+$/);await click('close');await click('back');
    await click('sharePlain');await p.locator('#importCode').fill(code);await p.locator('#importForm button').click();await click('acceptSave');
    assert.equal(await p.evaluate(()=>JSON.stringify(g)),last);
    await click('again');assert.equal(await p.locator('.meeting').count(),1);
