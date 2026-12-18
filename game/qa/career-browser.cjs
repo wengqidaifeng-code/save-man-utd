@@ -15,7 +15,7 @@ const url=process.argv[2]||'http://127.0.0.1:49274/';
    assert.ok(check[0]<2&&check[1]<2&&!check[2],s+' '+check.join('/'));
    await p.screenshot({path:path.resolve(__dirname,`summer-${width}-${s}.png`),animations:'disabled'});
   };
-  await p.goto(url);await snap('home');await hit('summer');await snap('setup');await hit('start');
+  await p.goto(url);await snap('home');await hit('summer');await snap('setup');await p.evaluate(()=>{g=newGame('summer','coach',788,false,0,true,true,7);showGame()});
   await snap('camp');await hit('schedule');await hit('leaders');await hit('close');await hit('office');await snap('market');
   await hit('deal:50');await p.fill('#money','16');await hit('bid:50');
   assert.match(await p.locator('dialog').innerText(),/回价/);

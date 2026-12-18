@@ -21,7 +21,7 @@ function help(){
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.7.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.8.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   if(g.career)return careerSchedule();
@@ -95,7 +95,7 @@ function dispatch(act){
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
     case 'help':help();break;
-    case 'device':transferDialog();break;
+    case 'device':transferDialog(screen==='setup'&&saved[mode]?mode:undefined);break;
     case 'sharePlain':transferDialog('public');break;
     case 'challenge':challengeDialog();break;
     case 'acceptDuel':

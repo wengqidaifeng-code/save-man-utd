@@ -14,7 +14,7 @@ const BUYERS={2:['罗马',24],5:['西汉姆联',15],7:['纽卡斯尔联',29],11:
 const rosterIds=g=>g.career?Object.keys(g.club.squad).map(Number):numbers;
 const registered=g=>rosterIds(g).filter(n=>!g.career.sold[n]&&!(n===20&&g.current.id==='P01'));
 const weeklyCost=g=>registered(g).reduce((a,n)=>a+g.career.contracts[n].wage,0);
-const remainingPay=g=>g.career.cap-weeklyCost(g)-(g.current.id==='P01'?SALARIES[20]:0);
+const remainingPay=g=>g.career.cap-weeklyCost(g)-(g.current.id==='P01'?g.career.contracts[20].wage:0);
 function windowNow(g){
  const t=matchDay(g.current.id);
  if(t<=dayNumber('09.01'))return '夏窗';
@@ -105,12 +105,16 @@ function careerRestriction(g,n,id){
  const p=g.club.squad[n],c=g.career,contract=c.contracts[n],comp=compOf(id);
  if(c.sold[n])return '已离队';
  if(n===20&&id==='P01')return '8.25 才加盟';
+ if(contract.loan&&comp==='英超'&&SEASON[id].opp===SCOUT[n].club)return '租借回避母队';
  if(contract.joined===id)return '注册办理中';
  if(comp==='欧冠'&&[38,39,41,45].includes(n))return '欧冠未报名';
  if(p.med)return `康复中 · 余 ${p.med.left} 天`;
  if(p.red[comp==='欧冠'?'europe':'domestic'])return `红牌停赛 ${p.red[comp==='欧冠'?'europe':'domestic']} 场`;
  if(p.ban[comp])return comp+'停赛 '+p.ban[comp]+' 场';
- if(comp==='欧冠'&&contract.window==='冬窗'&&RECRUITS[n])return '联赛阶段未注册';
+ if(comp==='欧冠'&&contract.window==='冬窗'&&RECRUITS[n]){
+  if(!SEASON[id]?.roundName)return '联赛阶段未注册';
+  if(!contract.registered)return '欧冠淘汰赛未报名';
+ }
  return '';
 }
 function noteInjury(g,n,title,days){
@@ -171,7 +175,7 @@ function careerBan(g,m,n,p,booked,comp){
    if(y===5&&r<=19)p.ban[comp]=1;
    if(y===10&&r<=32)p.ban[comp]=2;
    if(y===15)p.ban[comp]=3;
-  }else if(comp==='欧冠'&&y>=4&&y%2===0||comp==='联赛杯'&&y===2)p.ban[comp]=1;
+  }else if(comp==='欧冠'&&y>=4&&y%2===0||(comp==='联赛杯'||comp==='足总杯')&&y===2)p.ban[comp]=1;
   if(p.ban[comp])m.log.push(`${SQUAD[n][0]} · 累计 ${y} 黄，${comp}停 ${p.ban[comp]} 场。`);
  }
 }
@@ -185,7 +189,8 @@ function cupGate(g,m){
 }
 function seasonClose(g,m){
  const c=g.career,s=g.staff,pts=points(scoreOf(m));
- if(compOf(m.id)==='欧冠')c.eu+=pts;
+ if(compOf(m.id)==='欧冠'&&!SEASON[m.id].roundName)c.eu+=pts;
+ if(modern(g))closeDeals(g,m);
  const r=leagueRound(g),u=leagueSnapshot(g).team;
  if(m.rivalOff)m.log.push('对手少打一人，终场前被迫收缩防线。');
  if(m.id==='A10'){

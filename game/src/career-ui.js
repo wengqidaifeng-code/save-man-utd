@@ -4,7 +4,7 @@ function oneYellowAway(g,n,comp){
  return comp==='欧冠'?y>=3&&y%2===1:y===1;
 }
 function jerseyCard(n){
- return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${n}</strong><em>${SQUAD[n][8]}</em></span>`;
+ return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${shirt(g,n)}</strong><em>${SQUAD[n][8]}</em></span>`;
 }
 function careerDesk(){
  const c=g.career,u=leagueSnapshot(g).team,w=windowNow(g);
@@ -19,6 +19,7 @@ function careerDesk(){
 function careerResult(g,m){
  const c=g.career,u=leagueSnapshot(g).team,s=SEASON[m.id],[a,b]=scoreOf(m);
  const changed=m.log.filter(l=>/伤|复出|停 \d|停 \d+ 场|康复|休息|次机会|复审|价签|触球的价格|红牌/.test(l));
+ if(m.verdict)return trophyReport(g,m,changed);
  const title=m.id==='P38'?`联赛收官 · 第 ${u.rank} 名`:m.id==='P15'?'圣诞前复盘':m.pens?'点球大战 '+m.pens.join('–'):a>b?'赢下比赛':a===b?'战成平局':'没能拿下';
  const detail=m.id==='P38'?`${u.w} 胜 ${u.d} 平 ${u.l} 负，进 ${u.gf} 球，失 ${u.ga} 球。${u.rank===1?'英超冠军！':u.rank>17?'跌入降级区。':'赛季共拿到 '+u.pts+' 分。'} 欧冠联赛阶段 ${c.eu} 分。`:
  m.id==='P15'?`15 轮 ${u.pts} 分，第 ${u.rank} 名，净胜球 ${signed(u.gd)}。相比原赛季的 11 分，变化 ${signed(u.pts-11)} 分。接下来对阵阿森纳。`:
@@ -27,6 +28,7 @@ function careerResult(g,m){
  return [title,detail,changed.join(' ')||`董事会信任 ${g.staff.board}　更衣室凝聚 ${g.staff.unity}　球迷支持 ${g.club.fans}`];
 }
 function careerSchedule(){
+ if(modern(g))return tournamentCalendar();
  const c=g.career,played=games(g),stage=c.checkpoint;
  const rows=fixtures(g).map((id,i)=>{
   const s=SEASON[id],m=played[i];
@@ -53,6 +55,7 @@ function budgetLine(){
  return `<div class="balance"><span>可用资金<b>${gameMoney(c.fund)}</b></span><span>周薪余量<b>£${remainingPay(g)}k</b></span><span>下季应付<b>${gameMoney(c.deferred)}</b></span></div>`;
 }
 function marketView(tab=0,msg=''){
+ if(modern(g))return recruitmentView(tab,msg);
  const c=g.career,w=windowNow(g),manager=g.role==='coach';
  const playerRow=(n,subtitle,action,btn)=>`<button class="dealrow" ${action?`data-act="${action}"`:'disabled'}><strong>${overall(n)}</strong><span><b>${SQUAD[n][0]} · ${SQUAD[n][1]}</b><small>${subtitle}</small></span><em>${btn}</em></button>`;
  let items;
@@ -104,7 +107,7 @@ function dealView(n,sell=false,msg=''){
 function seasonLeaders(){
  const rows=rosterIds(g).map(n=>({n,...g.club.squad[n]})).filter(p=>p.mins).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.mins-a.mins);
  modal('队内数据',`<p>各项赛事合计 · 包含已离队球员</p><table class="league"><thead><tr><th>号</th><th>球员</th><th>首发</th><th>分钟</th><th>进球</th><th>助攻</th></tr></thead><tbody>
- ${rows.map(p=>`<tr><td>${p.n}</td><td>${SQUAD[p.n][0]}${g.career.sold[p.n]?'＊':''}</td><td>${games(g).filter(m=>m.xi.includes(p.n)).length}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>
+ ${rows.map(p=>`<tr><td>${shirt(g,p.n)}</td><td>${SQUAD[p.n][0]}${g.career.sold[p.n]?'＊':''}</td><td>${games(g).filter(m=>m.xi.includes(p.n)).length}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>
  ${rows.length?'':'<p>首场结束后更新。</p>'}${button('schedule','返回赛程','full')}`);
 }
 function medicalView(msg=''){
@@ -130,10 +133,11 @@ function medicalView(msg=''){
  <h4>停赛 · ${bans.length} 人</h4>
  ${bans.map(n=>`<p>${names(n)}<br>${Object.entries({'国内红牌':ps[n].red.domestic,'欧战红牌':ps[n].red.europe,...ps[n].ban}).filter(([,v])=>v).map(([k,v])=>`${k} ${v} 场`).join(' · ')}</p>`).join('')||'<p>目前无人停赛。</p>'}
  <p>本场再吃一黄将停赛　${near.map(n=>SQUAD[n][0]).join('、')||'无'}</p>
- <p class="fine">模拟规则 · 两黄或破坏明显进球机会停 1 场，严重犯规停 3 场。国内红牌跨英超和联赛杯，欧战单算。英超前 19 轮 5 黄、前 32 轮 10 黄、赛季 15 黄分别停 1、2、3 场。联赛杯 2 黄，欧冠第 4、6、8 黄停 1 场。</p>`);
+ <p class="fine">模拟规则 · 两黄或破坏明显进球机会停 1 场，严重犯规停 3 场。国内红牌跨英超和联赛杯，欧战单算。英超前 19 轮 5 黄、前 32 轮 10 黄、赛季 15 黄分别停 1、2、3 场。联赛杯、足总杯分别 2 黄，欧冠第 4、6、8 黄停 1 场。</p>`);
 }
 function careerAction(cmd,val){
  if(!g)return;
+ if(modern(g)&&seasonAction(cmd,val))return;
  const n=Number(val),c=g.career,field=k=>$('#'+k).valueAsNumber,select=k=>Number($('#'+k).value);
  if(cmd==='league')return leagueView(val===undefined?undefined:n);
  if(cmd==='leaders')return seasonLeaders();

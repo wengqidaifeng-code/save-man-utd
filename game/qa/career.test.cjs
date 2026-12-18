@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const source='season cards campaign squad debrief staff fixtures league office career season-effects engine transfer'.split(' ').map(n=>fs.readFileSync(path.resolve(__dirname,'../src/'+n+'.js'),'utf8')).join('\n');
+const source='season cards campaign squad debrief staff fixtures league office career season-effects engine transfer draws tournaments database deals'.split(' ').map(n=>fs.readFileSync(path.resolve(__dirname,'../src/'+n+'.js'),'utf8')).join('\n');
 const {newGame,commit,replay,encode,decode,archive,advance,fixtures,leagueSnapshot,leagueRound,roundOf,scoreOf,matchDay,LEAGUE_GAMES,LEAGUE_NAMES,SEASON,windowNow,activeOffer,remainingPay,registered,ruledOut,careerBan,staffDraft,activeXI,changesError,eligible,playerSpell,unfinished,teamWeek}=new Function(source+`;return {newGame,commit,replay,encode,decode,archive,advance,fixtures,leagueSnapshot,leagueRound,roundOf,scoreOf,matchDay,LEAGUE_GAMES,LEAGUE_NAMES,SEASON,windowNow,activeOffer,remainingPay,registered,ruledOut,careerBan,staffDraft,activeXI,changesError,eligible,playerSpell,unfinished,teamWeek}`)();
-const start=(s=3489,role='coach')=>newGame('summer',role,s);
+const start=(s=3489,role='coach')=>newGame('summer',role,s,false,0,true,true,7);
 const rejected=(g,cmd)=>{
  const snapshot=JSON.stringify(g);assert.throws(()=>commit(g,cmd));assert.equal(JSON.stringify(g),snapshot);
 };

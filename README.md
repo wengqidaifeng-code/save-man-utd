@@ -4,19 +4,29 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
-**[0.7 夏天重来 · 8 月 22 日开档](https://wengqidaifeng-code.github.io/save-man-utd/?v=070#summer)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/#summer)
+**[0.8 夏天重来 · 四线争冠](https://wengqidaifeng-code.github.io/save-man-utd/?v=080#summer)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/#summer)
 
-选主帅后，首战客场挑战赫尔城。备战页可以管理转会、查看医疗报告、安排战术，也可以把这一场交给助教。首轮巴莱巴尚未报到。第 10 轮后董事会复审，第 15 轮保留圣诞前快照，之后可继续踢到 5 月 30 日。
+选主帅，从 8 月 22 日客场挑战赫尔城开始。巴莱巴 8 月 25 日报到。11 月 12 日董事会复审，第 15 轮保留圣诞前快照，联赛在 5 月 30 日收官。若打进欧冠决赛，最后一战是 6 月 5 日。赛前可独立执教或委托助教一场。
 
-- 38 轮英超、8 场欧冠联赛阶段和 1 至 3 场联赛杯，共 47 至 49 场。联赛杯沿用胜者签位，晋级后才出现曼城和布拉德福德。暂未加入足总杯、欧冠淘汰赛及联赛杯四强后的比赛。
-- 积分榜覆盖 20 队、380 场。前 15 轮沿用策划书的其他队赛果，替换曼联比赛时同时更新对手。余下轮次依据赛程、实力及主客场模拟。积分、净胜球、进球数相同则并列。赛程页可以查看队内首发、分钟、进球与助攻。
-- 主帅可在夏窗和冬窗引援或出售球员。先谈转会费与分期，再谈薪资、签字费、年限和出场承诺。新援下一场起注册，冬窗新援不参加欧冠联赛阶段。每五次可出场机会考核承诺。六名转会目标均为虚构，使用号码卡。预算、工资、合同、体能及伤病天数均为游戏设定。
-- 直接红牌和两黄变红都会减员，国内红牌跨英超和联赛杯，欧战另计。黄牌按赛事累计。伤病按实际赛程间隔恢复，专项康复更快，复出后需要更久的限时观察。
-- 新赛季使用 L7. 进度码。带进度的链接区分大小写，长存档请复制链接。旧赛程和存档独立保留。
+### 转会与合同
+
+- 258 名真实目标来自 34 家俱乐部，英超 130 人，西甲、德甲、意甲、法甲共 128 人。按中英文名、俱乐部、位置、合同末年或预算筛选。进入报告能查原始身价及周薪来源，关注后可跨窗口再谈。
+- 先谈固定价格、下季分期、出场浮动，再谈周薪、签字费、年限和出场承诺。十次出场后支付浮动款，未触发的预留款在赛季结束时退回。经纪费为合同期基本工资的 3%。每五次可出场机会考核新承诺。
+- 20 人开放租借谈判，可调工资分担和出场承诺，赛季结束到期。英格兰俱乐部租入最多两人，同一母队一人，在英超回避母队。参照[英超租借说明](https://www.premierleague.com/en/news/464747)。
+- 在「预算与报名」按 52 周折算工资和转会费。签字后下一场注册生效。冬窗新援不参加欧冠联赛阶段，淘汰赛可补报三人，在 2 月 4 日前可手动调整。其余报名限制、体检和申诉流程简化。
+- 身价采用 2026 年 12 月采集的 [FotMob](https://www.fotmob.com/teams/10260/squad/manchester-united) 资料，税前基本周薪为 2026/27 赛季公开估算，来自 [FBref / Capology](https://fbref.com/en/squads/19538871/2026-2027/wages/Manchester-United-Wage-Details) 和 [Price of Sport](https://www.priceofsport.com/about/)。部分目标按球员页的原始估值换算，和网页简写的取整精度可能不同。四名目标缺少可信的合同年份，标为未披露。曼联原阵容 30 人也更新了参考身价和工资。开局使用同一资料截面，并非 8 月历史报价或官方合同。按[欧洲央行 8 月 24 日参考汇率](https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?3c39050cdd9ef03c8e680d37ab4eb3e3=#page=1)固定换算，€1 等于 £0.8555。能力、曼联原有合同年限、租借意向、出场要求、竞争买家及成交条件均为游戏推演。新援使用号码卡。
+
+### 赛季日历
+
+- 38 轮英超、20 队、380 场。前 15 轮沿用策划书其他队赛果，同时替换曼联和对手数据。此后按实力、主客场和本局种子模拟。积分、净胜球、进球相同则并列。
+- 足总杯从[英足总第三轮签表](https://www.thefa.com/news/2026/dec/07/emirates-fa-cup-third-round-proper-2026-27-draw-made-20260712)开始，1 月 10 日客战切尔西，半决赛和决赛在温布利。联赛杯延续策划签位，打过布拉德福德后进入两回合半决赛，[3 月 21 日决赛](https://www.efl.com/competitions/carabao-cup/)。
+- 欧冠使用[欧足联 144 场对阵](https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-league-phase-fixtures-a/)，前六轮其他队沿用公开赛果。前八名直通十六强，9–24 名进入附加赛。参照[淘汰赛抽签规则](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-19-Draw-system-knockout-phase-Online)和[赛历](https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/)。极端同分时以固定队序代替纪律分和协会系数。
+- 三项杯赛只在晋级时追加轮次。后续签位、改期与其余赛果按本局模拟。两回合不计客场进球优势。联赛杯至八强平局直接点球，其他淘汰赛决胜时先加时 30 分钟。体能消耗计入下一场。直接红牌和两黄变红会减员，国内赛事红牌跨赛执行，欧战单算。
+- 新档进度码以 L8. 开头。L7. 旧存档仍使用原先的六名虚构球员与旧赛程。要体验新版请选择重新开局。每条赛程只保留一个本地进度，重开前可复制旧进度链接备份。
 
 赛历与规则参照[英超 380 场对阵](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-202627-premier-league-season)、[转会窗口](https://www.premierleague.com/en/news/4664145/when-does-summer-2026-premier-league-transfer-window-open-and-close/)、[曼联欧冠赛历](https://www.manutd.com/en/news/champions-league-dates-confirmed-2026-27)和[欧足联纪律说明](https://www.uefa.com/uefachampionsleague/news/0295-1cd661bbe9cd-ded5a1c8b04d-1000--champions-league-europa-league-conference-league-yellow/)。转会交互参考 [FM 的转会市场指南](https://www.footballmanager.com/the-dugout/transfer-market-top-tips-fm26)。游戏省略申诉、部分注册条款及特殊换人规则。
 
-在仓库根目录运行 `node game/build.cjs` 生成离线单文件，再运行 `node game/qa/career.test.cjs` 检查赛季。安装 Playwright Core 和 Edge 后，可用 `node game/qa/career-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 检查公开版本。
+在仓库根目录运行 `node game/build.cjs` 生成离线单文件，再运行 `node game/qa/season.test.cjs` 检查新版赛季，运行 `node game/qa/career.test.cjs` 验证 0.7 旧档。安装 Playwright Core 和 Edge 后，可用 `node game/qa/season-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 检查公开版本。
 
 **[0.6 主帅开局](https://wengqidaifeng-code.github.io/save-man-utd/#coach)** · 选择七场接管或四场救火，新开局进入比赛中心。旧进度保留旧版规则，续玩旧档不会中途更换模拟引擎。
 
@@ -53,4 +63,4 @@
 
 封面为老特拉福德实拍，[照片及队徽来源](game/PHOTO_CREDITS.md)，标题由 Noto Sans SC 字形转为轮廓。[二维码组件及许可](game/THIRD_PARTY.md)。
 
-完整赛季和自由建人仍在规划中。赛季对照采用 V1.1 资料，推演及虚构对话不代表真人发言。项目不隶属或代表曼联、英超或其他权利方；公开仓库不意味着第三方品牌、素材或数据获得再授权。
+自由建人仍在规划中。赛季对照采用 V1.1 资料，推演及虚构对话不代表真人发言。项目不隶属或代表曼联、英超或其他权利方；公开仓库不意味着第三方品牌、素材或数据获得再授权。

@@ -74,7 +74,7 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','完整英超 · 转会 / 续约 / 医疗','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -84,11 +84,11 @@ function setup(){
   const a=saved[mode]?.game,canResume=unfinished(a)||mode==='summer'&&a?.complete;
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
-    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 38 轮英超',mode==='summer')}</div>
+    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 联赛与三项杯赛',mode==='summer')}</div>
     <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
     <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='summer'?'08.22 – 05.30':mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
     <h2>${mode==='summer'?'夏窗还剩十天':mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
-    <p>${card.intro}</p></div>
+    <p>${card.intro}</p>${mode==='summer'&&a&&a.edition!==8?'<p class="desk-note">续玩将保留 0.7 旧市场和赛程。体验 258 人转会市场与三项杯赛，请先用顶部设备按钮备份旧进度，再重新开局。</p>':''}</div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
     <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>
@@ -112,7 +112,7 @@ function coachText(){
 function scoreboard(result=false){
   const m=g.current,s=SEASON[m.id],score=scoreOf(m);
   return `<div class="scoreboard">
-    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':g.staff?m.minute+'′':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
+    <div class="game-meta"><span>${s.date}　${s.comp}${s.roundName||''} · ${s.neutral?'中立场':s.home?'主场':'客场'}</span><strong>${result?'全场结束':g.staff?m.minute+'′':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
     <div class="score"><b><i></i>曼联</b><strong>${score[0]} <em>–</em> ${score[1]}</strong><b>${s.opp}<i></i></b></div>
     ${result?'':`<div class="signal">${coachText()}</div>`}
   </div>`;
@@ -227,7 +227,7 @@ function storyView(){
       <div class="brief">${10+g.done.filter(m=>SEASON[m.id].comp==='英超').length} 轮　<b>${t.pts}</b> 分　净胜球 <b>${signed(t.gd)}</b></div>
       <div class="next-games">${upcoming.map(id=>{
         const s=SEASON[id];
-        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.home?'主场':'客场'}</span>`;
+        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.neutral?'中立场':s.home?'主场':'客场'}</span>`;
       }).join('')}</div>
       <button class="text-button" data-act="schedule">${icon('book',17)} 查看七场赛程</button>
     </div>

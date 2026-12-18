@@ -23,11 +23,12 @@ function credits(){
 function cardClub(){return screen==='album'?catalogue:g.club}
 function playerTile(n,slot=-1,large=false,studio=false){
  const [name]=SQUAD[n],p=cardClub().squad[n],special=HIGHLIGHTS[n];
- const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
+ const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${!SCOUT[n]&&PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
  const cls=`pcard ${special?'special':''}`;
  return large?`<div class="${cls} jumbo">${content}</div>`:`<button class="${cls}" data-act="profile:${n}" aria-label="${name}，总评 ${overall(n)}，体能 ${p.energy}，士气 ${p.mood}，状态 ${FORM[p.form+2]}">${content}<span class="cnname">${name}</span><span class="fitness">体 ${p.energy}　士 ${p.mood}</span></button>`;
 }
 function matchPhotos(n){
+ if(SCOUT[n])return [];
  const list=[...(PHOTOS[n]?.gallery||[])];
  if(SPECIAL[n])list.push(PHOTOS[SPECIAL[n]]);
  if(n===9)list.push(PHOTOS[236]);
@@ -53,7 +54,7 @@ function profile(n,studio=false){
  ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球${g.staff?` · ${p.assists} 助攻<br>累计黄牌　英超 ${p.yellow.英超}　欧冠 ${p.yellow.欧冠} · 连续长时间出场 ${p.streak} 场`:''}</p>`}
  ${options.length?`<h4>调整首发 · ${POS[slot]}</h4>${options.map(x=>`<button class="benchpick" data-act="subin:${x}:${slot}"><b>${overall(x)}　${SQUAD[x][0]}</b><small>体 ${club.squad[x].energy}　士 ${club.squad[x].mood}　${FORM[club.squad[x].form+2]}　换上 ›</small></button>`).join('')}`:''}
  ${h?`<div class="historic"><small>生涯高光　/　${h[0]}</small><h3>${h[1]}</h3>${h[4]?`<img src="${PHOTOS[h[4]].img}" alt="当场资料照">`:''}<p>${h[2]} ${external(h[3],'比赛回顾')}</p>${h[4]?`<small>当场资料照 · ${credit(h[4])}</small>`:''}</div>`:''}
- <p class="fine">${PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
+ <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
 }
 function album(){
  const list=[7,8,9,5,16,37,...numbers.filter(n=>!HIGHLIGHTS[n]).sort((a,b)=>overall(b)-overall(a))];
@@ -99,7 +100,7 @@ function playerReport(m){
 function ratings(){
  const m=g.current;
  modal('赛后评分',`<p>${PRESS[m.press]} · ${DRILLS[m.drill]}课　/　球迷支持 ${g.club.fans}</p>
- <p class="fine">体能为终场数值。球员卡显示恢复后的最新状态，补时计入常规 90 分钟。</p>
+ <p class="fine">体能为终场数值。球员卡显示恢复后的最新状态，${m.extra?'含加时赛 30 分钟。':'补时计入常规 90 分钟。'}</p>
  ${m.ratings.map(r=>`<button class="benchpick" data-act="profile:${r.n}"><b>${r.rating}　${SQUAD[r.n][0]}</b><small>${r.mins}′　${r.goals} 球${g.staff?' '+r.assists+' 助':''}　体 ${r.end} ›</small></button>`).join('')}`);
 }
 function clubCommand(cmd,val,idx){

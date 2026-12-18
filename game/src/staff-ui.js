@@ -18,7 +18,7 @@ function pitchXI(xi,scheme){
   const n=xi[i],p=g.club.squad[n];
   if(!n)return '<span class="vacancy">红牌</span>';
   const energy=screen==='camp'?p.energy:liveEnergy(g,m,n);
-  return `<button data-act="profile:${n}" class="${s.slice(6).includes(i)?'keyman':''} ${energy<55?'tired':''}" aria-label="${SQUAD[n][0]} 体能 ${energy}"><b>${n}</b><small>${SQUAD[n][0]}</small><i style="--v:${energy}%"></i></button>`;
+  return `<button data-act="profile:${n}" class="${s.slice(6).includes(i)?'keyman':''} ${energy<55?'tired':''}" aria-label="${SQUAD[n][0]} 体能 ${energy}"><b>${shirt(g,n)}</b><small>${SQUAD[n][0]}</small><i style="--v:${energy}%"></i></button>`;
  }).join('')}</div>`).join('')}</div>`;
 }
 function staffSelect(id,label,opts,value){
@@ -66,8 +66,8 @@ function staffPrep(){
  const warning=xi.filter(n=>g.club.squad[n].energy<70).length,week=teamWeek(g);
  const remaining=2-selectedTasks(g.staff.weeks[week]|draft[14]).length;
  return `${head('比赛中心')}<section class="staffbook">
- <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
-  ${g.career?careerDesk():''}
+ <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
+  ${g.career?careerDesk():''}${modern(g)?competitionDesk():''}
  ${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}

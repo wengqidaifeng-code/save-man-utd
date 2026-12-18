@@ -25,7 +25,7 @@ function pitch(g,opt) {
   }
   const arc=kick&&zone==='far'?`Q 326 -12 ${x} ${y}`:`Q ${(start[0]+x)/2+16} ${(start[1]+y)/2-18} ${x} ${y}`;
   function marker(a,b,no,side){
-    return `<g transform="translate(${a} ${b})"><circle cy="3" r="13" fill="#061c1c" opacity=".5"/><circle r="${side?10:13}" stroke="${side?'#d0e4f9':'#fff5e9'}" stroke-width="2" fill="${side?'#30486e':'#db2230'}"/>${side?'<path d="M-4 0H4" stroke="#dceaf8" stroke-width="2.5"/>':`<text y="4.6" text-anchor="middle" fill="white" font-family="Arial" font-size="13" font-weight="900">${no}</text>`}</g>`;
+    return `<g transform="translate(${a} ${b})"><circle cy="3" r="13" fill="#061c1c" opacity=".5"/><circle r="${side?10:13}" stroke="${side?'#d0e4f9':'#fff5e9'}" stroke-width="2" fill="${side?'#30486e':'#db2230'}"/>${side?'<path d="M-4 0H4" stroke="#dceaf8" stroke-width="2.5"/>':`<text y="4.6" text-anchor="middle" fill="white" font-family="Arial" font-size="13" font-weight="900">${shirt(g,no)}</text>`}</g>`;
   }
   const trail=opt?`<ellipse cx="${hx}" cy="${hy}" rx="44" ry="25" fill="#fc9c75" fill-opacity=".18" stroke="#ffaf85" stroke-width="2.5" stroke-dasharray="5 4"/>
       <circle cx="${x}" cy="${y}" r="26" fill="#ffc854" opacity=".22" stroke="#ffdc84" stroke-width="3"/>

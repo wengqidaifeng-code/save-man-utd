@@ -34,7 +34,7 @@ function encode(a){
   return code.match(/.{4}/g).join('-');
 }
 function decode(raw){
-  if(raw.trim().startsWith('L7.'))return decodeCareer(raw.trim());
+  if(/^L[78]\./.test(raw.trim()))return decodeCareer(raw.trim());
   if(raw.trim().startsWith('M6.'))return decodeStaff(raw.trim());
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   if(str.length>=13&&str[0]==='R')return decodeClub(str);

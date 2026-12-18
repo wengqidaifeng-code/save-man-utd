@@ -1,13 +1,13 @@
 // 以周次锁定快照，排名只看已结束的整轮，不把未来的比分带入当前存档。
 const POWER={ARS:93,MCI:91,LIV:88,CHE:86,AVL:84,NEW:82,BHA:80,TOT:80,BRE:78,EVE:77,BOU:78,FUL:76,NFO:76,CRY:75,LEE:74,SUN:74,HUL:71,COV:70,IPS:71,MUN:80};
 const leagueId=r=>r===10?'A10':'P'+String(r).padStart(2,'0');
-const roundOf=id=>id==='A10'?10:id[0]==='P'?Number(id.slice(1)):0;
+const roundOf=id=>id==='A10'?10:id[0]==='P'?Number(id.slice(1,3)):0;
 const dayNumber=date=>{
  const [mo,d]=date.split('.').map(Number);
  return Math.round((Date.UTC(mo>=8?2026:2027,mo-1,d)-Date.UTC(2026,7,17))/86400000);
 };
 const matchDay=id=>dayNumber(SEASON[id].date);
-const SUMMER_MODE={name:'夏天重来',tag:'08.22 从零开始',intro:'从赫尔城客场开始。夏窗还剩十天，先顾第一场，还是把钱留给冬窗？联赛可踢到 5 月 30 日。',names:['一线队主帅','B 费 · 队长','青训中场 · 架空'],tasks:['掌控转会、续约和医疗计划。可逐场执教，也能交给助教。','以队长视角参与整季，转会与合同只供查阅。','从第一次随队出征开始。欧战未报名，只能提供观察。']};
+const SUMMER_MODE={name:'夏天重来',tag:'08.22 从零开始',intro:'从赫尔城客场开始。夏窗还剩十天，先顾第一场，还是把钱留给冬窗？打进欧冠决赛，赛季就踢到 6 月 5 日。',names:['一线队主帅','B 费 · 队长','青训中场 · 架空'],tasks:['掌控转会、续约和医疗计划。可逐场执教，也能交给助教。','以队长视角参与整季，转会与合同只供查阅。','从第一次随队出征开始。欧战未报名，只能提供观察。']};
 MODES.summer=SUMMER_MODE;
 const CUP_DATA={
  U01:['09.10','萨巴赫',true,[4,0],.77],U02:['10.13','马德里竞技',false,[0,2],1.21],U03:['10.21','科莫',false,[1,4],1.07],
@@ -50,7 +50,7 @@ for(const id of [...SUMMER_FIXTURES,'K04','K05']){
  m.clue=`${m.opp}习惯${r[0]}。教练建议试试${SHAPES[r[2]][0]}，注意${SHAPES[r[2]][3]}`;
  m.span=[45,76,94];m.clock=['中场','76′'];
 }
-Object.freeze(SEASON);
+
 const TEAM_WEEKS=Array.from({length:43},(_,i)=>{
  const fmt=k=>new Date(Date.UTC(2026,7,17+k)).toISOString().slice(5,10).replace('-','.');
  return fmt(i*7)+'–'+fmt(i*7+6);
@@ -95,6 +95,7 @@ function summerSummary(g){
 function episodeId(id){return id==='A10'?'P10':id.startsWith('K')?'C'+id.slice(1):id}
 function careerCard(g,m){
  const s=SEASON[m.id],phase=m.actions.length,ep=EPISODES[episodeId(m.id)],score=scoreOf(m);
+ if(s.roundName&&g.role==='coach')return tieChoice(g,m,s,phase);
  if(CARDS[m.id])return staffCard(g,m,CARDS[m.id][g.role][phase]);
  if(g.role==='rookie'&&s.comp==='欧冠'||g.role==='player'&&!activeXI(m).includes(8)){
   return pair('看台上的第二双眼睛',`你这场无法在场上踢球。${RIVALS[m.id][phase]}，给场边递什么消息？`,choice('标出回追空当','cover','guard','提醒保护','只能间接影响场上','助教收到保护线路。'),choice('记下弱侧接应','control','wide','提示转移','可能传达太迟','教练组尝试调度。'));

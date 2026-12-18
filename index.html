@@ -562,6 +562,65 @@ body.home .crest{width:36px;height:36px}
  .league th{font-size:11px}
  .dealrow b{font-size:13px}
 }
+
+.campaignline,.clubbar,.cupmatch,.filters,.cupnav,.scoutfacts{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.campaignline{margin:0 0 12px;padding:0 10px;line-height:1.5;border:1px solid #ceaa6344;border-radius:6px;background:linear-gradient(115deg,#262119bd,#201f1ca1);font-size:14px}
+.campaignline span{color:#dbd7cd;font-size:13px;text-align:center}
+.campaignline button,.ranknav button{min-height:44px;color:var(--gold);white-space:nowrap;font-weight:700}
+.campaignline button{flex-shrink:0}
+.cupnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cupnav .btn,.clubbar .btn{font-size:14px;min-height:44px;padding:6px}
+.cupboard section{background:#25272d;border:1px solid var(--line);border-radius:7px;padding:16px;margin:14px 0}
+.cupboard section>b{font-size:17px}
+.cupboard section>strong{display:block;color:var(--gold);margin:4px 0}
+.cupmatch,.calrow{border-bottom:1px solid var(--line);width:100%;min-height:48px;font-size:14px}
+.cupmatch b{color:var(--gold)}
+.calrow{display:grid;grid-template-columns:74px 1fr auto;text-align:left}
+.calrow small,.cupmatch small,.scoutfacts small{display:block;font-size:12px;color:var(--quiet);font-weight:400}
+.cupmatch span{text-align:left}
+.euro tr:nth-child(-n+8) td:first-child{box-shadow:inset 3px 0 #63e5ad}
+.euro tr:nth-child(n+9):nth-child(-n+24) td:first-child{box-shadow:inset 3px 0 #fdcb67}
+.euro td:first-child{min-width:24px}
+.uclkey{font-size:13px;color:var(--gold);margin:10px 0}
+.clubbar{font-size:14px;color:var(--quiet);margin:8px 0}
+.clubbar .btn{padding-inline:12px}
+.filters{display:grid;grid-template-columns:.9fr 1.25fr 1.25fr;gap:9px 5px}
+.filters label{display:grid;font-size:14px;color:#cdd2d8;gap:5px;min-width:0}
+.filters input,.filters select,.termgrid select{font-size:16px;border-radius:5px;color:#fff;min-height:44px;border:1px solid #ffffff35;padding:7px;background:#111418;min-width:0;width:100%}
+.filters input{grid-column:1/-1;padding:7px 13px}
+.filters select,.termgrid select{font-size:14px;appearance:none;padding:4px 18px 4px 7px;background:#101215 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23cec8bc'/%3E%3C/svg%3E") no-repeat right 6px center}
+#marketlist .ranknav{margin:6px 0}
+#marketlist .ranknav b{font-size:14px;color:var(--quiet);font-weight:500}
+#marketlist .ranknav button{padding:4px 7px}
+#marketlist .ranknav button:disabled{color:#96999e;opacity:.65}
+.target em{text-align:right;font-size:15px;font-weight:700}
+.target em small{font-weight:400;font-size:12px;letter-spacing:0}
+.target strong{background:linear-gradient(135deg,#702737,#311d26);border:1px solid #ffffff12}
+.scoutfacts{gap:8px;margin:14px 0}
+.scoutfacts>div{flex:1;background:linear-gradient(110deg,#30333a,#202227);padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px}
+.scoutfacts b{display:block;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+dialog:has(.filters,.scoutfacts,.cupboard){width:min(540px,96vw);max-height:92svh}
+dialog:has(.filters,.scoutfacts) .modal-content{padding-bottom:24px}
+dialog:has(.scoutfacts) .modal-content>.row{position:sticky;bottom:0;padding:9px 0;background:#1d2025;box-shadow:0 -8px 10px #1d2025}
+dialog:has(.filters,.scoutfacts) .modal-content .btn{min-height:44px}
+dialog:has(.scoutfacts) .modal-content .fine a{color:var(--gold)}
+.game-meta>span:first-child{white-space:normal}
+@media(max-width:500px){
+ .campaignline{padding:0 6px;gap:4px;font-size:13px}
+ .campaignline span{font-size:12px}
+ .cupnav .btn{font-size:13px;letter-spacing:0;padding:3px}
+ dialog:has(.filters,.scoutfacts,.cupboard,.calrow) .modal-content{padding-inline:12px}
+ .scoutfacts>div{padding:9px}
+ .target{gap:6px}
+ .target em{font-size:14px}
+ .game-meta>span:first-child{max-width:42%}
+}
+@media(max-width:370px){
+ .filters select{padding-left:4px;font-size:13px}
+ .scoutfacts b{font-size:16px}
+ .target b{font-size:13px}
+ .target em small{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -3833,7 +3892,7 @@ const TASKS=[
 const WEEKS={P11:0,U05:1,P12:1,P13:2,P14:2,U06:3,P15:3};
 const WEEK_LABELS=['11.16–22','11.23–29','11.30–12.06','12.07–13'];
 const staffSlots=[[1,12,22,45],[2,3,15,41],[4,5,15,26,6],[6,15,5,26,4,23],[23,13,41,3,2],[20,25,17,18,37],[37,18,17,39,7,25],[8,7,10,38,18,39],[9,10,31,7,13,16],[11,19,10,9,7],[19,16,31,9,7]];
-const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':'英超';
+const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':id[0]==='F'?'足总杯':'英超';
 const spanOf=m=>SEASON[m.id].span||[60,82,94];
 const flagged=(mask,i)=>!!(mask&(1<<i));
 const selectedTasks=mask=>TASKS.map((t,i)=>i).filter(i=>flagged(mask,i));
@@ -3942,11 +4001,12 @@ function lineupAt(m,t){
  return xi;
 }
 function activeXI(m){return lineupAt(m,m.minute+1)}
-function playerSpell(m,n,limit=90){
+function playerSpell(m,n,limit=m.extra?120:90){
  const row=m.changes.find(c=>c[2]===n);
  const start=row?.[0]||0,i=row?.[1]??m.xi.indexOf(n);
  if(i<0||start>=limit)return {mins:0,drain:0,i};
- const end=Math.min(limit,90,m.off[i]??90,m.changes.find(c=>c[1]===i&&c[0]>start)?.[0]??90);
+ const max=m.extra?120:90;
+ const end=Math.min(limit,max,m.off[i]??max,m.changes.find(c=>c[1]===i&&c[0]>start)?.[0]??max);
  let drain=0;
  m.plans.forEach(([t,shape,press],j)=>{
   const dt=Math.max(0,Math.min(end,m.plans[j+1]?.[0]??end)-Math.max(t,start));
@@ -4015,7 +4075,7 @@ function book(g,m,minute,slot){
  const xi=lineupAt(m,minute);
  if(roll(m.seed,slot,64)>.04+m.press*.022+(m.issue==='cards0'?-.024:m.issue==='cards1'?.018:0)+(m.scheme===1 ? .014 : 0))return;
  const i=[1,2,3,4,5,5,6,7,8,10][Math.floor(roll(m.seed,slot,65)*10)],n=xi[i];
- if(!n||minute>=90)return;
+ if(!n||minute>=(m.extra?120:90))return;
  if(g.career&&roll(m.seed,slot,68)<.015){
   const straight=roll(m.seed,slot,69)<.55?'破坏明显进球机会':'严重犯规';
   m.off[i]=minute;m.cards.push({n,minute,second:false,straight});
@@ -4035,7 +4095,7 @@ function planMatchup(m,scheme,t){
 }
 function staffPower(g,m,minute,slot){
  book(g,m,minute,slot);
- if(g.career&&!m.rivalOff&&minute<90&&roll(m.seed,slot,70)<.00165){
+ if(g.career&&!m.rivalOff&&minute<(m.extra?120:90)&&roll(m.seed,slot,70)<.00165){
   m.rivalOff=minute;
   m.log.push(`${minute}′ ${SEASON[m.id].opp}后卫拉倒单刀球员，直接红牌。`);
  }
@@ -4050,7 +4110,7 @@ function staffPower(g,m,minute,slot){
  const shape=SHAPES[m.scheme],pair=shape.slice(6).map(i=>xi[i]),bond=s.links[pairKey(...pair)]||0;
  const know=((s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065)*(g.career ? .32 : 1);
  const fit=planMatchup(m,m.scheme,minute);
- const crowd=SEASON[m.id].home?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
+ const crowd=SEASON[m.id].home&&!SEASON[m.id].neutral?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
  const press=m.press-1,short=xi.filter(n=>!n).length;
  const [a,b]=scoreOf(m);
  const rival=minute>=60?Math.sign(a-b):0;
@@ -4849,13 +4909,13 @@ const EPISODES={
 // 以周次锁定快照，排名只看已结束的整轮，不把未来的比分带入当前存档。
 const POWER={ARS:93,MCI:91,LIV:88,CHE:86,AVL:84,NEW:82,BHA:80,TOT:80,BRE:78,EVE:77,BOU:78,FUL:76,NFO:76,CRY:75,LEE:74,SUN:74,HUL:71,COV:70,IPS:71,MUN:80};
 const leagueId=r=>r===10?'A10':'P'+String(r).padStart(2,'0');
-const roundOf=id=>id==='A10'?10:id[0]==='P'?Number(id.slice(1)):0;
+const roundOf=id=>id==='A10'?10:id[0]==='P'?Number(id.slice(1,3)):0;
 const dayNumber=date=>{
  const [mo,d]=date.split('.').map(Number);
  return Math.round((Date.UTC(mo>=8?2026:2027,mo-1,d)-Date.UTC(2026,7,17))/86400000);
 };
 const matchDay=id=>dayNumber(SEASON[id].date);
-const SUMMER_MODE={name:'夏天重来',tag:'08.22 从零开始',intro:'从赫尔城客场开始。夏窗还剩十天，先顾第一场，还是把钱留给冬窗？联赛可踢到 5 月 30 日。',names:['一线队主帅','B 费 · 队长','青训中场 · 架空'],tasks:['掌控转会、续约和医疗计划。可逐场执教，也能交给助教。','以队长视角参与整季，转会与合同只供查阅。','从第一次随队出征开始。欧战未报名，只能提供观察。']};
+const SUMMER_MODE={name:'夏天重来',tag:'08.22 从零开始',intro:'从赫尔城客场开始。夏窗还剩十天，先顾第一场，还是把钱留给冬窗？打进欧冠决赛，赛季就踢到 6 月 5 日。',names:['一线队主帅','B 费 · 队长','青训中场 · 架空'],tasks:['掌控转会、续约和医疗计划。可逐场执教，也能交给助教。','以队长视角参与整季，转会与合同只供查阅。','从第一次随队出征开始。欧战未报名，只能提供观察。']};
 MODES.summer=SUMMER_MODE;
 const CUP_DATA={
  U01:['09.10','萨巴赫',true,[4,0],.77],U02:['10.13','马德里竞技',false,[0,2],1.21],U03:['10.21','科莫',false,[1,4],1.07],
@@ -4898,7 +4958,7 @@ for(const id of [...SUMMER_FIXTURES,'K04','K05']){
  m.clue=`${m.opp}习惯${r[0]}。教练建议试试${SHAPES[r[2]][0]}，注意${SHAPES[r[2]][3]}`;
  m.span=[45,76,94];m.clock=['中场','76′'];
 }
-Object.freeze(SEASON);
+
 const TEAM_WEEKS=Array.from({length:43},(_,i)=>{
  const fmt=k=>new Date(Date.UTC(2026,7,17+k)).toISOString().slice(5,10).replace('-','.');
  return fmt(i*7)+'–'+fmt(i*7+6);
@@ -4943,6 +5003,7 @@ function summerSummary(g){
 function episodeId(id){return id==='A10'?'P10':id.startsWith('K')?'C'+id.slice(1):id}
 function careerCard(g,m){
  const s=SEASON[m.id],phase=m.actions.length,ep=EPISODES[episodeId(m.id)],score=scoreOf(m);
+ if(s.roundName&&g.role==='coach')return tieChoice(g,m,s,phase);
  if(CARDS[m.id])return staffCard(g,m,CARDS[m.id][g.role][phase]);
  if(g.role==='rookie'&&s.comp==='欧冠'||g.role==='player'&&!activeXI(m).includes(8)){
   return pair('看台上的第二双眼睛',`你这场无法在场上踢球。${RIVALS[m.id][phase]}，给场边递什么消息？`,choice('标出回追空当','cover','guard','提醒保护','只能间接影响场上','助教收到保护线路。'),choice('记下弱侧接应','control','wide','提示转移','可能传达太迟','教练组尝试调度。'));
@@ -4980,7 +5041,7 @@ const BUYERS={2:['罗马',24],5:['西汉姆联',15],7:['纽卡斯尔联',29],11:
 const rosterIds=g=>g.career?Object.keys(g.club.squad).map(Number):numbers;
 const registered=g=>rosterIds(g).filter(n=>!g.career.sold[n]&&!(n===20&&g.current.id==='P01'));
 const weeklyCost=g=>registered(g).reduce((a,n)=>a+g.career.contracts[n].wage,0);
-const remainingPay=g=>g.career.cap-weeklyCost(g)-(g.current.id==='P01'?SALARIES[20]:0);
+const remainingPay=g=>g.career.cap-weeklyCost(g)-(g.current.id==='P01'?g.career.contracts[20].wage:0);
 function windowNow(g){
  const t=matchDay(g.current.id);
  if(t<=dayNumber('09.01'))return '夏窗';
@@ -5071,12 +5132,16 @@ function careerRestriction(g,n,id){
  const p=g.club.squad[n],c=g.career,contract=c.contracts[n],comp=compOf(id);
  if(c.sold[n])return '已离队';
  if(n===20&&id==='P01')return '8.25 才加盟';
+ if(contract.loan&&comp==='英超'&&SEASON[id].opp===SCOUT[n].club)return '租借回避母队';
  if(contract.joined===id)return '注册办理中';
  if(comp==='欧冠'&&[38,39,41,45].includes(n))return '欧冠未报名';
  if(p.med)return `康复中 · 余 ${p.med.left} 天`;
  if(p.red[comp==='欧冠'?'europe':'domestic'])return `红牌停赛 ${p.red[comp==='欧冠'?'europe':'domestic']} 场`;
  if(p.ban[comp])return comp+'停赛 '+p.ban[comp]+' 场';
- if(comp==='欧冠'&&contract.window==='冬窗'&&RECRUITS[n])return '联赛阶段未注册';
+ if(comp==='欧冠'&&contract.window==='冬窗'&&RECRUITS[n]){
+  if(!SEASON[id]?.roundName)return '联赛阶段未注册';
+  if(!contract.registered)return '欧冠淘汰赛未报名';
+ }
  return '';
 }
 function noteInjury(g,n,title,days){
@@ -5137,7 +5202,7 @@ function careerBan(g,m,n,p,booked,comp){
    if(y===5&&r<=19)p.ban[comp]=1;
    if(y===10&&r<=32)p.ban[comp]=2;
    if(y===15)p.ban[comp]=3;
-  }else if(comp==='欧冠'&&y>=4&&y%2===0||comp==='联赛杯'&&y===2)p.ban[comp]=1;
+  }else if(comp==='欧冠'&&y>=4&&y%2===0||(comp==='联赛杯'||comp==='足总杯')&&y===2)p.ban[comp]=1;
   if(p.ban[comp])m.log.push(`${SQUAD[n][0]} · 累计 ${y} 黄，${comp}停 ${p.ban[comp]} 场。`);
  }
 }
@@ -5151,7 +5216,8 @@ function cupGate(g,m){
 }
 function seasonClose(g,m){
  const c=g.career,s=g.staff,pts=points(scoreOf(m));
- if(compOf(m.id)==='欧冠')c.eu+=pts;
+ if(compOf(m.id)==='欧冠'&&!SEASON[m.id].roundName)c.eu+=pts;
+ if(modern(g))closeDeals(g,m);
  const r=leagueRound(g),u=leagueSnapshot(g).team;
  if(m.rivalOff)m.log.push('对手少打一人，终场前被迫收缩防线。');
  if(m.id==='A10'){
@@ -5226,14 +5292,15 @@ function assistGame(g){
 }
 function careerCommand(g,cmd){
  if(g.screen!=='camp'||!cmd.every(Number.isInteger))throw Error('仅在备战日开放');
- if(cmd[0]===-2)return bargain(g,cmd);
+ if(cmd[0]===-2)return modern(g)?negotiate(g,cmd):bargain(g,cmd);
  if(cmd[0]===-3)return rehab(g,cmd);
  if(cmd[0]===-4&&cmd.length===1)return assistGame(g);
  throw Error('无效事务');
 }
 function restoreCareer(a){
- if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>620)throw Error('赛季存档无效');
- const run=newGame('summer',a.role,a.seed);
+ if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1000:620))throw Error('赛季存档无效');
+ if(a.edition!==undefined&&a.edition!==8)throw Error('未知赛季版本');
+ const run=newGame('summer',a.role,a.seed,false,0,true,true,a.edition||7);
  for(const cmd of a.moves){
   if(run.screen==='result')advance(run);
   commit(run,cmd);
@@ -5244,7 +5311,7 @@ function restoreCareer(a){
 }
 // 只传输选择和可验证的数值。所有球员、余额及赛果通过同一引擎重放。
 function encodeCareer(a){
- let body='L7.';
+ let body=a.edition===8?'L8.':'L7.';
  function write(n){
   if(!Number.isSafeInteger(n)||n<0)throw Error('无效存档');
   while(n>=32){body+=WIRE[32+n%32];n=Math.floor(n/32)}
@@ -5258,7 +5325,7 @@ function encodeCareer(a){
  return body+wireCRC(body);
 }
 function decodeCareer(str){
- if(!/^L7\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
+ if(!/^L[78]\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
  let i=3;
  const read=()=>{
   let v=0;
@@ -5275,7 +5342,658 @@ function decodeCareer(str){
   if(k===3||k>20)throw Error('记录异常');
   moves.push(k<3?k:Array.from({length:k-3},(_,j)=>read()-(j?0:4)));
  }
- return replay({mode:'summer',seed,role,screen,moves,log:[],training:false,def:0,version:VERSION,pack:PACK});
+ return replay({mode:'summer',...(str[1]==='8'?{edition:8}:{}),seed,role,screen,moves,log:[],training:false,def:0,version:VERSION,pack:PACK});
+}
+
+// 2026/27 欧足联联赛阶段赛程与前六轮赛果。分组和队名按同一索引存储，实力值是游戏参数。
+const EURO_TEAMS=["维京","费耶诺德","比利亚雷亚尔","萨巴赫","雅典AEK","加拉塔萨雷","罗马","葡萄牙体育","阿斯顿维拉","巴黎圣日耳曼","巴塞罗那","曼城","拜仁慕尼黑","布拉格斯拉维亚","曼联","莱比锡","那不勒斯","布鲁日","皇家贝蒂斯","科莫","布拉迪斯拉发","顿涅茨克矿工","阿森纳","皇家马德里","多特蒙德","国际米兰","林茨","费内巴切","利物浦","波尔图","朗斯","博德闪耀","埃因霍温","马德里竞技","斯图加特","里尔"];
+const EURO_POWER=[64,76,80,61,70,79,81,82,84,94,92,91,94,71,80,82,85,76,78,80,62,73,93,94,84,88,65,77,88,83,76,73,78,88,79,79];
+const EURO_GAMES=[
+ [4,26,1,0],[17,8,2,3],[24,2,3,2],[29,11,0,2],[35,18,2,3],[23,25,2,1],[10,1,5,1],[34,0,3,1],[28,33,2,1],[9,20,6,1],[7,5,3,1],[16,22,0,1],[27,6,1,1],[32,21,1,1],[19,15,4,1],[12,31,5,0],[14,3,4,0],[13,30,2,3],
+ [30,7,0,2],[3,13,2,0],[22,35,3,0],[33,14,2,0],[25,17,3,4],[5,10,1,4],[15,32,1,0],[0,12,3,3],[2,16,3,1],[1,19,3,2],[26,28,3,6],[6,23,3,4],[8,27,6,0],[21,4,3,1],[31,24,1,0],[11,9,2,4],[18,29,3,2],[20,34,0,3],
+ [27,13,2,2],[3,24,1,2],[6,20,4,0],[29,32,0,1],[28,2,4,3],[11,4,5,1],[9,10,4,2],[16,31,4,3],[34,33,1,1],[19,14,4,1],[35,5,2,4],[8,0,3,1],[17,30,3,0],[12,22,2,2],[25,21,1,0],[23,15,4,1],[18,1,1,0],[7,26,2,3],
+ [21,7,0,1],[5,34,2,0],[33,12,0,2],[10,8,3,0],[1,25,0,3],[31,35,0,0],[26,20,4,0],[14,6,3,2],[2,9,0,6],[4,23,2,3],[27,28,3,2],[24,18,2,1],[29,16,4,1],[32,17,1,2],[15,11,2,3],[30,19,1,9],[13,22,1,2],[0,3,4,1],
+ [31,26,1,0],[5,8,1,0],[22,24,1,1],[19,4,1,0],[1,29,0,1],[11,16,2,2],[15,30,3,1],[23,32,5,1],[20,18,0,2],[3,10,1,4],[13,2,0,1],[33,0,2,0],[17,28,0,3],[25,34,2,0],[21,27,0,1],[35,12,2,1],[9,6,2,2],[7,14,2,2],
+ [0,1,3,2],[2,3,4,2],[4,5,3,3],[6,7,0,0],[8,9,1,1],[10,11,2,1],[12,13,3,5],[14,15,1,1],[16,17,2,1],[18,19,0,0],[20,21,0,3],[22,23,2,4],[24,25,2,1],[26,27,2,2],[28,29,1,2],[30,31,4,0],[32,33,1,1],[34,35,0,1],
+ [31,33],[5,1],[4,6],[8,24],[25,28],[29,13],[35,20],[23,26],[34,17],[27,2],[3,16],[19,9],[14,12],[15,21],[30,11],[18,22],[7,10],[0,32],
+ [22,3],[6,35],[33,27],[24,4],[17,31],[12,18],[10,19],[21,23],[1,15],[26,29],[28,30],[11,7],[9,5],[32,34],[13,8],[16,0],[2,14],[20,25]
+];
+// 英足总公布的第三轮 32 组对阵，每组主队在前。
+const FA_DRAW=["布伦特福德","赫尔城","桑德兰","米德尔斯堡","伊普斯维奇","伯恩茅斯","诺丁汉森林","利物浦","雷克瑟姆","沃特福德","利兹联","水晶宫","格林斯比","雷丁","谢菲联","林肯城","狼队","埃弗顿","普雷斯顿","西汉姆联","阿斯顿维拉","布里斯托尔城","卢顿","朴茨茅斯","南安普顿","米尔沃尔","莱顿东方","切斯特菲尔德","什鲁斯伯里","伯明翰","莱斯特城","维冈竞技","布莱克本","纽卡斯尔联","诺维奇","德比郡","巴尼特","约克城","考文垂","巴罗","布莱克浦","女王公园巡游者","曼斯菲尔德","热刺","埃克塞特城","曼城","纽波特郡","斯旺西","布拉德福德","阿森纳","富勒姆","布莱顿","米尔顿凯恩斯","卡迪夫城","查尔顿","罗瑟汉姆","克鲁","诺茨郡","切尔西","曼联","西布朗","斯托克城","博尔顿","伯恩利"];
+
+// 赛程分支只记录在对应存档。相同比赛键始终描述同一对阵，包括主客和改期。
+const modern=g=>g?.career?.edition===8;
+const UEFA_ROUNDS=['附加赛','十六强','八强','半决赛','决赛'];
+const FA_ROUNDS=['第三轮','第四轮','第五轮','八强','半决赛','决赛'];
+const CUP_DATES={
+ F:[['01.10'],['02.13'],['03.06'],['04.03'],['04.24'],['05.22']],
+ K:[['01.13','02.03'],['03.21']],
+ U:[['02.17','02.24'],['03.10','03.17'],['04.07','04.14'],['04.28','05.05'],['06.05']]
+};
+const TROPHIES={F:'足总杯',K:'联赛杯',U:'欧冠'};
+const MANCHESTER=EURO_TEAMS.indexOf('曼联');
+const FA_POWER=Object.fromEntries(Object.entries(LEAGUE_NAMES).map(([id,name])=>[name,POWER[id]]));
+const clubStrength=name=>EURO_POWER[EURO_TEAMS.indexOf(name)]||FA_POWER[name]||(['狼队','西汉姆联','南安普顿','伯恩利','谢菲联','米德尔斯堡','莱斯特城','西布朗'].includes(name)?69:58);
+function euroTable(g,current=null){
+ const united=games(g).filter(m=>/^U0[1-8]$/.test(m.id));
+ if(current&&!united.includes(current))united.push(current);
+ const rows=EURO_TEAMS.map((name,id)=>({name,id,p:0,w:0,l:0,d:0,gf:0,ga:0,gd:0,pts:0,away:0,aw:0,rivals:[]}));
+ for(let i=0;i<united.length*18;i++){
+  const [h,a,x,y]=EURO_GAMES[i],u=united[Math.floor(i/18)];
+  let score=[x,y];
+  if(h===MANCHESTER||a===MANCHESTER)score=h===MANCHESTER?scoreOf(u):[...scoreOf(u)].reverse();
+  else if(x===undefined){
+   const edge=(EURO_POWER[h]-EURO_POWER[a])*.049;
+   const goals=(mu,j)=>Array.from({length:14},(_,k)=>roll(g.seed,6200+i,k+j)<bound(mu,.4,3.6)/14).filter(Boolean).length;
+   score=[goals(1.66+edge,0),goals(1.32-edge,16)];
+  }
+  for(const [id,v,other] of [[h,0,a],[a,1,h]]){
+   const t=rows[id],f=score[v],c=score[1-v];
+   t.p++;t.rivals.push(other);t.gf+=f;t.ga+=c;t.gd+=f-c;t.pts+=points([f,c]);
+   t[f>c?'w':f<c?'l':'d']++;
+   if(v){t.away+=f;t.aw+=+(f>c)}
+  }
+ }
+ for(const t of rows)t.tie=['pts','gd','gf'].map(k=>t.rivals.reduce((sum,i)=>sum+rows[i][k],0));
+ rows.sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||b.away-a.away||b.w-a.w||b.aw-a.aw||b.tie[0]-a.tie[0]||b.tie[1]-a.tie[1]||b.tie[2]-a.tie[2]||a.id-b.id);
+ rows.forEach((t,i)=>t.rank=i+1);
+ return {rows,team:rows.find(t=>t.id===MANCHESTER)};
+}
+// 固定本局签位，模拟其余对阵。只有曼联晋级才把下一轮对手加入赛程。
+function knockoutRoute(g,kind,rows){
+ const path=[];
+ let turn=0;
+ const chance=()=>roll(g.seed,7500+kind.charCodeAt(0),turn++);
+ const shuffle=items=>{
+  const list=items.slice();
+  for(let i=list.length-1;i>0;i--){
+   const j=Math.floor(chance()*(i+1));
+   [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+ };
+ const tie=(a,b,stage,firstHome=false)=>{
+  if(a==='曼联'||b==='曼联'){
+   path.push({opp:a==='曼联'?b:a,stage,firstHome:a==='曼联'?firstHome:!firstHome});
+   return '曼联';
+  }
+  return chance()<bound(.5+(clubStrength(a)-clubStrength(b))*.021,.05,.95)?a:b;
+ };
+ const round=(teams,stage,firstHome)=>teams.flatMap((name,i)=>i%2?[]:[tie(name,teams[i+1],stage,firstHome)]);
+ if(kind==='F'){
+  let teams=FA_DRAW;
+  for(let i=0;i<6;i++)teams=shuffle(round(teams,i,true));
+ }else if(kind==='K'){
+  const semis=shuffle(['曼联',tie('水晶宫','桑德兰'),tie('利物浦','伯恩茅斯'),tie('弗利特伍德','埃弗顿')]);
+  round(round(semis,0,true),1,true);
+ }else{
+  // 欧冠按名次两两分组抽签，9/10 对 23/24，直到 15/16 对 17/18。
+  const names=rows.slice(0,24).map(t=>t.name);
+  const seeds=names.flatMap((name,i)=>i%2?[]:shuffle([name,names[i+1]]));
+  const last16=seeds.slice(0,8).map((team,i)=>{
+   const winner=tie(seeds[15-i],seeds[16+i],0);
+   return tie(team,winner,1);
+  });
+  const tree=[0,7,3,4,1,6,2,5].map(i=>last16[i]);
+  round(round(round(tree,2,false),3,false),4,true);
+ }
+ return path;
+}
+function addFixture(g,id,s,pattern){
+ if(!SEASON[id]){
+  const rival=pattern||OPP_PLANS[Math.floor(clubStrength(s.opp))%6];
+  RIVALS[id]=rival;
+  SEASON[id]={span:[45,76,94],clock:['中场','76′'],weak:['cover','attack','attack','attack','control','control'][rival[2]],factor:(clubStrength(s.opp)+(s.neutral?0:s.home?-3:4))/78,clue:`对方${rival[0]}，先试${SHAPES[rival[2]][0]}。中场提防${rival[1]}。`,...s};
+ }
+ const list=g.career.calendar;
+ if(!list.includes(id))list.push(id);
+ list.sort((a,b)=>matchDay(a)-matchDay(b));
+}
+function bookRound(g,kind){
+ const c=g.career,draw=c.paths[kind].shift();
+ const {stage,opp,firstHome}=draw,dates=CUP_DATES[kind][stage],two=dates.length===2;
+ const label=(kind==='U'?UEFA_ROUNDS:kind==='F'?FA_ROUNDS:['半决赛','决赛'])[stage];
+ const neutral=kind==='F'?stage>=4:!two;
+ const final=stage===CUP_DATES[kind].length-1;
+ // 决赛或半决赛撞上联赛时，先移动对应的联赛，保证轮次先后顺序。
+ const collision={'03.21':['P30','03.24'],'04.24':['P33','04.21'],'05.22':['P37','05.19']}[dates[0]];
+ if(collision){
+  const [old,date]=collision,index=c.calendar.indexOf(old);
+  if(index>=0){
+   c.calendar.splice(index,1);
+   addFixture(g,old+'_moved',{...SEASON[old],date,moved:SEASON[old].date},RIVALS[old]);
+   c.movesLog.push(`${TROPHIES[kind]}${label}撞期 · 对${SEASON[old].opp}的英超改至 ${date}`);
+  }
+ }
+ dates.forEach((date,i)=>{
+  const home=i?!firstHome:firstHome,leg=two?i+1:0;
+  const id=`${kind}X${stage}_${leg}_${home?1:0}_${opp}`;
+  addFixture(g,id,{comp:TROPHIES[kind],date,opp,home,leg,final,neutral,stage,roundName:label+(two?i?'次回合':'首回合':''),base:null});
+ });
+ c.status[kind]=`${label} · ${opp}`;
+}
+function initKnockouts(g){
+ const c=g.career;
+ c.paths={F:knockoutRoute(g,'F'),K:knockoutRoute(g,'K'),U:[]};
+ c.titles=[];c.movesLog=[];c.status={U:'联赛阶段',K:'第三轮',F:''};
+ bookRound(g,'F');
+}
+function firstLeg(g,m){
+ const s=SEASON[m.id];
+ return g.done.find(t=>{const x=SEASON[t.id];return x.comp===s.comp&&x.stage===s.stage&&x.leg===1});
+}
+function trophyGate(g,m){
+ const c=g.career,s=SEASON[m.id],kind=m.id[0];
+ if(roundOf(m.id))return;
+ if(kind==='U'&&!s.roundName){
+  if(m.id!=='U08')return;
+  const {rows,team}=euroTable(g,m);
+  if(team.rank<=24){
+   c.paths.U=knockoutRoute(g,'U',rows);bookRound(g,'U');
+  }else c.status.U='联赛阶段出局';
+  m.verdict=`联赛阶段第 ${team.rank} 名 · ${team.pts} 分。${team.rank<=8?'直通十六强。':team.rank<=24?'进入附加赛。':'欧战止步。'}`;
+ }else if(kind==='K'&&!s.roundName){
+  cupGate(g,m);
+  if(m.id==='K05'&&c.cup.startsWith('晋级四强'))bookRound(g,'K');
+  else c.status.K=c.cup;
+  m.verdict=`${m.pens?'点球 '+m.pens.join('–')+' · ':''}联赛杯${c.status.K}`;
+ }else if(s.leg===1){
+  m.verdict=`首回合 ${scoreOf(m).join('–')}，次回合见分晓。`;
+ }else{
+  const prior=s.leg===2?scoreOf(firstLeg(g,m)):[0,0];
+  const aggregate=()=>scoreOf(m).map((v,i)=>v+prior[i]);
+  const level=()=>{const [a,b]=aggregate();return a===b};
+  if(level()){
+   m.extra=true;
+   m.log.push('常规时间战平，进入加时。加时体能消耗计入赛后负荷。');
+   simulate(g,m,90,105,null);simulate(g,m,105,120,null);
+   m.minute=120;
+   if(level())m.pens=penalty(m.seed);
+  }
+  const total=aggregate(),score=m.pens||total,win=score[0]>score[1];
+  m.aggregate=total;
+  if(!win)c.status[kind]=s.roundName.replace('次回合','')+'止步';
+  else if(s.final){c.titles.push(s.comp);c.status[kind]='冠军'}
+  else bookRound(g,kind);
+  m.verdict=`${s.leg?'总比分 ':''}${total.join('–')}${m.extra?'（加时）':''}${m.pens?' · 点球 '+m.pens.join('–'):''}。${win?s.final?'捧起'+s.comp+'！':'晋级'+c.status[kind]+'。':s.comp+'出局。'}`;
+ }
+ if(m.verdict)m.log.push(m.verdict);
+}
+
+function tieChoice(g,m,s,phase){
+ const previous=s.leg===2?scoreOf(firstLeg(g,m)):[0,0];
+ const [us,them]=scoreOf(m).map((v,i)=>v+previous[i]),behind=us<them,lead=us>them;
+ const context=s.leg===1?'首回合打平也会进入次回合。':s.leg===2?`首回合 ${previous.join('–')}，目前总比分 ${us}–${them}。没有客场进球优势。`:'单场定胜负。';
+ const extra=s.leg!==1&&us===them?'平局将进入加时，体能要扛 120 分钟。':'';
+ const venue=s.neutral?(m.id[0]==='U'?'马德里大都会球场':'温布利'):(s.home?'老特拉福德':'客场');
+ const plan=behind?'需要进球，边后卫已经向前压。':lead?'对方派人盯住后腰，准备抢第二点。':'对面还没有让出中路。';
+ const title=phase?lead?'把时间留在角旗区？':behind?'禁区里还缺一个人':'最后一次冒险？':`${s.comp}${s.roundName} · ${venue}`;
+ const cautious=behind?choice('十号位回撤再打身后','control','edge','串起中场','少一个禁区接应点','从中路重新组织。'):
+ choice(lead?'多留一个人防反击':'中场控球，等对手前压','cover','guard','保护第二点','让出对方半场','中场加了一道保护。');
+ const attack=choice(phase&&behind?'中卫也去争顶':'两翼包抄后点','attack','box','多一名抢点球员','回追需要更多体能','弱侧球员进入禁区。');
+ return pair(title,`${context}${extra}${plan}`,cautious,attack);
+}
+
+// 2026.12 公开资料截面。value 为百万欧元，wage 为千/周，币种见 wc。ID 固定用于存档。
+const MARKET_DATA=[
+{"name":"萨利巴","en":"William Saliba","club":"阿森纳","pos":"CB","born":2001,"value":112,"vc":"EUR","wage":270,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/955406/william-saliba","sourceWage":"https://www.priceofsport.com/premier-league/players/william-saliba/","period":"2026.12 估值 · 2026/27 周薪","id":100},
+{"name":"厄德高","en":"Martin Ødegaard","club":"阿森纳","pos":"CAM","born":1998,"value":67.9,"vc":"EUR","wage":260,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/534670/martin-odegaard","sourceWage":"https://www.priceofsport.com/premier-league/players/martin-degaard/","period":"2026.12 估值 · 2026/27 周薪","id":101},
+{"name":"埃泽","en":"Eberechi Eze","club":"阿森纳","pos":"CAM","born":1998,"value":58.2,"vc":"EUR","wage":200,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/818975/eberechi-eze","sourceWage":"https://www.priceofsport.com/premier-league/players/eberechi-eze/","period":"2026.12 估值 · 2026/27 周薪","id":102},
+{"name":"刘易斯-斯凯利","en":"Myles Lewis-Skelly","club":"阿森纳","pos":"CDM","born":2006,"value":72.6,"vc":"EUR","wage":55,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1406436/myles-lewis-skelly","sourceWage":"https://www.priceofsport.com/premier-league/players/myles-lewis-skelly/","period":"2026.12 估值 · 2026/27 周薪","id":103},
+{"name":"萨卡","en":"Bukayo Saka","club":"阿森纳","pos":"RW","born":2001,"value":96.8,"vc":"EUR","wage":300,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/961995/bukayo-saka","sourceWage":"https://www.priceofsport.com/premier-league/players/bukayo-saka/","period":"2026.12 估值 · 2026/27 周薪","id":104},
+{"name":"马杜埃凯","en":"Noni Madueke","club":"阿森纳","pos":"RW","born":2002,"value":53.2,"vc":"EUR","wage":160,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1084981/noni-madueke","sourceWage":"https://www.priceofsport.com/premier-league/players/noni-madueke/","period":"2026.12 估值 · 2026/27 周薪","id":105},
+{"name":"哈弗茨","en":"Kai Havertz","club":"阿森纳","pos":"ST","born":1999,"value":53.7,"vc":"EUR","wage":280,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/749736/kai-havertz","sourceWage":"https://www.priceofsport.com/premier-league/players/kai-havertz/","period":"2026.12 估值 · 2026/27 周薪","id":106},
+{"name":"铃木彩艳","en":"Zion Suzuki","club":"阿斯顿维拉","pos":"GK","born":2002,"value":36.9,"vc":"EUR","wage":110,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1053679/zion-suzuki","sourceWage":"https://www.priceofsport.com/premier-league/players/zion-suzuki/","period":"2026.12 估值 · 2026/27 周薪","id":107},
+{"name":"鲁杰里","en":"Matteo Ruggeri","club":"阿斯顿维拉","pos":"LB","born":2002,"value":36.8,"vc":"EUR","wage":120,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1051097/matteo-ruggeri","sourceWage":"https://www.priceofsport.com/premier-league/players/matteo-ruggeri/","period":"2026.12 估值 · 2026/27 周薪","id":108},
+{"name":"保·托雷斯","en":"Pau Torres","club":"阿斯顿维拉","pos":"CB","born":1997,"value":19.4,"vc":"EUR","wage":110,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/792645/pau-torres","sourceWage":"https://www.priceofsport.com/premier-league/players/pau-torres/","period":"2026.12 估值 · 2026/27 周薪","id":109},
+{"name":"布巴卡尔·卡马拉","en":"Boubacar Kamara","club":"阿斯顿维拉","pos":"CDM","born":1999,"value":53.4,"vc":"EUR","wage":170,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/816325/boubacar-kamara","sourceWage":"https://www.priceofsport.com/premier-league/players/boubacar-kamara/","period":"2026.12 估值 · 2026/27 周薪","id":110},
+{"name":"阿马杜·奥纳纳","en":"Amadou Onana","club":"阿斯顿维拉","pos":"CDM","born":2001,"value":44.1,"vc":"EUR","wage":160,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1185748/amadou-onana","sourceWage":"https://www.priceofsport.com/premier-league/players/amadou-onana/","period":"2026.12 估值 · 2026/27 周薪","id":111},
+{"name":"麦金","en":"John McGinn","club":"阿斯顿维拉","pos":"RW","born":1994,"value":12.4,"vc":"EUR","wage":130,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/356406/john-mcginn","sourceWage":"https://www.priceofsport.com/premier-league/players/john-mcginn/","period":"2026.12 估值 · 2026/27 周薪","id":112},
+{"name":"尼古拉·杰克逊","en":"Nicolas Jackson","club":"阿斯顿维拉","pos":"ST","born":2001,"value":54.4,"vc":"EUR","wage":180,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1197347/nicolas-jackson","sourceWage":"https://www.priceofsport.com/premier-league/players/nicolas-jackson/","period":"2026.12 估值 · 2026/27 周薪","id":113},
+{"name":"特吕费尔","en":"Adrien Truffert","club":"伯恩茅斯","pos":"LB","born":2001,"value":44.9,"vc":"EUR","wage":65,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1177358/adrien-truffert","sourceWage":"https://www.priceofsport.com/premier-league/players/adrien-truffert/","period":"2026.12 估值 · 2026/27 周薪","id":114},
+{"name":"亚历克斯·斯科特","en":"Alex Scott","club":"伯恩茅斯","pos":"CDM","born":2003,"value":68.3,"vc":"EUR","wage":50,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/1233655/alex-scott","sourceWage":"https://www.priceofsport.com/premier-league/players/alex-scott/","period":"2026.12 估值 · 2026/27 周薪","id":115},
+{"name":"泰勒·亚当斯","en":"Tyler Adams","club":"伯恩茅斯","pos":"CDM","born":1999,"value":29.7,"vc":"EUR","wage":80,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/729769/tyler-adams","sourceWage":"https://www.priceofsport.com/premier-league/players/tyler-adams/","period":"2026.12 估值 · 2026/27 周薪","id":116},
+{"name":"小克鲁伊维特","en":"Justin Kluivert","club":"伯恩茅斯","pos":"CAM","born":1999,"value":23.3,"vc":"EUR","wage":110,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/794253/justin-kluivert","sourceWage":"https://www.priceofsport.com/premier-league/players/justin-kluivert/","period":"2026.12 估值 · 2026/27 周薪","id":117},
+{"name":"克鲁皮","en":"Junior Kroupi","club":"伯恩茅斯","pos":"CAM","born":2006,"value":78.1,"vc":"EUR","wage":35,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1460534/junior-kroupi","sourceWage":"https://www.priceofsport.com/premier-league/players/junior-kroupi/","period":"2026.12 估值 · 2026/27 周薪","id":118},
+{"name":"埃万尼尔松","en":"Evanilson","club":"伯恩茅斯","pos":"ST","born":1999,"value":44.2,"vc":"EUR","wage":125,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1098096/evanilson","sourceWage":"https://www.priceofsport.com/premier-league/players/evanilson/","period":"2026.12 估值 · 2026/27 周薪","id":119},
+{"name":"拉扬","en":"Rayan","club":"伯恩茅斯","pos":"RW","born":2006,"value":71.3,"vc":"EUR","wage":70,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1478295/rayan","sourceWage":"https://www.priceofsport.com/premier-league/players/rayan/","period":"2026.12 估值 · 2026/27 周薪","id":120},
+{"name":"凯莱赫","en":"Caoimhín Kelleher","club":"布伦特福德","pos":"GK","born":1998,"value":37.4,"vc":"EUR","wage":80,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/776689/caoimhin-kelleher","sourceWage":"https://www.priceofsport.com/premier-league/players/caoimhin-kelleher/","period":"2026.12 估值 · 2026/27 周薪","id":121},
+{"name":"希基","en":"Aaron Hickey","club":"布伦特福德","pos":"RB","born":2002,"value":22.2,"vc":"EUR","wage":70,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/1002039/aaron-hickey","sourceWage":"https://www.priceofsport.com/premier-league/players/aaron-hickey/","period":"2026.12 估值 · 2026/27 周薪","id":122},
+{"name":"卡约德","en":"Michael Kayode","club":"布伦特福德","pos":"RB","born":2004,"value":55.6,"vc":"EUR","wage":70,"wc":"GBP","contract":2032,"sourceValue":"https://www.fotmob.com/players/1429912/michael-kayode","sourceWage":"https://www.priceofsport.com/premier-league/players/michael-kayode/","period":"2026.12 估值 · 2026/27 周薪","id":123},
+{"name":"法比奥·卡瓦略","en":"Fábio Carvalho","club":"布伦特福德","pos":"CAM","born":2002,"value":11.5,"vc":"EUR","wage":45,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/963965/fabio-carvalho","sourceWage":"https://www.priceofsport.com/premier-league/players/fabio-carvalho/","period":"2026.12 估值 · 2026/27 周薪","id":124},
+{"name":"达姆斯高","en":"Mikkel Damsgaard","club":"布伦特福德","pos":"CAM","born":2000,"value":37.6,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/888912/mikkel-damsgaard","sourceWage":"https://www.priceofsport.com/premier-league/players/mikkel-damsgaard/","period":"2026.12 估值 · 2026/27 周薪","id":125},
+{"name":"沙德","en":"Kevin Schade","club":"布伦特福德","pos":"LW","born":2001,"value":53.6,"vc":"EUR","wage":35,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/1083796/kevin-schade","sourceWage":"https://www.priceofsport.com/premier-league/players/kevin-schade/","period":"2026.12 估值 · 2026/27 周薪","id":126},
+{"name":"伊戈尔·蒂亚戈","en":"Igor Thiago","club":"布伦特福德","pos":"ST","born":2001,"value":68.2,"vc":"EUR","wage":110,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1302005/igor-thiago","sourceWage":"https://www.priceofsport.com/premier-league/players/igor-thiago/","period":"2026.12 估值 · 2026/27 周薪","id":127},
+{"name":"费尔布鲁根","en":"Bart Verbruggen","club":"布莱顿","pos":"GK","born":2002,"value":43.1,"vc":"EUR","wage":45,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/1131987/bart-verbruggen","sourceWage":"https://www.priceofsport.com/premier-league/players/bart-verbruggen/","period":"2026.12 估值 · 2026/27 周薪","id":128},
+{"name":"邓克","en":"Lewis Dunk","club":"布莱顿","pos":"CB","born":1991,"value":2.6,"vc":"EUR","wage":85,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/201690/lewis-dunk","sourceWage":"https://www.priceofsport.com/premier-league/players/lewis-dunk/","period":"2026.12 估值 · 2026/27 周薪","id":129},
+{"name":"卡迪奥卢","en":"Ferdi Kadıoğlu","club":"布莱顿","pos":"LB","born":1999,"value":43.6,"vc":"EUR","wage":95,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/774448/ferdi-kadoglu","sourceWage":"https://www.priceofsport.com/premier-league/players/ferdi-kadoglu/","period":"2026.12 估值 · 2026/27 周薪","id":130},
+{"name":"欣谢尔伍德","en":"Jack Hinshelwood","club":"布莱顿","pos":"CAM","born":2005,"value":49.3,"vc":"EUR","wage":40,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1251334/jack-hinshelwood","sourceWage":"https://www.priceofsport.com/premier-league/players/jack-hinshelwood/","period":"2026.12 估值 · 2026/27 周薪","id":131},
+{"name":"阿亚里","en":"Yasin Ayari","club":"布莱顿","pos":"CDM","born":2003,"value":36.3,"vc":"EUR","wage":20,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/1168311/yasin-ayari","sourceWage":"https://www.priceofsport.com/premier-league/players/yasin-ayari/","period":"2026.12 估值 · 2026/27 周薪","id":132},
+{"name":"明特","en":"Yankuba Minteh","club":"布莱顿","pos":"LW","born":2004,"value":68.7,"vc":"EUR","wage":50,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1400227/yankuba-minteh","sourceWage":"https://www.priceofsport.com/premier-league/players/yankuba-minteh/","period":"2026.12 估值 · 2026/27 周薪","id":133},
+{"name":"埃文·弗格森","en":"Evan Ferguson","club":"布莱顿","pos":"ST","born":2004,"value":21.2,"vc":"EUR","wage":55,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1068482/evan-ferguson","sourceWage":"https://www.priceofsport.com/premier-league/players/evan-ferguson/","period":"2026.12 估值 · 2026/27 周薪","id":134},
+{"name":"埃米利亚诺·马丁内斯","en":"Emiliano Martínez","club":"切尔西","pos":"GK","born":1992,"value":12.6,"vc":"EUR","wage":180,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/268375/emiliano-martinez","sourceWage":"https://www.priceofsport.com/premier-league/players/emiliano-martinez/","period":"2026.12 估值 · 2026/27 周薪","id":135},
+{"name":"古斯托","en":"Malo Gusto","club":"切尔西","pos":"RB","born":2003,"value":45.3,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1197250/malo-gusto","sourceWage":"https://www.priceofsport.com/premier-league/players/malo-gusto/","period":"2026.12 估值 · 2026/27 周薪","id":136},
+{"name":"帕尔默","en":"Cole Palmer","club":"切尔西","pos":"CAM","born":2002,"value":97.9,"vc":"EUR","wage":220,"wc":"GBP","contract":2034,"sourceValue":"https://www.fotmob.com/players/1096353/cole-palmer","sourceWage":"https://www.priceofsport.com/premier-league/players/cole-palmer/","period":"2026.12 估值 · 2026/27 周薪","id":137},
+{"name":"凯塞多","en":"Moisés Caicedo","club":"切尔西","pos":"CDM","born":2001,"value":104.2,"vc":"EUR","wage":250,"wc":"GBP","contract":2033,"sourceValue":"https://www.fotmob.com/players/1137668/moises-caicedo","sourceWage":"https://www.priceofsport.com/premier-league/players/moises-caicedo/","period":"2026.12 估值 · 2026/27 周薪","id":138},
+{"name":"拉维亚","en":"Roméo Lavia","club":"切尔西","pos":"CDM","born":2004,"value":27.7,"vc":"EUR","wage":70,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1190867/romeo-lavia","sourceWage":"https://www.priceofsport.com/premier-league/players/romeo-lavia/","period":"2026.12 估值 · 2026/27 周薪","id":139},
+{"name":"维尔贝克","en":"Danny Welbeck","club":"切尔西","pos":"ST","born":1990,"value":2.3,"vc":"EUR","wage":90,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/113836/danny-welbeck","sourceWage":"https://www.priceofsport.com/premier-league/players/danny-welbeck/","period":"2026.12 估值 · 2026/27 周薪","id":140},
+{"name":"埃斯特旺","en":"Estêvão","club":"切尔西","pos":"RW","born":2007,"value":106.6,"vc":"EUR","wage":120,"wc":"GBP","contract":2033,"sourceValue":"https://www.fotmob.com/players/1580774/estevao","sourceWage":"https://www.priceofsport.com/premier-league/players/estevao/","period":"2026.12 估值 · 2026/27 周薪","id":141},
+{"name":"拉什沃思","en":"Carl Rushworth","club":"考文垂","pos":"GK","born":2001,"value":19.2,"vc":"EUR","wage":40,"wc":"GBP","contract":null,"sourceValue":"https://www.fotmob.com/players/1187236/carl-rushworth","sourceWage":"https://www.priceofsport.com/premier-league/players/carl-rushworth/","period":"2026.12 估值 · 2026/27 周薪","id":142},
+{"name":"博比·托马斯","en":"Bobby Thomas","club":"考文垂","pos":"CB","born":2001,"value":24.8,"vc":"EUR","wage":15,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1161885/bobby-thomas","sourceWage":"https://www.priceofsport.com/premier-league/players/bobby-thomas/","period":"2026.12 估值 · 2026/27 周薪","id":143},
+{"name":"范埃韦克","en":"Milan van Ewijk","club":"考文垂","pos":"RB","born":2000,"value":18.6,"vc":"EUR","wage":20,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/1074750/milan-van-ewijk","sourceWage":"https://www.priceofsport.com/premier-league/players/milan-van-ewijk/","period":"2026.12 估值 · 2026/27 周薪","id":144},
+{"name":"鲁多尼","en":"Jack Rudoni","club":"考文垂","pos":"CAM","born":2001,"value":21.6,"vc":"EUR","wage":20,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/1030830/jack-rudoni","sourceWage":"https://www.priceofsport.com/premier-league/players/jack-rudoni/","period":"2026.12 估值 · 2026/27 周薪","id":145},
+{"name":"西姆斯","en":"Ellis Simms","club":"考文垂","pos":"ST","born":2001,"value":13.3,"vc":"EUR","wage":35,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/982284/ellis-simms","sourceWage":"https://www.priceofsport.com/premier-league/players/ellis-simms/","period":"2026.12 估值 · 2026/27 周薪","id":146},
+{"name":"梅森-克拉克","en":"Ephron Mason-Clark","club":"考文垂","pos":"LW","born":1999,"value":16.5,"vc":"EUR","wage":20,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/798654/ephron-mason-clark","sourceWage":"https://www.priceofsport.com/premier-league/players/ephron-mason-clark/","period":"2026.12 估值 · 2026/27 周薪","id":147},
+{"name":"哈默尔","en":"Gustavo Hamer","club":"考文垂","pos":"LW","born":1997,"value":6.7,"vc":"EUR","wage":40,"wc":"GBP","contract":null,"sourceValue":"https://www.fotmob.com/players/775355/gustavo-hamer","sourceWage":"https://www.priceofsport.com/premier-league/players/gustavo-hamer/","period":"2026.12 估值 · 2026/27 周薪","id":148},
+{"name":"迪恩·亨德森","en":"Dean Henderson","club":"水晶宫","pos":"GK","born":1997,"value":34.8,"vc":"EUR","wage":100,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/719330/dean-henderson","sourceWage":"https://www.priceofsport.com/premier-league/players/dean-henderson/","period":"2026.12 估值 · 2026/27 周薪","id":149},
+{"name":"富安健洋","en":"Takehiro Tomiyasu","club":"水晶宫","pos":"CB","born":1998,"value":2.5,"vc":"EUR","wage":70,"wc":"GBP","contract":null,"sourceValue":"https://www.fotmob.com/players/664444/takehiro-tomiyasu","sourceWage":"https://www.priceofsport.com/premier-league/players/takehiro-tomiyasu/","period":"2026.12 估值 · 2026/27 周薪","id":150},
+{"name":"泰里克·米切尔","en":"Tyrick Mitchell","club":"水晶宫","pos":"LB","born":1999,"value":18,"vc":"EUR","wage":50,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/1120224/tyrick-mitchell","sourceWage":"https://www.priceofsport.com/premier-league/players/tyrick-mitchell/","period":"2026.12 估值 · 2026/27 周薪","id":151},
+{"name":"镰田大地","en":"Daichi Kamada","club":"水晶宫","pos":"CDM","born":1996,"value":7.6,"vc":"EUR","wage":105,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/621515/daichi-kamada","sourceWage":"https://www.priceofsport.com/premier-league/players/daichi-kamada/","period":"2026.12 估值 · 2026/27 周薪","id":152},
+{"name":"亚当·沃顿","en":"Adam Wharton","club":"水晶宫","pos":"CDM","born":2004,"value":80.1,"vc":"EUR","wage":45,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1296650/adam-wharton","sourceWage":"https://www.priceofsport.com/premier-league/players/adam-wharton/","period":"2026.12 估值 · 2026/27 周薪","id":153},
+{"name":"伊斯梅拉·萨尔","en":"Ismaïla Sarr","club":"水晶宫","pos":"CAM","born":1998,"value":48.8,"vc":"EUR","wage":75,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/771294/ismaila-sarr","sourceWage":"https://www.priceofsport.com/premier-league/players/ismaila-sarr/","period":"2026.12 估值 · 2026/27 周薪","id":154},
+{"name":"马特塔","en":"Jean-Philippe Mateta","club":"水晶宫","pos":"ST","born":1997,"value":26.1,"vc":"EUR","wage":65,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/706297/jean-philippe-mateta","sourceWage":"https://www.priceofsport.com/premier-league/players/jean-philippe-mateta/","period":"2026.12 估值 · 2026/27 周薪","id":155},
+{"name":"皮克福德","en":"Jordan Pickford","club":"埃弗顿","pos":"GK","born":1994,"value":17,"vc":"EUR","wage":150,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/303919/jordan-pickford","sourceWage":"https://www.priceofsport.com/premier-league/players/jordan-pickford/","period":"2026.12 估值 · 2026/27 周薪","id":156},
+{"name":"布兰斯韦特","en":"Jarrad Branthwaite","club":"埃弗顿","pos":"CB","born":2002,"value":52.9,"vc":"EUR","wage":130,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1030829/jarrad-branthwaite","sourceWage":"https://www.priceofsport.com/premier-league/players/jarrad-branthwaite/","period":"2026.12 估值 · 2026/27 周薪","id":157},
+{"name":"迪尤斯伯里-霍尔","en":"Kiernan Dewsbury-Hall","club":"埃弗顿","pos":"CAM","born":1998,"value":45.9,"vc":"EUR","wage":100,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/886016/kiernan-dewsbury-hall","sourceWage":"https://www.priceofsport.com/premier-league/players/kiernan-dewsbury-hall/","period":"2026.12 估值 · 2026/27 周薪","id":158},
+{"name":"哈克尼","en":"Hayden Hackney","club":"埃弗顿","pos":"CDM","born":2002,"value":40.5,"vc":"EUR","wage":90,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/982394/hayden-hackney","sourceWage":"https://www.priceofsport.com/premier-league/players/hayden-hackney/","period":"2026.12 估值 · 2026/27 周薪","id":159},
+{"name":"詹姆斯·加纳","en":"James Garner","club":"埃弗顿","pos":"CDM","born":2001,"value":59.8,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/950474/james-garner","sourceWage":"https://www.priceofsport.com/premier-league/players/james-garner/","period":"2026.12 估值 · 2026/27 周薪","id":160},
+{"name":"迪布林","en":"Tyler Dibling","club":"埃弗顿","pos":"RW","born":2006,"value":21.7,"vc":"EUR","wage":50,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1292833/tyler-dibling","sourceWage":"https://www.priceofsport.com/premier-league/players/tyler-dibling/","period":"2026.12 估值 · 2026/27 周薪","id":161},
+{"name":"莱诺","en":"Bernd Leno","club":"富勒姆","pos":"GK","born":1992,"value":4.5,"vc":"EUR","wage":130,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/215168/bernd-leno","sourceWage":"https://www.priceofsport.com/premier-league/players/bernd-leno/","period":"2026.12 估值 · 2026/27 周薪","id":162},
+{"name":"巴锡","en":"Calvin Bassey","club":"富勒姆","pos":"CB","born":1999,"value":26.6,"vc":"EUR","wage":60,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/877401/calvin-bassey","sourceWage":"https://www.priceofsport.com/premier-league/players/calvin-bassey/","period":"2026.12 估值 · 2026/27 周薪","id":163},
+{"name":"安东尼·罗宾逊","en":"Antonee Robinson","club":"富勒姆","pos":"LB","born":1997,"value":18.8,"vc":"EUR","wage":85,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/662428/antonee-robinson","sourceWage":"https://www.priceofsport.com/premier-league/players/antonee-robinson/","period":"2026.12 估值 · 2026/27 周薪","id":164},
+{"name":"伊沃比","en":"Alex Iwobi","club":"富勒姆","pos":"CDM","born":1996,"value":17.9,"vc":"EUR","wage":110,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/604785/alex-iwobi","sourceWage":"https://www.priceofsport.com/premier-league/players/alex-iwobi/","period":"2026.12 估值 · 2026/27 周薪","id":165},
+{"name":"穆尼斯","en":"Rodrigo Muniz","club":"富勒姆","pos":"ST","born":2001,"value":24.5,"vc":"EUR","wage":65,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1128945/rodrigo-muniz","sourceWage":"https://www.priceofsport.com/premier-league/players/rodrigo-muniz/","period":"2026.12 估值 · 2026/27 周薪","id":166},
+{"name":"奥斯卡·鲍勃","en":"Oscar Bobb","club":"富勒姆","pos":"RW","born":2003,"value":36.3,"vc":"EUR","wage":75,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1113790/oscar-bobb","sourceWage":"https://www.priceofsport.com/premier-league/players/oscar-bobb/","period":"2026.12 估值 · 2026/27 周薪","id":167},
+{"name":"赖安·贾尔斯","en":"Ryan Giles","club":"赫尔城","pos":"LB","born":2000,"value":15.5,"vc":"EUR","wage":40,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/933635/ryan-giles","sourceWage":"https://www.priceofsport.com/premier-league/players/ryan-giles/","period":"2026.12 估值 · 2026/27 周薪","id":168},
+{"name":"查理·休斯","en":"Charlie Hughes","club":"赫尔城","pos":"CB","born":2003,"value":14.3,"vc":"EUR","wage":10,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1331703/charlie-hughes","sourceWage":"https://www.priceofsport.com/premier-league/players/charlie-hughes/","period":"2026.12 估值 · 2026/27 周薪","id":169},
+{"name":"麦克奈尔","en":"Paddy McNair","club":"赫尔城","pos":"CB","born":1995,"value":1.1,"vc":"EUR","wage":15,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/575780/paddy-mcnair","sourceWage":"https://www.priceofsport.com/premier-league/players/paddy-mcnair/","period":"2026.12 估值 · 2026/27 周薪","id":170},
+{"name":"守田英正","en":"Hidemasa Morita","club":"赫尔城","pos":"CDM","born":1995,"value":4.9,"vc":"EUR","wage":45,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/915102/hidemasa-morita","sourceWage":"https://www.priceofsport.com/premier-league/players/hidemasa-morita/","period":"2026.12 估值 · 2026/27 周薪","id":171},
+{"name":"赫尔哈特","en":"Joe Gelhardt","club":"赫尔城","pos":"CAM","born":2002,"value":17.8,"vc":"EUR","wage":35,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/956161/joe-gelhardt","sourceWage":"https://www.priceofsport.com/premier-league/players/joe-gelhardt/","period":"2026.12 估值 · 2026/27 周薪","id":172},
+{"name":"贝卢米","en":"Mohamed Belloumi","club":"赫尔城","pos":"RW","born":2002,"value":22,"vc":"EUR","wage":15,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1231090/mohamed-belloumi","sourceWage":"https://www.priceofsport.com/premier-league/players/mohamed-belloumi/","period":"2026.12 估值 · 2026/27 周薪","id":173},
+{"name":"厄米尔","en":"Abdülkadir Ömür","club":"赫尔城","pos":"RW","born":1999,"value":1.3,"vc":"EUR","wage":40,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/704138/abdulkadir-omur","sourceWage":"https://www.priceofsport.com/premier-league/players/abdulkadir-omur/","period":"2026.12 估值 · 2026/27 周薪","id":174},
+{"name":"莱夫·戴维斯","en":"Leif Davis","club":"伊普斯维奇","pos":"LB","born":1999,"value":27.2,"vc":"EUR","wage":40,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/980381/leif-davis","sourceWage":"https://www.priceofsport.com/premier-league/players/leif-davis/","period":"2026.12 估值 · 2026/27 周薪","id":175},
+{"name":"格里夫斯","en":"Jacob Greaves","club":"伊普斯维奇","pos":"CB","born":2000,"value":19,"vc":"EUR","wage":30,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1079103/jacob-greaves","sourceWage":"https://www.priceofsport.com/premier-league/players/jacob-greaves/","period":"2026.12 估值 · 2026/27 周薪","id":176},
+{"name":"达拉·奥谢","en":"Dara O'Shea","club":"伊普斯维奇","pos":"CB","born":1999,"value":23.9,"vc":"EUR","wage":50,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/789578/dara-oshea","sourceWage":"https://www.priceofsport.com/premier-league/players/dara-o-shea/","period":"2026.12 估值 · 2026/27 周薪","id":177},
+{"name":"恩西索","en":"Julio Enciso","club":"伊普斯维奇","pos":"CAM","born":2004,"value":38.5,"vc":"EUR","wage":60,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1073742/julio-enciso","sourceWage":"https://www.priceofsport.com/premier-league/players/julio-enciso/","period":"2026.12 估值 · 2026/27 周薪","id":178},
+{"name":"法塔乌","en":"Abdul Fatawu","club":"伊普斯维奇","pos":"RW","born":2004,"value":25.9,"vc":"EUR","wage":40,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1265626/abdul-fatawu","sourceWage":"https://www.priceofsport.com/premier-league/players/abdul-fatawu/","period":"2026.12 估值 · 2026/27 周薪","id":179},
+{"name":"前田大然","en":"Daizen Maeda","club":"伊普斯维奇","pos":"LW","born":1997,"value":16.1,"vc":"EUR","wage":40,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/728765/daizen-maeda","sourceWage":"https://www.priceofsport.com/premier-league/players/daizen-maeda/","period":"2026.12 估值 · 2026/27 周薪","id":180},
+{"name":"杰克·克拉克","en":"Jack Clarke","club":"伊普斯维奇","pos":"LW","born":2000,"value":24.8,"vc":"EUR","wage":30,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/914402/jack-clarke","sourceWage":"https://www.priceofsport.com/premier-league/players/jack-clarke/","period":"2026.12 估值 · 2026/27 周薪","id":181},
+{"name":"比约尔","en":"Jaka Bijol","club":"利兹联","pos":"CB","born":1999,"value":23.6,"vc":"EUR","wage":50,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/861805/jaka-bijol","sourceWage":"https://www.priceofsport.com/premier-league/players/jaka-bijol/","period":"2026.12 估值 · 2026/27 周薪","id":182},
+{"name":"博格尔","en":"Jayden Bogle","club":"利兹联","pos":"RB","born":2000,"value":21.7,"vc":"EUR","wage":55,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/789646/jayden-bogle","sourceWage":"https://www.priceofsport.com/premier-league/players/jayden-bogle/","period":"2026.12 估值 · 2026/27 周薪","id":183},
+{"name":"阿姆帕杜","en":"Ethan Ampadu","club":"利兹联","pos":"CDM","born":2000,"value":42.9,"vc":"EUR","wage":80,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/780432/ethan-ampadu","sourceWage":"https://www.priceofsport.com/premier-league/players/ethan-ampadu/","period":"2026.12 估值 · 2026/27 周薪","id":184},
+{"name":"施塔赫","en":"Anton Stach","club":"利兹联","pos":"CM","born":1998,"value":38.6,"vc":"EUR","wage":50,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/881735/anton-stach","sourceWage":"https://www.priceofsport.com/premier-league/players/anton-stach/","period":"2026.12 估值 · 2026/27 周薪","id":185},
+{"name":"丹尼尔·詹姆斯","en":"Daniel James","club":"利兹联","pos":"RW","born":1997,"value":11.8,"vc":"EUR","wage":85,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/717176/daniel-james","sourceWage":"https://www.priceofsport.com/premier-league/players/daniel-james/","period":"2026.12 估值 · 2026/27 周薪","id":186},
+{"name":"勒温","en":"Dominic Calvert-Lewin","club":"利兹联","pos":"ST","born":1997,"value":22.1,"vc":"EUR","wage":120,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/612150/dominic-calvert-lewin","sourceWage":"https://www.priceofsport.com/premier-league/players/dominic-calvert-lewin/","period":"2026.12 估值 · 2026/27 周薪","id":187},
+{"name":"马马尔达什维利","en":"Giorgi Mamardashvili","club":"利物浦","pos":"GK","born":2000,"value":35.8,"vc":"EUR","wage":100,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/948800/giorgi-mamardashvili","sourceWage":"https://www.priceofsport.com/premier-league/players/giorgi-mamardashvili/","period":"2026.12 估值 · 2026/27 周薪","id":188},
+{"name":"科尔克兹","en":"Miloš Kerkez","club":"利物浦","pos":"LB","born":2003,"value":48.3,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1195281/milos-kerkez","sourceWage":"https://www.priceofsport.com/premier-league/players/milos-kerkez/","period":"2026.12 估值 · 2026/27 周薪","id":189},
+{"name":"康纳·布拉德利","en":"Conor Bradley","club":"利物浦","pos":"RB","born":2003,"value":26.4,"vc":"EUR","wage":85,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1113690/conor-bradley","sourceWage":"https://www.priceofsport.com/premier-league/players/conor-bradley/","period":"2026.12 估值 · 2026/27 周薪","id":190},
+{"name":"维尔茨","en":"Florian Wirtz","club":"利物浦","pos":"CAM","born":2003,"value":74.7,"vc":"EUR","wage":250,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1152455/florian-wirtz","sourceWage":"https://www.priceofsport.com/premier-league/players/florian-wirtz/","period":"2026.12 估值 · 2026/27 周薪","id":191},
+{"name":"麦卡利斯特","en":"Alexis Mac Allister","club":"利物浦","pos":"CDM","born":1998,"value":61.2,"vc":"EUR","wage":180,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/831489/alexis-mac-allister","sourceWage":"https://www.priceofsport.com/premier-league/players/alexis-mac-allister/","period":"2026.12 估值 · 2026/27 周薪","id":192},
+{"name":"伊萨克","en":"Alexander Isak","club":"利物浦","pos":"ST","born":1999,"value":101.9,"vc":"EUR","wage":300,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/690107/alexander-isak","sourceWage":"https://www.priceofsport.com/premier-league/players/alexander-isak/","period":"2026.12 估值 · 2026/27 周薪","id":193},
+{"name":"埃基蒂克","en":"Hugo Ekitiké","club":"利物浦","pos":"ST","born":2002,"value":70.9,"vc":"EUR","wage":250,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1197030/hugo-ekitike","sourceWage":"https://www.priceofsport.com/premier-league/players/hugo-ekitike/","period":"2026.12 估值 · 2026/27 周薪","id":194},
+{"name":"多纳鲁马","en":"Gianluigi Donnarumma","club":"曼城","pos":"GK","born":1999,"value":50.5,"vc":"EUR","wage":275,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/618878/gianluigi-donnarumma","sourceWage":"https://www.priceofsport.com/premier-league/players/gianluigi-donnarumma/","period":"2026.12 估值 · 2026/27 周薪","id":195},
+{"name":"里科·刘易斯","en":"Rico Lewis","club":"曼城","pos":"RB","born":2004,"value":31.4,"vc":"EUR","wage":40,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1288450/rico-lewis","sourceWage":"https://www.priceofsport.com/premier-league/players/rico-lewis/","period":"2026.12 估值 · 2026/27 周薪","id":196},
+{"name":"埃利奥特·安德森","en":"Elliot Anderson","club":"曼城","pos":"CDM","born":2002,"value":101,"vc":"EUR","wage":250,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1089691/elliot-anderson","sourceWage":"https://www.priceofsport.com/premier-league/players/elliot-anderson/","period":"2026.12 估值 · 2026/27 周薪","id":197},
+{"name":"谢尔基","en":"Rayan Cherki","club":"曼城","pos":"CAM","born":2003,"value":109.2,"vc":"EUR","wage":200,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1104053/rayan-cherki","sourceWage":"https://www.priceofsport.com/premier-league/players/rayan-cherki/","period":"2026.12 估值 · 2026/27 周薪","id":198},
+{"name":"哈兰德","en":"Erling Haaland","club":"曼城","pos":"ST","born":2000,"value":159.3,"vc":"EUR","wage":525,"wc":"GBP","contract":2034,"sourceValue":"https://www.fotmob.com/players/737066/erling-haaland","sourceWage":"https://www.priceofsport.com/premier-league/players/erling-haaland/","period":"2026.12 估值 · 2026/27 周薪","id":199},
+{"name":"多库","en":"Jérémy Doku","club":"曼城","pos":"LW","born":2002,"value":87.1,"vc":"EUR","wage":280,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/942368/jeremy-doku","sourceWage":"https://www.priceofsport.com/premier-league/players/jeremy-doku/","period":"2026.12 估值 · 2026/27 周薪","id":200},
+{"name":"福登","en":"Phil Foden","club":"曼城","pos":"CAM","born":2000,"value":64.6,"vc":"EUR","wage":300,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/815006/phil-foden","sourceWage":"https://www.priceofsport.com/premier-league/players/phil-foden/","period":"2026.12 估值 · 2026/27 周薪","id":201},
+{"name":"刘易斯·霍尔","en":"Lewis Hall","club":"纽卡斯尔联","pos":"LB","born":2004,"value":62.4,"vc":"EUR","wage":65,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1197655/lewis-hall","sourceWage":"https://www.priceofsport.com/premier-league/players/lewis-hall/","period":"2026.12 估值 · 2026/27 周薪","id":202},
+{"name":"博特曼","en":"Sven Botman","club":"纽卡斯尔联","pos":"CB","born":2000,"value":42.4,"vc":"EUR","wage":160,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/956682/sven-botman","sourceWage":"https://www.priceofsport.com/premier-league/players/sven-botman/","period":"2026.12 估值 · 2026/27 周薪","id":203},
+{"name":"佳夫","en":"Malick Thiaw","club":"纽卡斯尔联","pos":"CB","born":2001,"value":60.3,"vc":"EUR","wage":90,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/1137407/malick-thiaw","sourceWage":"https://www.priceofsport.com/premier-league/players/malick-thiaw/","period":"2026.12 估值 · 2026/27 周薪","id":204},
+{"name":"雅各布·拉姆塞","en":"Jacob Ramsey","club":"纽卡斯尔联","pos":"CM","born":2001,"value":43.2,"vc":"EUR","wage":150,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1021929/jacob-ramsey","sourceWage":"https://www.priceofsport.com/premier-league/players/jacob-ramsey/","period":"2026.12 估值 · 2026/27 周薪","id":205},
+{"name":"哈维·巴恩斯","en":"Harvey Barnes","club":"纽卡斯尔联","pos":"LW","born":1997,"value":23.4,"vc":"EUR","wage":125,"wc":"GBP","contract":null,"sourceValue":"https://www.fotmob.com/players/760359/harvey-barnes","sourceWage":"https://www.priceofsport.com/premier-league/players/harvey-barnes/","period":"2026.12 估值 · 2026/27 周薪","id":206},
+{"name":"埃兰加","en":"Anthony Elanga","club":"纽卡斯尔联","pos":"RW","born":2002,"value":43.7,"vc":"EUR","wage":150,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1050166/anthony-elanga","sourceWage":"https://www.priceofsport.com/premier-league/players/anthony-elanga/","period":"2026.12 估值 · 2026/27 周薪","id":207},
+{"name":"雅各布·墨菲","en":"Jacob Murphy","club":"纽卡斯尔联","pos":"RW","born":1995,"value":6.9,"vc":"EUR","wage":40,"wc":"GBP","contract":2027,"sourceValue":"https://www.fotmob.com/players/521148/jacob-murphy","sourceWage":"https://www.priceofsport.com/premier-league/players/jacob-murphy/","period":"2026.12 估值 · 2026/27 周薪","id":208},
+{"name":"内科·威廉斯","en":"Neco Williams","club":"诺丁汉森林","pos":"LB","born":2001,"value":40.5,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1078788/neco-williams","sourceWage":"https://www.priceofsport.com/premier-league/players/neco-williams/","period":"2026.12 估值 · 2026/27 周薪","id":209},
+{"name":"穆里略","en":"Murillo","club":"诺丁汉森林","pos":"CB","born":2002,"value":60.5,"vc":"EUR","wage":120,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1458711/murillo","sourceWage":"https://www.priceofsport.com/premier-league/players/murillo/","period":"2026.12 估值 · 2026/27 周薪","id":210},
+{"name":"米伦科维奇","en":"Nikola Milenković","club":"诺丁汉森林","pos":"CB","born":1997,"value":33.3,"vc":"EUR","wage":110,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/766611/nikola-milenkovic","sourceWage":"https://www.priceofsport.com/premier-league/players/nikola-milenkovic/","period":"2026.12 估值 · 2026/27 周薪","id":211},
+{"name":"萨沃纳","en":"Nicolò Savona","club":"诺丁汉森林","pos":"RB","born":2003,"value":19.9,"vc":"EUR","wage":50,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1622290/nicolo-savona","sourceWage":"https://www.priceofsport.com/premier-league/players/nicolo-savona/","period":"2026.12 估值 · 2026/27 周薪","id":212},
+{"name":"吉布斯-怀特","en":"Morgan Gibbs-White","club":"诺丁汉森林","pos":"CAM","born":2000,"value":75.3,"vc":"EUR","wage":140,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/789502/morgan-gibbs-white","sourceWage":"https://www.priceofsport.com/premier-league/players/morgan-gibbs-white/","period":"2026.12 估值 · 2026/27 周薪","id":213},
+{"name":"哈德森-奥多伊","en":"Callum Hudson-Odoi","club":"诺丁汉森林","pos":"LW","born":2000,"value":23.3,"vc":"EUR","wage":120,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/846383/callum-hudson-odoi","sourceWage":"https://www.priceofsport.com/premier-league/players/callum-hudson-odoi/","period":"2026.12 估值 · 2026/27 周薪","id":214},
+{"name":"德拉普","en":"Liam Delap","club":"诺丁汉森林","pos":"ST","born":2003,"value":48.5,"vc":"EUR","wage":100,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1113903/liam-delap","sourceWage":"https://www.priceofsport.com/premier-league/players/liam-delap/","period":"2026.12 估值 · 2026/27 周薪","id":215},
+{"name":"鲁夫斯","en":"Robin Roefs","club":"桑德兰","pos":"GK","born":2003,"value":37.8,"vc":"EUR","wage":35,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1125720/robin-roefs","sourceWage":"https://www.priceofsport.com/premier-league/players/robin-roefs/","period":"2026.12 估值 · 2026/27 周薪","id":216},
+{"name":"巴拉德","en":"Daniel Ballard","club":"桑德兰","pos":"CB","born":1999,"value":26.9,"vc":"EUR","wage":50,"wc":"GBP","contract":2029,"sourceValue":"https://www.fotmob.com/players/974268/daniel-ballard","sourceWage":"https://www.priceofsport.com/premier-league/players/daniel-ballard/","period":"2026.12 估值 · 2026/27 周薪","id":217},
+{"name":"萨迪基","en":"Noah Sadiki","club":"桑德兰","pos":"CDM","born":2004,"value":51.3,"vc":"EUR","wage":40,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1359649/noah-sadiki","sourceWage":"https://www.priceofsport.com/premier-league/players/noah-sadiki/","period":"2026.12 估值 · 2026/27 周薪","id":218},
+{"name":"勒费","en":"Enzo Le Fée","club":"桑德兰","pos":"CAM","born":2000,"value":36.3,"vc":"EUR","wage":100,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1049999/enzo-le-fee","sourceWage":"https://www.priceofsport.com/premier-league/players/enzo-le-fee/","period":"2026.12 估值 · 2026/27 周薪","id":219},
+{"name":"扎卡","en":"Granit Xhaka","club":"桑德兰","pos":"CDM","born":1992,"value":8.2,"vc":"EUR","wage":110,"wc":"GBP","contract":2028,"sourceValue":"https://www.fotmob.com/players/207236/granit-xhaka","sourceWage":"https://www.priceofsport.com/premier-league/players/granit-xhaka/","period":"2026.12 估值 · 2026/27 周薪","id":220},
+{"name":"布罗贝","en":"Brian Brobbey","club":"桑德兰","pos":"ST","born":2002,"value":60.7,"vc":"EUR","wage":100,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/940446/brian-brobbey","sourceWage":"https://www.priceofsport.com/premier-league/players/brian-brobbey/","period":"2026.12 估值 · 2026/27 周薪","id":221},
+{"name":"蒙德尔","en":"Romaine Mundle","club":"桑德兰","pos":"LW","born":2003,"value":7.8,"vc":"EUR","wage":15,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1123947/romaine-mundle","sourceWage":"https://www.priceofsport.com/premier-league/players/romaine-mundle/","period":"2026.12 估值 · 2026/27 周薪","id":222},
+{"name":"乌多基","en":"Destiny Udogie","club":"热刺","pos":"LB","born":2002,"value":28.9,"vc":"EUR","wage":90,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1052898/destiny-udogie","sourceWage":"https://www.priceofsport.com/premier-league/players/destiny-udogie/","period":"2026.12 估值 · 2026/27 周薪","id":223},
+{"name":"范德文","en":"Micky van de Ven","club":"热刺","pos":"CB","born":2001,"value":60.1,"vc":"EUR","wage":130,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1097466/micky-van-de-ven","sourceWage":"https://www.priceofsport.com/premier-league/players/micky-van-de-ven/","period":"2026.12 估值 · 2026/27 周薪","id":224},
+{"name":"哈维·西蒙斯","en":"Xavi Simons","club":"热刺","pos":"CAM","born":2003,"value":52.9,"vc":"EUR","wage":200,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1173787/xavi-simons","sourceWage":"https://www.priceofsport.com/premier-league/players/xavi-simons/","period":"2026.12 估值 · 2026/27 周薪","id":225},
+{"name":"阿奇·格雷","en":"Archie Gray","club":"热刺","pos":"RB","born":2006,"value":51.1,"vc":"EUR","wage":80,"wc":"GBP","contract":2030,"sourceValue":"https://www.fotmob.com/players/1323305/archie-gray","sourceWage":"https://www.priceofsport.com/premier-league/players/archie-gray/","period":"2026.12 估值 · 2026/27 周薪","id":226},
+{"name":"贝里瓦尔","en":"Lucas Bergvall","club":"热刺","pos":"CM","born":2006,"value":56.1,"vc":"EUR","wage":70,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1386775/lucas-bergvall","sourceWage":"https://www.priceofsport.com/premier-league/players/lucas-bergvall/","period":"2026.12 估值 · 2026/27 周薪","id":227},
+{"name":"马蒂斯·特尔","en":"Mathys Tel","club":"热刺","pos":"LW","born":2005,"value":28.5,"vc":"EUR","wage":65,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/1288111/mathys-tel","sourceWage":"https://www.priceofsport.com/premier-league/players/mathys-tel/","period":"2026.12 估值 · 2026/27 周薪","id":228},
+{"name":"库杜斯","en":"Mohammed Kudus","club":"热刺","pos":"RW","born":2000,"value":49.4,"vc":"EUR","wage":150,"wc":"GBP","contract":2031,"sourceValue":"https://www.fotmob.com/players/891743/mohammed-kudus","sourceWage":"https://www.priceofsport.com/premier-league/players/mohammed-kudus/","period":"2026.12 估值 · 2026/27 周薪","id":229},
+{"name":"乌尔比希","en":"Jonas Urbig","club":"拜仁慕尼黑","pos":"GK","born":2003,"value":22.0,"vc":"EUR","wage":25.385,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1285872/jonas-urbig","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":230},
+{"name":"萨沙·博伊","en":"Sacha Boey","club":"拜仁慕尼黑","pos":"RB","born":2000,"value":6.3,"vc":"EUR","wage":72.5,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1034808/sacha-boey","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":231},
+{"name":"斯塔尼希奇","en":"Josip Stanišić","club":"拜仁慕尼黑","pos":"RB","born":2000,"value":41.0,"vc":"EUR","wage":126.923,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/950824/josip-stanisic","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":232},
+{"name":"金玟哉","en":"Kim Min-Jae","club":"拜仁慕尼黑","pos":"CB","born":1996,"value":17.0,"vc":"EUR","wage":230.769,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/828159/kim-min-jae","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":233},
+{"name":"伊藤洋辉","en":"Hiroki Ito","club":"拜仁慕尼黑","pos":"CB","born":1999,"value":16.0,"vc":"EUR","wage":72.5,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/851626/hiroki-ito","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":234},
+{"name":"阿方索·戴维斯","en":"Alphonso Davies","club":"拜仁慕尼黑","pos":"LB","born":2000,"value":44.0,"vc":"EUR","wage":288.462,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/751202/alphonso-davies","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":235},
+{"name":"比朔夫","en":"Tom Bischof","club":"拜仁慕尼黑","pos":"CM","born":2005,"value":48.0,"vc":"EUR","wage":54.423,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1286183/tom-bischof","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":236},
+{"name":"伦纳特·卡尔","en":"Lennart Karl","club":"拜仁慕尼黑","pos":"CAM","born":2008,"value":71.0,"vc":"EUR","wage":72.5,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1737700/lennart-karl","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":237},
+{"name":"奥利塞","en":"Michael Olise","club":"拜仁慕尼黑","pos":"RW","born":2001,"value":170.0,"vc":"EUR","wage":259.808,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1029063/michael-olise","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":238},
+{"name":"哈里·凯恩","en":"Harry Kane","club":"拜仁慕尼黑","pos":"ST","born":1993,"value":35.0,"vc":"EUR","wage":544.231,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/194165/harry-kane","sourceWage":"https://fbref.com/en/squads/054efa67/2026-2027/wages/Bayern-Munich-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":239},
+{"name":"科贝尔","en":"Gregor Kobel","club":"多特蒙德","pos":"GK","born":1997,"value":34.0,"vc":"EUR","wage":174.231,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/764018/gregor-kobel","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":240},
+{"name":"施洛特贝克","en":"Nico Schlotterbeck","club":"多特蒙德","pos":"CB","born":1999,"value":55.0,"vc":"EUR","wage":181.346,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1002058/nico-schlotterbeck","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":241},
+{"name":"吕尔松","en":"Julian Ryerson","club":"多特蒙德","pos":"RB","born":1997,"value":19.0,"vc":"EUR","wage":97.885,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/659272/julian-ryerson","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":242},
+{"name":"丹尼尔·斯文松","en":"Daniel Svensson","club":"多特蒙德","pos":"LB","born":2002,"value":23.0,"vc":"EUR","wage":58.077,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1209228/daniel-svensson","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":243},
+{"name":"乔布·贝林厄姆","en":"Jobe Bellingham","club":"多特蒙德","pos":"CM","born":2005,"value":47.0,"vc":"EUR","wage":101.538,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1287373/jobe-bellingham","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":244},
+{"name":"萨比策","en":"Marcel Sabitzer","club":"多特蒙德","pos":"CM","born":1994,"value":2.3,"vc":"EUR","wage":145.192,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/215151/marcel-sabitzer","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":245},
+{"name":"丘库埃梅卡","en":"Carney Chukwuemeka","club":"多特蒙德","pos":"CAM","born":2003,"value":18.0,"vc":"EUR","wage":119.808,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1089685/carney-chukwuemeka","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":246},
+{"name":"吉拉西","en":"Serhou Guirassy","club":"多特蒙德","pos":"ST","born":1996,"value":30.0,"vc":"EUR","wage":181.346,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/448540/serhou-guirassy","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":247},
+{"name":"法比奥·席尔瓦","en":"Fábio Silva","club":"多特蒙德","pos":"ST","born":2002,"value":24.0,"vc":"EUR","wage":79.808,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1050158/fabio-silva","sourceWage":"https://fbref.com/en/squads/add600ae/2026-2027/wages/Dortmund-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":248},
+{"name":"弗莱肯","en":"Mark Flekken","club":"勒沃库森","pos":"GK","born":1993,"value":3.9,"vc":"EUR","wage":90.769,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/330643/mark-flekken","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":249},
+{"name":"宽萨","en":"Jarell Quansah","club":"勒沃库森","pos":"CB","born":2003,"value":59.0,"vc":"EUR","wage":72.5,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1107620/jarell-quansah","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":250},
+{"name":"巴代","en":"Loïc Badé","club":"勒沃库森","pos":"CB","born":2000,"value":23.0,"vc":"EUR","wage":90.769,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1119461/loic-bade","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":251},
+{"name":"塔普索巴","en":"Edmond Tapsoba","club":"勒沃库森","pos":"CB","born":1999,"value":38.0,"vc":"EUR","wage":126.923,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/789914/edmond-tapsoba","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":252},
+{"name":"阿莱士·加西亚","en":"Aleix García","club":"勒沃库森","pos":"CDM","born":1997,"value":24.0,"vc":"EUR","wage":101.538,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/642551/aleix-garcia","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":253},
+{"name":"蒂尔曼","en":"Malik Tillman","club":"勒沃库森","pos":"CAM","born":2002,"value":34.0,"vc":"EUR","wage":79.808,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1126058/malik-tillman","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":254},
+{"name":"内森·泰拉","en":"Nathan Tella","club":"勒沃库森","pos":"RW","born":1999,"value":16.0,"vc":"EUR","wage":90.769,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/877700/nathan-tella","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":255},
+{"name":"希克","en":"Patrik Schick","club":"勒沃库森","pos":"ST","born":1996,"value":17.0,"vc":"EUR","wage":145.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/540097/patrik-schick","sourceWage":"https://fbref.com/en/squads/c7a9f859/2026-2027/wages/Leverkusen-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":256},
+{"name":"范德沃特","en":"Maarten Vandevoordt","club":"RB莱比锡","pos":"GK","born":2002,"value":17.0,"vc":"EUR","wage":36.346,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/972200/maarten-vandevoordt","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":257},
+{"name":"里德尔·巴库","en":"Ridle Baku","club":"RB莱比锡","pos":"RB","born":1998,"value":7.4,"vc":"EUR","wage":72.5,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/883087/ridle-baku","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":258},
+{"name":"亨里希斯","en":"Benjamin Henrichs","club":"RB莱比锡","pos":"RB","born":1997,"value":5.5,"vc":"EUR","wage":145.192,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/681383/benjamin-henrichs","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":259},
+{"name":"卢克巴","en":"Castello Lukeba","club":"RB莱比锡","pos":"CB","born":2002,"value":56.0,"vc":"EUR","wage":101.538,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1253852/castello-lukeba","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":260},
+{"name":"劳姆","en":"David Raum","club":"RB莱比锡","pos":"LB","born":1998,"value":16.0,"vc":"EUR","wage":145.192,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/806669/david-raum","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":261},
+{"name":"韦德拉奥果","en":"Assan Ouédraogo","club":"RB莱比锡","pos":"CM","born":2006,"value":30.0,"vc":"EUR","wage":25.385,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1486541/assan-ouedraogo","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":262},
+{"name":"赛瓦尔德","en":"Nicolas Seiwald","club":"RB莱比锡","pos":"CM","born":2001,"value":21.0,"vc":"EUR","wage":65.385,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1024672/nicolas-seiwald","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":263},
+{"name":"巴卡约科","en":"Johan Bakayoko","club":"RB莱比锡","pos":"RW","born":2003,"value":25.0,"vc":"EUR","wage":61.731,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1203194/johan-bakayoko","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":264},
+{"name":"努萨","en":"Antonio Nusa","club":"RB莱比锡","pos":"LW","born":2005,"value":48.0,"vc":"EUR","wage":43.462,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1248482/antonio-nusa","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":265},
+{"name":"罗慕洛","en":"Rômulo","club":"RB莱比锡","pos":"ST","born":2002,"value":33.0,"vc":"EUR","wage":29.038,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1314412/romulo","sourceWage":"https://fbref.com/en/squads/acbb6a5b/2026-2027/wages/RB-Leipzig-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":266},
+{"name":"卢宁","en":"Andriy Lunin","club":"皇家马德里","pos":"GK","born":1999,"value":13.0,"vc":"EUR","wage":88.077,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/800882/andriy-lunin","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":267},
+{"name":"赫伊森","en":"Dean Huijsen","club":"皇家马德里","pos":"CB","born":2005,"value":67.0,"vc":"EUR","wage":180.385,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1367619/dean-huijsen","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":268},
+{"name":"阿尔瓦罗·卡雷拉斯","en":"Álvaro Carreras","club":"皇家马德里","pos":"LB","born":2003,"value":56.0,"vc":"EUR","wage":172.308,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1190025/alvaro-carreras","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":269},
+{"name":"卡马文加","en":"Eduardo Camavinga","club":"皇家马德里","pos":"CDM","born":2002,"value":59.0,"vc":"EUR","wage":240.385,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1015185/eduardo-camavinga","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":270},
+{"name":"居莱尔","en":"Arda Güler","club":"皇家马德里","pos":"CAM","born":2005,"value":95.0,"vc":"EUR","wage":200.385,"wc":"EUR","contract":2032,"sourceValue":"https://www.fotmob.com/players/1253890/arda-guler","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":271},
+{"name":"恩德里克","en":"Endrick","club":"皇家马德里","pos":"ST","born":2006,"value":49.0,"vc":"EUR","wage":100.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1406729/endrick","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":272},
+{"name":"罗德里戈","en":"Rodrygo","club":"皇家马德里","pos":"RW","born":2001,"value":41.0,"vc":"EUR","wage":320.577,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/895362/rodrygo","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":273},
+{"name":"姆巴佩","en":"Kylian Mbappé","club":"皇家马德里","pos":"ST","born":1998,"value":120.0,"vc":"EUR","wage":600.962,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/701154/kylian-mbappe","sourceWage":"https://fbref.com/en/squads/53a2f082/2026-2027/wages/Real-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":274},
+{"name":"霍安·加西亚","en":"Joan García","club":"巴塞罗那","pos":"GK","born":2001,"value":43.0,"vc":"EUR","wage":140.192,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1167220/joan-garcia","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":275},
+{"name":"孔德","en":"Jules Koundé","club":"巴塞罗那","pos":"RB","born":1998,"value":53.0,"vc":"EUR","wage":300.577,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/705450/jules-kounde","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":276},
+{"name":"克里斯滕森","en":"Andreas Christensen","club":"巴塞罗那","pos":"CB","born":1996,"value":5.8,"vc":"EUR","wage":100.192,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/449232/andreas-christensen","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":277},
+{"name":"巴尔德","en":"Alejandro Balde","club":"巴塞罗那","pos":"LB","born":2003,"value":43.0,"vc":"EUR","wage":48.077,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1254166/alejandro-balde","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":278},
+{"name":"加维","en":"Gavi","club":"巴塞罗那","pos":"CM","born":2004,"value":32.0,"vc":"EUR","wage":180.385,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1279040/gavi","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":279},
+{"name":"弗伦基·德容","en":"Frenkie de Jong","club":"巴塞罗那","pos":"CM","born":1997,"value":24.0,"vc":"EUR","wage":250.385,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/638622/frenkie-de-jong","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":280},
+{"name":"马克·贝尔纳尔","en":"Marc Bernal","club":"巴塞罗那","pos":"CDM","born":2007,"value":49.0,"vc":"EUR","wage":24.038,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1573126/marc-bernal","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":281},
+{"name":"奥尔莫","en":"Dani Olmo","club":"巴塞罗那","pos":"CAM","born":1998,"value":56.0,"vc":"EUR","wage":300.577,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/614834/dani-olmo","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":282},
+{"name":"亚马尔","en":"Lamine Yamal","club":"巴塞罗那","pos":"RW","born":2007,"value":210.0,"vc":"EUR","wage":440.769,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1467236/lamine-yamal","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":283},
+{"name":"巴尔德吉","en":"Roony Bardghji","club":"巴塞罗那","pos":"RW","born":2005,"value":12.0,"vc":"EUR","wage":30,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1315475/roony-bardghji","sourceWage":"https://fbref.com/en/squads/206d90db/2026-2027/wages/Barcelona-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":284},
+{"name":"马科斯·略伦特","en":"Marcos Llorente","club":"马德里竞技","pos":"RB","born":1995,"value":12.0,"vc":"EUR","wage":160.192,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/602563/marcos-llorente","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":285},
+{"name":"汉茨科","en":"Dávid Hancko","club":"马德里竞技","pos":"CB","born":1997,"value":39.0,"vc":"EUR","wage":128.269,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/727897/david-hancko","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":286},
+{"name":"勒诺尔芒","en":"Robin Le Normand","club":"马德里竞技","pos":"CB","born":1996,"value":18.0,"vc":"EUR","wage":120.192,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/609516/robin-le-normand","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":287},
+{"name":"尤尔曼德","en":"Morten Hjulmand","club":"马德里竞技","pos":"CDM","born":1999,"value":42.0,"vc":"EUR","wage":160.192,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/950199/morten-hjulmand","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":288},
+{"name":"卡多索","en":"Johnny Cardoso","club":"马德里竞技","pos":"CDM","born":2001,"value":22.0,"vc":"EUR","wage":80.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1173678/johnny-cardoso","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":289},
+{"name":"巴里奥斯","en":"Pablo Barrios","club":"马德里竞技","pos":"CM","born":2003,"value":69.0,"vc":"EUR","wage":120.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1338192/pablo-barrios","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":290},
+{"name":"巴埃纳","en":"Álex Baena","club":"马德里竞技","pos":"CAM","born":2001,"value":44.0,"vc":"EUR","wage":160.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/942372/alex-baena","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":291},
+{"name":"瑟洛特","en":"Alexander Sørloth","club":"马德里竞技","pos":"ST","born":1995,"value":12.0,"vc":"EUR","wage":140.192,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/440330/alexander-sorloth","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":292},
+{"name":"胡利安·阿尔瓦雷斯","en":"Julián Álvarez","club":"马德里竞技","pos":"ST","born":2000,"value":100.0,"vc":"EUR","wage":280.385,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/974753/julian-alvarez","sourceWage":"https://fbref.com/en/squads/db3b9613/2026-2027/wages/Atletico-Madrid-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":293},
+{"name":"亚历克斯·弗里曼","en":"Alex Freeman","club":"比利亚雷亚尔","pos":"RB","born":2004,"value":18.0,"vc":"EUR","wage":15.962,"wc":"EUR","contract":2032,"sourceValue":"https://www.fotmob.com/players/1338696/alex-freeman","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":294},
+{"name":"福伊特","en":"Juan Foyth","club":"比利亚雷亚尔","pos":"CB","born":1998,"value":7.2,"vc":"EUR","wage":100.192,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/833219/juan-foyth","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":295},
+{"name":"雷纳托·韦加","en":"Renato Veiga","club":"比利亚雷亚尔","pos":"CB","born":2003,"value":35.0,"vc":"EUR","wage":80.192,"wc":"EUR","contract":2032,"sourceValue":"https://www.fotmob.com/players/1343750/renato-veiga","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":296},
+{"name":"卡多纳","en":"Sergi Cardona","club":"比利亚雷亚尔","pos":"LB","born":1999,"value":6.3,"vc":"EUR","wage":48.077,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/1059657/sergi-cardona","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":297},
+{"name":"科梅萨尼亚","en":"Santi Comesaña","club":"比利亚雷亚尔","pos":"CM","born":1996,"value":6.0,"vc":"EUR","wage":60.192,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/671865/santi-comesana","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":298},
+{"name":"帕普·盖耶","en":"Pape Gueye","club":"比利亚雷亚尔","pos":"CDM","born":1999,"value":34.0,"vc":"EUR","wage":100.192,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/844544/pape-gueye","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":299},
+{"name":"布坎南","en":"Tajon Buchanan","club":"比利亚雷亚尔","pos":"RW","born":1999,"value":13.0,"vc":"EUR","wage":80.192,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1026135/tajon-buchanan","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":300},
+{"name":"莫莱罗","en":"Alberto Moleiro","club":"比利亚雷亚尔","pos":"CAM","born":2003,"value":57.0,"vc":"EUR","wage":68.077,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1184694/alberto-moleiro","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":301},
+{"name":"阿霍马奇","en":"Ilias Akhomach","club":"比利亚雷亚尔","pos":"RW","born":2004,"value":15.0,"vc":"EUR","wage":20,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1311915/ilias-akhomach","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":302},
+{"name":"米考塔泽","en":"Georges Mikautadze","club":"比利亚雷亚尔","pos":"ST","born":2000,"value":40.0,"vc":"EUR","wage":120.192,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1117069/georges-mikautadze","sourceWage":"https://fbref.com/en/squads/2a8183b3/2026-2027/wages/Villarreal-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":303},
+{"name":"阿坎吉","en":"Manuel Akanji","club":"国际米兰","pos":"CB","born":1995,"value":12.0,"vc":"EUR","wage":133.462,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/521318/manuel-akanji","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":304},
+{"name":"比塞克","en":"Yann Aurel Bisseck","club":"国际米兰","pos":"CB","born":2000,"value":55.0,"vc":"EUR","wage":74.038,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/889535/yann-aurel-bisseck","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":305},
+{"name":"巴斯托尼","en":"Alessandro Bastoni","club":"国际米兰","pos":"CB","born":1999,"value":54.0,"vc":"EUR","wage":195.962,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/805451/alessandro-bastoni","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":306},
+{"name":"佩塔尔·苏契奇","en":"Petar Sučić","club":"国际米兰","pos":"CM","born":2003,"value":46.0,"vc":"EUR","wage":53.462,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1382000/petar-sucic","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":307},
+{"name":"巴雷拉","en":"Nicolò Barella","club":"国际米兰","pos":"CM","born":1997,"value":52.0,"vc":"EUR","wage":231.538,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/541820/nicolo-barella","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":308},
+{"name":"迪马尔科","en":"Federico Dimarco","club":"国际米兰","pos":"LB","born":1997,"value":46.0,"vc":"EUR","wage":142.5,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/605224/federico-dimarco","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":309},
+{"name":"马库斯·图拉姆","en":"Marcus Thuram","club":"国际米兰","pos":"ST","born":1997,"value":46.0,"vc":"EUR","wage":147.885,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/621562/marcus-thuram","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":310},
+{"name":"博尼","en":"Ange-Yoan Bonny","club":"国际米兰","pos":"ST","born":2003,"value":41.0,"vc":"EUR","wage":71.154,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1199383/ange-yoan-bonny","sourceWage":"https://fbref.com/en/squads/d609edc0/2026-2027/wages/Internazionale-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":311},
+{"name":"迈尼昂","en":"Mike Maignan","club":"AC米兰","pos":"GK","born":1995,"value":20.0,"vc":"EUR","wage":123.269,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/466439/mike-maignan","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":312},
+{"name":"托莫里","en":"Fikayo Tomori","club":"AC米兰","pos":"CB","born":1997,"value":5.8,"vc":"EUR","wage":86.346,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/749662/fikayo-tomori","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":313},
+{"name":"帕夫洛维奇","en":"Strahinja Pavlović","club":"AC米兰","pos":"CB","born":2001,"value":41.0,"vc":"EUR","wage":106.923,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1048023/strahinja-pavlovic","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":314},
+{"name":"加比亚","en":"Matteo Gabbia","club":"AC米兰","pos":"CB","born":1999,"value":17.0,"vc":"EUR","wage":64.038,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/844996/matteo-gabbia","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":315},
+{"name":"穆萨","en":"Yunus Musah","club":"AC米兰","pos":"CDM","born":2002,"value":18.0,"vc":"EUR","wage":49.231,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1137272/yunus-musah","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":316},
+{"name":"拉比奥","en":"Adrien Rabiot","club":"AC米兰","pos":"CM","born":1995,"value":11.0,"vc":"EUR","wage":178.077,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/352879/adrien-rabiot","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":317},
+{"name":"贾沙里","en":"Ardon Jashari","club":"AC米兰","pos":"CM","born":2002,"value":24.0,"vc":"EUR","wage":89.038,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1163219/ardon-jashari","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":318},
+{"name":"普利西奇","en":"Christian Pulisic","club":"AC米兰","pos":"RW","born":1998,"value":25.0,"vc":"EUR","wage":123.269,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/688295/christian-pulisic","sourceWage":"https://fbref.com/en/squads/dc56fe14/2026-2027/wages/Milan-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":319},
+{"name":"卡卢卢","en":"Pierre Kalulu","club":"尤文图斯","pos":"RB","born":2000,"value":37.0,"vc":"EUR","wage":59.231,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1131217/pierre-kalulu","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":320},
+{"name":"加蒂","en":"Federico Gatti","club":"尤文图斯","pos":"CB","born":1998,"value":11.0,"vc":"EUR","wage":110.385,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1189288/federico-gatti","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":321},
+{"name":"坎比亚索","en":"Andrea Cambiaso","club":"尤文图斯","pos":"LB","born":2000,"value":17.0,"vc":"EUR","wage":85.385,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1078846/andrea-cambiaso","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":322},
+{"name":"洛卡特利","en":"Manuel Locatelli","club":"尤文图斯","pos":"CDM","born":1998,"value":23.0,"vc":"EUR","wage":142.5,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/624166/manuel-locatelli","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":323},
+{"name":"库普梅纳斯","en":"Teun Koopmeiners","club":"尤文图斯","pos":"CDM","born":1998,"value":14.0,"vc":"EUR","wage":110.962,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/866516/teun-koopmeiners","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":324},
+{"name":"弗朗西斯科·孔塞桑","en":"Francisco Conceição","club":"尤文图斯","pos":"RW","born":2002,"value":34.0,"vc":"EUR","wage":135.385,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1185336/francisco-conceicao","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":325},
+{"name":"热格罗瓦","en":"Edon Zhegrova","club":"尤文图斯","pos":"RW","born":1999,"value":11.0,"vc":"EUR","wage":89.038,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/862616/edon-zhegrova","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":326},
+{"name":"伊尔迪兹","en":"Kenan Yıldız","club":"尤文图斯","pos":"LW","born":2005,"value":80.0,"vc":"EUR","wage":213.654,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1412132/kenan-yldz","sourceWage":"https://fbref.com/en/squads/e0652b02/2026-2027/wages/Juventus-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":327},
+{"name":"舍瓦利耶","en":"Lucas Chevalier","club":"巴黎圣日耳曼","pos":"GK","born":2001,"value":24.0,"vc":"EUR","wage":129.423,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1177131/lucas-chevalier","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":328},
+{"name":"阿什拉夫","en":"Achraf Hakimi","club":"巴黎圣日耳曼","pos":"RB","born":1998,"value":81.0,"vc":"EUR","wage":262.308,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/770881/achraf-hakimi","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":329},
+{"name":"努诺·门德斯","en":"Nuno Mendes","club":"巴黎圣日耳曼","pos":"LB","born":2002,"value":72.0,"vc":"EUR","wage":227.308,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1158945/nuno-mendes","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":330},
+{"name":"马尤卢","en":"Senny Mayulu","club":"巴黎圣日耳曼","pos":"CM","born":2006,"value":51.0,"vc":"EUR","wage":122.308,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1574189/senny-mayulu","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":331},
+{"name":"扎伊尔·埃梅里","en":"Warren Zaïre-Emery","club":"巴黎圣日耳曼","pos":"CM","born":2006,"value":78.0,"vc":"EUR","wage":220.192,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1367615/warren-zaire-emery","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":332},
+{"name":"若昂·内维斯","en":"João Neves","club":"巴黎圣日耳曼","pos":"CM","born":2004,"value":88.0,"vc":"EUR","wage":244.808,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1342757/joao-neves","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":333},
+{"name":"杜埃","en":"Désiré Doué","club":"巴黎圣日耳曼","pos":"RW","born":2005,"value":97.0,"vc":"EUR","wage":139.808,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1339208/desire-doue","sourceWage":"https://fbref.com/en/squads/e2d8892c/2026-2027/wages/Paris-Saint-Germain-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":334},
+{"name":"万德松","en":"Vanderson","club":"摩纳哥","pos":"RB","born":2001,"value":16.0,"vc":"EUR","wage":66.346,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1207992/vanderson","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":335},
+{"name":"特泽","en":"Jordan Teze","club":"摩纳哥","pos":"CB","born":1999,"value":17.0,"vc":"EUR","wage":44.231,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/890263/jordan-teze","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":336},
+{"name":"萨利苏","en":"Mohammed Salisu","club":"摩纳哥","pos":"CB","born":1999,"value":10.0,"vc":"EUR","wage":61.923,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/938247/mohammed-salisu","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":337},
+{"name":"扎卡里亚","en":"Denis Zakaria","club":"摩纳哥","pos":"CDM","born":1996,"value":20.0,"vc":"EUR","wage":88.462,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/598355/denis-zakaria","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":338},
+{"name":"拉明·卡马拉","en":"Lamine Camara","club":"摩纳哥","pos":"CDM","born":2004,"value":57.0,"vc":"EUR","wage":28.654,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1436305/lamine-camara","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":339},
+{"name":"戈洛温","en":"Aleksandr Golovin","club":"摩纳哥","pos":"CAM","born":1996,"value":18.0,"vc":"EUR","wage":84.038,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/586388/aleksandr-golovin","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":340},
+{"name":"南野拓实","en":"Takumi Minamino","club":"摩纳哥","pos":"CAM","born":1995,"value":4.7,"vc":"EUR","wage":84.038,"wc":"EUR","contract":2027,"sourceValue":"https://www.fotmob.com/players/408943/takumi-minamino","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":341},
+{"name":"巴洛贡","en":"Folarin Balogun","club":"摩纳哥","pos":"ST","born":2001,"value":51.0,"vc":"EUR","wage":66.346,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/982677/folarin-balogun","sourceWage":"https://fbref.com/en/squads/fd6114db/2026-2027/wages/Monaco-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":342},
+{"name":"厄泽尔","en":"Berke Özer","club":"里尔","pos":"GK","born":2000,"value":14.0,"vc":"EUR","wage":35,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/815912/berke-ozer","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":343},
+{"name":"蒂亚戈·桑托斯","en":"Tiago Santos","club":"里尔","pos":"RB","born":2002,"value":12.0,"vc":"EUR","wage":38.462,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1397857/tiago-santos","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":344},
+{"name":"佩罗","en":"Romain Perraud","club":"里尔","pos":"LB","born":1997,"value":5.7,"vc":"EUR","wage":45.385,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/815465/romain-perraud","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":345},
+{"name":"本塔莱布","en":"Nabil Bentaleb","club":"里尔","pos":"CDM","born":1994,"value":1.3,"vc":"EUR","wage":55.962,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/500520/nabil-bentaleb","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":346},
+{"name":"萨赫拉维","en":"Osame Sahraoui","club":"里尔","pos":"LW","born":2001,"value":7.1,"vc":"EUR","wage":29.808,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/988160/osame-sahraoui","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":347},
+{"name":"上田绮世","en":"Ayase Ueda","club":"里尔","pos":"ST","born":1998,"value":22.0,"vc":"EUR","wage":70,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/942393/ayase-ueda","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":348},
+{"name":"伊加曼","en":"Hamza Igamane","club":"里尔","pos":"ST","born":2002,"value":21.0,"vc":"EUR","wage":35,"wc":"EUR","contract":2031,"sourceValue":"https://www.fotmob.com/players/1421275/hamza-igamane","sourceWage":"https://fbref.com/en/squads/cb188c0c/2026-2027/wages/Lille-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":349},
+{"name":"赛门","en":"Dennis Seimen","club":"斯图加特","pos":"GK","born":2005,"value":15.0,"vc":"EUR","wage":10.962,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1478098/dennis-seimen","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":350},
+{"name":"瓦格诺曼","en":"Josha Vagnoman","club":"斯图加特","pos":"RB","born":2000,"value":12.0,"vc":"EUR","wage":54.423,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/928454/josha-vagnoman","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":351},
+{"name":"耶尔奇","en":"Finn Jeltsch","club":"斯图加特","pos":"CB","born":2006,"value":54.0,"vc":"EUR","wage":20,"wc":"EUR","contract":2030,"sourceValue":"https://www.fotmob.com/players/1487877/finn-jeltsch","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":352},
+{"name":"米特尔施泰特","en":"Maximilian Mittelstädt","club":"斯图加特","pos":"LB","born":1997,"value":15.0,"vc":"EUR","wage":94.423,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/614384/maximilian-mittelstadt","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":353},
+{"name":"施蒂勒","en":"Angelo Stiller","club":"斯图加特","pos":"CDM","born":2001,"value":39.0,"vc":"EUR","wage":87.115,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/1071186/angelo-stiller","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":354},
+{"name":"勒威林","en":"Jamie Leweling","club":"斯图加特","pos":"RW","born":2001,"value":41.0,"vc":"EUR","wage":61.731,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/1074968/jamie-leweling","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":355},
+{"name":"菲里希","en":"Chris Führich","club":"斯图加特","pos":"LW","born":1998,"value":11.0,"vc":"EUR","wage":65.385,"wc":"EUR","contract":2028,"sourceValue":"https://www.fotmob.com/players/892679/chris-fuhrich","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":356},
+{"name":"翁达夫","en":"Deniz Undav","club":"斯图加特","pos":"ST","born":1996,"value":20.0,"vc":"EUR","wage":108.846,"wc":"EUR","contract":2029,"sourceValue":"https://www.fotmob.com/players/661519/deniz-undav","sourceWage":"https://fbref.com/en/squads/598bc722/2026-2027/wages/Stuttgart-Wage-Details","period":"2026.12 采集 · 2026/27 税前周薪估计","id":357}
+];
+
+// 2026/27 FBref / Capology 税前基本周薪估计（千英镑），FotMob 估值（百万欧元）。
+const OWN_WAGES={1:80,12:35,22:45,45:10,2:95,3:135,4:205,5:180,6:130,13:50,15:120,23:150,26:35,41:15,8:320,17:120,18:250,20:150,25:130,37:160,38:8,39:15,7:150,9:300,10:220,11:110,16:130,19:170,30:210,31:20};
+const OWN_VALUE={1:45,12:.93,22:.6,45:.74,2:32,3:17,4:27,5:5.2,6:31,13:46,15:58,23:5.5,26:41,41:6.5,8:24,17:54,18:48,20:68,25:25,37:92,38:1.8,39:2.1,7:22,9:36,10:72,11:25,16:52,19:73,30:73,31:21};
+const EXCHANGE=.8555;
+const SCOUT=Object.fromEntries(MARKET_DATA.map(d=>[d.id,d]));
+const gbpWeek=d=>Math.round(d.wage*(d.wc==='EUR'?EXCHANGE:1));
+const valueGBP=d=>d.value*EXCHANGE;
+const shirt=(g,n)=>g?.career?.contracts[n]?.shirt||n;
+const positionProfiles={
+ GK:[[0],[3,1,0,4,-5,0],'门线反应'],CB:[[2,3],[-5,-31,-8,-9,3,4],'盯防争顶'],
+ LB:[[4],[6,-19,-1,0,-2,-3],'左路套上'],RB:[[1],[5,-20,-1,0,-1,-3],'右路套上'],
+ CDM:[[5,6],[-5,-14,1,-3,2,2],'拦截保护'],CM:[[6,7],[-4,-6,3,1,-8,-4],'中场调度'],
+ CAM:[[7],[0,-4,3,3,-32,-9],'肋部穿线'],LW:[[8,10],[7,-2,-4,4,-32,-9],'左翼突破'],
+ RW:[[10,8],[7,-2,-4,4,-32,-9],'右翼突破'],ST:[[9],[2,3,-13,-3,-39,1],'门前终结']
+};
+// 能力和战术倾向仅用于游戏，公开估值含年龄溢价，因此不给小将直接套用身价排名。
+for(const d of MARKET_DATA){
+ const {id:n,name,pos}=d,[slots,weights,style]=positionProfiles[pos];
+ const base=62+Math.log2(1+d.value)*3.5+Math.log2(1+gbpWeek(d)/25)*1.3-(2026-d.born<=21?3:0);
+ const attrs=weights.map((v,k)=>bound(Math.round(base+v+roll(n,317,k)*6-3),30,96));
+ const role=d.value>=70||gbpWeek(d)>=200?2:d.value>=24||gbpWeek(d)>=85?1:0;
+ SQUAD[n]=[name,pos,...attrs,style];
+ RECRUITS[n]=[SQUAD[n],slots,d.club,2026-d.born,Math.round(valueGBP(d)),gbpWeek(d),role];
+}
+function initRecruitment(g){
+ const c=g.career;
+ Object.assign(c,{watch:[],rebalance:0,escrow:0,bonusPaid:0,cap:210});
+ for(const n of numbers){
+  const t=c.contracts[n],p=g.club.squad[n];
+  t.wage=OWN_WAGES[n];c.cap+=t.wage;
+  p.yellow.足总杯=0;p.ban.足总杯=0;
+ }
+}
+function clubQuote(g,n,delay=0,bonus=0){
+ const d=SCOUT[n],o=activeOffer(g,n),years=d.contract?d.contract-2026:3;
+ const winter=windowNow(g)==='冬窗',rival=['曼城','利物浦','利兹联'].includes(d.club);
+ const hot=roll(g.seed,n,winter?822:812)<.24;
+ const reasons=[years===1?'合同末年，卖方愿让价':years>=4?'长约在身，卖方占优':'合同议价空间一般'];
+ let factor=years===1?(winter ? .51 : .75):years>=4?1.2:1.03;
+ if(2026-d.born<=21){factor+=.09;reasons.push('年轻球员溢价')}
+ if(rival){factor+=.22;reasons.push('直接竞争对手')}
+ if(hot){factor+=.12;reasons.push('另有买家竞价')}
+ if(winter&&years>1){factor+=.09;reasons.push('冬窗补人困难')}
+ const base=valueGBP(d)*factor;
+ const ask=Math.max(1,Math.ceil(base*(1+delay*.0025-o.round*.035)-bonus*.56));
+ return {ask,reasons,hot,role:RECRUITS[n][6]};
+}
+function playerQuote(g,n){
+ const d=SCOUT[n],v=g.career.contracts[n];
+ if(v)return agentRequest(g,n);
+ const role=RECRUITS[n][6],elite=d.value>=80;
+ const struggling=leagueRound(g)>=8&&leagueSnapshot(g).team.rank>10;
+ return {role,years:2026-d.born>=31?2:4,wage:Math.ceil(gbpWeek(d)*(elite&&struggling?1.32:1.13)),pressure:elite&&struggling};
+}
+function saleOffer(g,n){
+ const t=g.career.contracts[n],names=['罗马','马赛','多特蒙德','那不勒斯','阿斯顿维拉','西汉姆联','本菲卡','纽卡斯尔联'];
+ const strength=(t.end===2027 ? .78 : 1)+g.club.squad[n].form*.045;
+ const price=Math.max(1,Math.round(OWN_VALUE[n]*EXCHANGE*strength));
+ const buyer=BUYERS[n]?.[0]||names[Math.floor(roll(g.seed,820,n)*names.length)];
+ return {buyer,price,limit:Math.round(price*(1.13-.03*activeOffer(g,n).round))};
+}
+function forSale(g,n){
+ return numbers.includes(n)&&![8,20,38,45].includes(n)&&!g.career.sold[n]&&!g.career.contracts[n].renewed;
+}
+const represented=(g,n)=>!!SCOUT[n]&&!g.career.contracts[n];
+const agentFee=(weekly,years)=>Math.round(weekly*52*years*.03);
+const winterIds=g=>registered(g).filter(n=>SCOUT[n]&&g.career.contracts[n]?.window==='冬窗');
+// 短期补强。可租名单、谈判区间及出场预期为模拟设定。
+const loanable=d=>2026-d.born<=23&&d.value<=35&&d.contract>2027;
+function loanQuote(g,n,share=75){
+ const d=SCOUT[n],wage=gbpWeek(d),winter=windowNow(g)==='冬窗';
+ const role=d.value>=18?1:0;
+ const fee=Math.max(100,Math.ceil((valueGBP(d)*(winter?32:54)+wage*(1-share/100)*(winter?19:39))/100)*100);
+ return {fee,role,wage:Math.round(wage*share/100)};
+}
+function negotiate(g,cmd){
+ const [,type,n,a,b,y,r]=cmd,c=g.career,w=windowNow(g),t=c.contracts[n],o=activeOffer(g,n),key=dealKey(g,n);
+ const check=(ok,msg='报价无效')=>{if(!ok)throw Error(msg)};
+ check(g.role==='coach'&&cmd.length>=3&&cmd[0]===-2&&c.marketMoves<240,'仅主帅可办理，赛季最多处理 240 次市场操作');
+ const log=msg=>{
+  c.marketMoves++;c.message=msg;
+  c.ledger.unshift(SEASON[g.current.id].date+'　'+msg);
+ };
+ if(type===4){
+  const shift=n===1?1:-1;
+  check(cmd.length===3&&[0,1].includes(n)&&Math.abs(c.rebalance+shift)<=3,'董事会允许在初始分配上下各调整三档');
+  check(c.fund>=5200*shift&&remainingPay(g)+100*shift>=0,'没有足够可调额度');
+  c.fund-=5200*shift;c.cap+=100*shift;c.rebalance+=shift;
+  log(n>0?'转出 £5.2m，增加 £100k 周薪额度。':'释放 £100k 周薪额度，转会预算增加 £5.2m。');return;
+ }
+ check(!c.sold[n]&&(t||SCOUT[n])&&!(n===20&&g.current.id==='P01'));
+ const name=SQUAD[n][0],say=msg=>log(name+' · '+msg);
+ if(type===3){
+  check(cmd.length===3&&represented(g,n));
+  const i=c.watch.indexOf(n);
+  if(i<0)c.watch.push(n);else c.watch.splice(i,1);
+  c.marketMoves++;c.message=name+(i<0?' 已加入关注':' 已取消关注');return;
+ }
+ if(type===5){
+  check(cmd.length===3&&winterIds(g).includes(n)&&matchDay(g.current.id)<=dayNumber('02.04'),'报名截止日为 2 月 4 日');
+  check(t.registered||winterIds(g).filter(k=>c.contracts[k].registered).length<3,'冬窗最多补报三人');
+  t.registered=!t.registered;say(t.registered?'入选欧冠淘汰赛名单。':'撤下欧冠补报名额。');return;
+ }
+ check(!o.closed,'此轮谈判已经结束');
+ const counter=msg=>{
+  o.round++;o.closed=o.round>=3;c.offers[key]=o;
+  say(o.closed?'第三次未谈拢，对方退出本轮谈判。':`回价 ${o.round}/3 · ${msg}`);
+ };
+ if(type===6){
+  const d=SCOUT[n];
+  check(cmd.length===6&&w&&represented(g,n)&&loanable(d)&&!o.fee,'该交易无法办理租借');
+  check(a>=0&&a<=20000&&[25,50,75,100].includes(b)&&[0,1,2].includes(y),'租借费范围为 £0–20000k');
+  const current=registered(g).filter(i=>c.contracts[i].loan&&SCOUT[i].wc==='GBP');
+  if(d.wc==='GBP'){
+   check(current.length<2,'已用满两名英格兰俱乐部租借名额');
+   check(!current.some(i=>SCOUT[i].club===d.club),'同一英超俱乐部只能租入一人');
+  }
+  const q=loanQuote(g,n,b);
+  check(c.fund>=a&&remainingPay(g)>=q.wage,'租借费或周薪额度不足');
+  if(a<q.fee||y<q.role){
+   counter(`${d.club}需要 £${q.fee}k 租借费和${STATUS_NAMES[q.role]}出场待遇。`);return;
+  }
+  const ucl=w==='冬窗'&&winterIds(g).filter(i=>c.contracts[i].registered).length<3;
+  const shirt=registerSigning(g,n);
+  c.fund-=a;
+  c.contracts[n]={wage:q.wage,loan:true,loanFee:a,share:b,end:2027,role:y,apps:0,starts:0,renewed:true,joined:g.current.id,window:w,shirt,registered:ucl};
+  c.watch=c.watch.filter(i=>i!==n);c.offers[key]={round:0};
+  say(`租借至赛季结束，支付 £${a}k，承担 ${b}% 周薪，承诺${STATUS_NAMES[y]}。下一场起可注册。`);return;
+ }
+ if(type===0){
+  check(w&&represented(g,n)&&!o.fee&&cmd.length===6,'请在转会窗内提出俱乐部报价');
+  check(a>=1&&a<=400&&[0,25,50].includes(b)&&y>=0&&y<=20&&y<=a,'总价 1–400，浮动上限为 £20m 且不超过固定部分');
+  const now=a*(100-b)*10,later=a*1000-now;
+  check(c.fund>=now+y*1000,'当期资金无法覆盖首付和浮动预留');
+  check(c.deferred+later<=40000,'下季分期上限 £40m');
+  const quote=clubQuote(g,n,b,y);
+  if(a<quote.ask){
+   o.ask=quote.ask;o.delay=b;o.bonus=y;
+   counter(`${SCOUT[n].club}要求固定部分 £${quote.ask}m。${quote.reasons.join('，')}。`);return;
+  }
+  c.offers[key]={fee:now,later,bonus:y*1000,round:0};
+  say(`俱乐部接受 £${a}m 加 £${y}m 浮动。个人合同须在本窗口关闭前签好。`);return;
+ }
+ if(type===2){
+  check(w&&forSale(g,n)&&cmd.length===4&&a>=1&&a<=300);
+  check(Object.keys(c.sold).length<4,'阵容深度不足，本季最多卖出四人');
+  check(!g.club.squad[n].med,'伤病影响体检，买家暂缓交易');
+  const {buyer,limit}=saleOffer(g,n);
+  if(a>limit){o.ask=limit;counter(`${buyer}最多出 £${limit}m。`);return}
+  c.fund+=a*1000;c.sold[n]=true;c.offers[key]={round:0};
+  say(`转会至${buyer}，回收 £${a}m，释放周薪 £${t.wage}k。`);return;
+ }
+ check(type===1&&cmd.length===7&&a>=5&&a<=850&&b>=0&&b<=30&&y>=1&&y<=5&&r>=0&&r<=2,'周薪须为 5–850，签字费 0–30，期限 1–5 年');
+ check(t?!t.renewed:w&&o.fee,'俱乐部报价已过期或合同已签字');
+ const commission=agentFee(a,y),fee=(o.fee||0)+(o.bonus||0)+b*1000+commission;
+ check(c.fund>=fee,'现金不足以支付首付、浮动预留及签约费用');
+ check(remainingPay(g)>=a-(t?.wage||0),'周薪超过董事会额度，可先调整预算');
+ check(c.deferred+(o.later||0)<=40000,'分期承诺超过下季上限');
+ check(!t||2026+y>t.end,'续约必须延长合同期限');
+ const ask=playerQuote(g,n),acceptedPay=a+b*1000/(52*y);
+ if(acceptedPay<ask.wage*(1-.025*o.round)||r<ask.role||y<ask.years-1){
+  counter(`经纪人希望 £${ask.wage}k 周薪、至少 ${ask.years-1} 年和${STATUS_NAMES[ask.role]}待遇。`);return;
+ }
+ let shirtNo=n;
+ if(!t){
+  shirtNo=registerSigning(g,n);
+ }
+ c.fund-=fee;c.deferred+=o.later||0;c.escrow+=o.bonus||0;
+ const registeredUCL=w==='冬窗'&&winterIds(g).filter(k=>c.contracts[k]?.registered).length<3;
+ c.contracts[n]={wage:a,role:r,end:2026+y,apps:0,starts:0,renewed:true,joined:t?null:g.current.id,window:w,transfer:(o.fee||0)+(o.later||0),commission,signOn:b*1000,bonus:o.bonus||0,appearances:0,shirt:shirtNo,registered:registeredUCL};
+ c.watch=c.watch.filter(k=>k!==n);c.offers[key]={round:0};g.club.squad[n].mood=bound(g.club.squad[n].mood+6);
+ say(`${t?'续约':'签约'}至 ${2026+y} 年，周薪 £${a}k，${STATUS_NAMES[r]}。本次扣除 ${gameMoney(fee)}。${t?'':'下一场注册生效，身披 '+shirtNo+' 号。'}`);
+}
+function closeDeals(g,m){
+ const c=g.career;
+ for(const row of m.ratings){
+  const t=c.contracts[row.n];
+  if(!t.bonus||++t.appearances!==10)continue;
+  c.escrow-=t.bonus;c.bonusPaid+=t.bonus;
+  const text=`${SQUAD[row.n][0]} 完成第十次出场，向原俱乐部支付预留的 ${gameMoney(t.bonus)}。`;
+  m.log.push(text);c.ledger.unshift(SEASON[m.id].date+'　'+text);
+ }
+ if(g.done.length===fixtures(g).length-1&&c.escrow){
+  c.ledger.unshift('赛季结束 · 未触发的浮动款 '+gameMoney(c.escrow)+' 退回预算。');
+  c.fund+=c.escrow;c.escrow=0;
+ }
+ if(m.id.startsWith('UX2_2'))for(const n of registered(g))g.club.squad[n].yellow.欧冠=0;
+}
+
+function registerSigning(g,n){
+  const c=g.career;
+  let shirtNo;
+  const p=g.club.squad[n]=structuredClone(g.club.squad[1]);
+  Object.assign(p,{energy:92,mood:76,form:0,assists:0,mins:0,goals:0,streak:0,risk:0,med:null,injury:0,red:{domestic:0,europe:0}});
+  for(const comp of ['英超','欧冠','联赛杯','足总杯'])p.yellow[comp]=p.ban[comp]=0;
+  const used=new Set(Object.entries(c.contracts).map(([k,v])=>v.shirt||Number(k)));
+  for(shirtNo=14;used.has(shirtNo);shirtNo++);
+  return shirtNo;
 }
 
 function staffSettle(g,m){
@@ -5524,7 +6242,7 @@ function simulate(g,m,from,to,plan) {
   const zones=[['外围远射',.05],['肋部斜射',.10],['后点头球',.15],['门前包抄',.26]];
   for(let n=0;n<count;n++){
     const minute=from+Math.ceil((n+1)*(to-from)/count);
-    const stamp=minute>90?`90+${minute-90}′`:`${minute}′`;
+    const stamp=minute>90&&!m.extra?`90+${minute-90}′`:`${minute}′`;
     const slot=from*5+n;
     const team=g.staff?staffPower(g,m,minute,slot):m.xi&&clubPower(g,m,minute);
     for(let side=0;side<2;side++){
@@ -5594,13 +6312,16 @@ function openMatch(g){
   if(id==='C03'&&g.role==='rookie')m.subs=1;
   g.current=m;g.screen='match';
 }
-function newGame(mode,role,seed,training=false,def=0,enhanced=false,staff=false){
+function newGame(mode,role,seed,training=false,def=0,enhanced=false,staff=false,edition=8){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
   if(mode==='summer')enhanced=staff=true;
   if(mode==='seven')g.notes=[];
   if(enhanced&&isSeries(g))g.club=initClub(seed);
   if(staff&&g.club)createStaff(g);
-  if(mode==='summer')initCareer(g);
+  if(mode==='summer'){
+    initCareer(g);
+    if(edition===8){g.career.edition=8;initKnockouts(g);initRecruitment(g)}
+  }
   openMatch(g);return g;
 }
 function commit(g,index){
@@ -5637,7 +6358,8 @@ function basicCommit(g,index){
   m.actions[phase].job=proof.job||'';
   if(!phase)return;
   const [us,them]=scoreOf(m);
-  if(g.career&&m.id[0]==='K')cupGate(g,m);
+  if(g.career?.edition===8)trophyGate(g,m);
+  else if(g.career&&m.id[0]==='K')cupGate(g,m);
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
   if(isSeries(g)){
@@ -5674,12 +6396,12 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.career?{complete:g.screen==='result'&&g.current.id==='P38'}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.career?{...(g.career.edition?{edition:g.career.edition}:{}),complete:g.screen==='result'&&g.done.length===fixtures(g).length-1}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
     !Object.hasOwn(MODES,a.mode)||!Object.hasOwn(ROLES,a.role)||
-    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='summer'?100:a.mode==='seven'?17:8)||
+    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='summer'?150:a.mode==='seven'?17:8)||
     (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
   if(a.mode==='summer')return restoreCareer(a);
@@ -5736,7 +6458,7 @@ function pitch(g,opt) {
   }
   const arc=kick&&zone==='far'?`Q 326 -12 ${x} ${y}`:`Q ${(start[0]+x)/2+16} ${(start[1]+y)/2-18} ${x} ${y}`;
   function marker(a,b,no,side){
-    return `<g transform="translate(${a} ${b})"><circle cy="3" r="13" fill="#061c1c" opacity=".5"/><circle r="${side?10:13}" stroke="${side?'#d0e4f9':'#fff5e9'}" stroke-width="2" fill="${side?'#30486e':'#db2230'}"/>${side?'<path d="M-4 0H4" stroke="#dceaf8" stroke-width="2.5"/>':`<text y="4.6" text-anchor="middle" fill="white" font-family="Arial" font-size="13" font-weight="900">${no}</text>`}</g>`;
+    return `<g transform="translate(${a} ${b})"><circle cy="3" r="13" fill="#061c1c" opacity=".5"/><circle r="${side?10:13}" stroke="${side?'#d0e4f9':'#fff5e9'}" stroke-width="2" fill="${side?'#30486e':'#db2230'}"/>${side?'<path d="M-4 0H4" stroke="#dceaf8" stroke-width="2.5"/>':`<text y="4.6" text-anchor="middle" fill="white" font-family="Arial" font-size="13" font-weight="900">${shirt(g,no)}</text>`}</g>`;
   }
   const trail=opt?`<ellipse cx="${hx}" cy="${hy}" rx="44" ry="25" fill="#fc9c75" fill-opacity=".18" stroke="#ffaf85" stroke-width="2.5" stroke-dasharray="5 4"/>
       <circle cx="${x}" cy="${y}" r="26" fill="#ffc854" opacity=".22" stroke="#ffdc84" stroke-width="3"/>
@@ -5840,7 +6562,7 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','完整英超 · 转会 / 续约 / 医疗','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -5850,11 +6572,11 @@ function setup(){
   const a=saved[mode]?.game,canResume=unfinished(a)||mode==='summer'&&a?.complete;
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
-    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 38 轮英超',mode==='summer')}</div>
+    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 联赛与三项杯赛',mode==='summer')}</div>
     <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
     <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='summer'?'08.22 – 05.30':mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
     <h2>${mode==='summer'?'夏窗还剩十天':mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
-    <p>${card.intro}</p></div>
+    <p>${card.intro}</p>${mode==='summer'&&a&&a.edition!==8?'<p class="desk-note">续玩将保留 0.7 旧市场和赛程。体验 258 人转会市场与三项杯赛，请先用顶部设备按钮备份旧进度，再重新开局。</p>':''}</div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
     <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>
@@ -5878,7 +6600,7 @@ function coachText(){
 function scoreboard(result=false){
   const m=g.current,s=SEASON[m.id],score=scoreOf(m);
   return `<div class="scoreboard">
-    <div class="game-meta"><span>${s.date}　${s.comp}　·　${s.home?'主场':'客场'}</span><strong>${result?'全场结束':g.staff?m.minute+'′':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
+    <div class="game-meta"><span>${s.date}　${s.comp}${s.roundName||''} · ${s.neutral?'中立场':s.home?'主场':'客场'}</span><strong>${result?'全场结束':g.staff?m.minute+'′':m.clock[m.actions.length]}</strong><span>${isSeries(g)?`第 ${g.done.length+1} / ${fixtures(g).length} 场`:g.training?'固定教学':g.mode==='corner'?'自由推演':'独立残局'}</span></div>
     <div class="score"><b><i></i>曼联</b><strong>${score[0]} <em>–</em> ${score[1]}</strong><b>${s.opp}<i></i></b></div>
     ${result?'':`<div class="signal">${coachText()}</div>`}
   </div>`;
@@ -5993,7 +6715,7 @@ function storyView(){
       <div class="brief">${10+g.done.filter(m=>SEASON[m.id].comp==='英超').length} 轮　<b>${t.pts}</b> 分　净胜球 <b>${signed(t.gd)}</b></div>
       <div class="next-games">${upcoming.map(id=>{
         const s=SEASON[id];
-        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.home?'主场':'客场'}</span>`;
+        return `<span><small>${s.date}　${s.comp}</small><b>${s.opp}</b>${s.neutral?'中立场':s.home?'主场':'客场'}</span>`;
       }).join('')}</div>
       <button class="text-button" data-act="schedule">${icon('book',17)} 查看七场赛程</button>
     </div>
@@ -6109,11 +6831,12 @@ function credits(){
 function cardClub(){return screen==='album'?catalogue:g.club}
 function playerTile(n,slot=-1,large=false,studio=false){
  const [name]=SQUAD[n],p=cardClub().squad[n],special=HIGHLIGHTS[n];
- const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
+ const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${!SCOUT[n]&&PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
  const cls=`pcard ${special?'special':''}`;
  return large?`<div class="${cls} jumbo">${content}</div>`:`<button class="${cls}" data-act="profile:${n}" aria-label="${name}，总评 ${overall(n)}，体能 ${p.energy}，士气 ${p.mood}，状态 ${FORM[p.form+2]}">${content}<span class="cnname">${name}</span><span class="fitness">体 ${p.energy}　士 ${p.mood}</span></button>`;
 }
 function matchPhotos(n){
+ if(SCOUT[n])return [];
  const list=[...(PHOTOS[n]?.gallery||[])];
  if(SPECIAL[n])list.push(PHOTOS[SPECIAL[n]]);
  if(n===9)list.push(PHOTOS[236]);
@@ -6139,7 +6862,7 @@ function profile(n,studio=false){
  ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球${g.staff?` · ${p.assists} 助攻<br>累计黄牌　英超 ${p.yellow.英超}　欧冠 ${p.yellow.欧冠} · 连续长时间出场 ${p.streak} 场`:''}</p>`}
  ${options.length?`<h4>调整首发 · ${POS[slot]}</h4>${options.map(x=>`<button class="benchpick" data-act="subin:${x}:${slot}"><b>${overall(x)}　${SQUAD[x][0]}</b><small>体 ${club.squad[x].energy}　士 ${club.squad[x].mood}　${FORM[club.squad[x].form+2]}　换上 ›</small></button>`).join('')}`:''}
  ${h?`<div class="historic"><small>生涯高光　/　${h[0]}</small><h3>${h[1]}</h3>${h[4]?`<img src="${PHOTOS[h[4]].img}" alt="当场资料照">`:''}<p>${h[2]} ${external(h[3],'比赛回顾')}</p>${h[4]?`<small>当场资料照 · ${credit(h[4])}</small>`:''}</div>`:''}
- <p class="fine">${PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
+ <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
 }
 function album(){
  const list=[7,8,9,5,16,37,...numbers.filter(n=>!HIGHLIGHTS[n]).sort((a,b)=>overall(b)-overall(a))];
@@ -6185,7 +6908,7 @@ function playerReport(m){
 function ratings(){
  const m=g.current;
  modal('赛后评分',`<p>${PRESS[m.press]} · ${DRILLS[m.drill]}课　/　球迷支持 ${g.club.fans}</p>
- <p class="fine">体能为终场数值。球员卡显示恢复后的最新状态，补时计入常规 90 分钟。</p>
+ <p class="fine">体能为终场数值。球员卡显示恢复后的最新状态，${m.extra?'含加时赛 30 分钟。':'补时计入常规 90 分钟。'}</p>
  ${m.ratings.map(r=>`<button class="benchpick" data-act="profile:${r.n}"><b>${r.rating}　${SQUAD[r.n][0]}</b><small>${r.mins}′　${r.goals} 球${g.staff?' '+r.assists+' 助':''}　体 ${r.end} ›</small></button>`).join('')}`);
 }
 function clubCommand(cmd,val,idx){
@@ -6231,7 +6954,7 @@ function pitchXI(xi,scheme){
   const n=xi[i],p=g.club.squad[n];
   if(!n)return '<span class="vacancy">红牌</span>';
   const energy=screen==='camp'?p.energy:liveEnergy(g,m,n);
-  return `<button data-act="profile:${n}" class="${s.slice(6).includes(i)?'keyman':''} ${energy<55?'tired':''}" aria-label="${SQUAD[n][0]} 体能 ${energy}"><b>${n}</b><small>${SQUAD[n][0]}</small><i style="--v:${energy}%"></i></button>`;
+  return `<button data-act="profile:${n}" class="${s.slice(6).includes(i)?'keyman':''} ${energy<55?'tired':''}" aria-label="${SQUAD[n][0]} 体能 ${energy}"><b>${shirt(g,n)}</b><small>${SQUAD[n][0]}</small><i style="--v:${energy}%"></i></button>`;
  }).join('')}</div>`).join('')}</div>`;
 }
 function staffSelect(id,label,opts,value){
@@ -6279,8 +7002,8 @@ function staffPrep(){
  const warning=xi.filter(n=>g.club.squad[n].energy<70).length,week=teamWeek(g);
  const remaining=2-selectedTasks(g.staff.weeks[week]|draft[14]).length;
  return `${head('比赛中心')}<section class="staffbook">
- <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
-  ${g.career?careerDesk():''}
+ <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
+  ${g.career?careerDesk():''}${modern(g)?competitionDesk():''}
  ${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}
@@ -6381,7 +7104,7 @@ function oneYellowAway(g,n,comp){
  return comp==='欧冠'?y>=3&&y%2===1:y===1;
 }
 function jerseyCard(n){
- return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${n}</strong><em>${SQUAD[n][8]}</em></span>`;
+ return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${shirt(g,n)}</strong><em>${SQUAD[n][8]}</em></span>`;
 }
 function careerDesk(){
  const c=g.career,u=leagueSnapshot(g).team,w=windowNow(g);
@@ -6396,6 +7119,7 @@ function careerDesk(){
 function careerResult(g,m){
  const c=g.career,u=leagueSnapshot(g).team,s=SEASON[m.id],[a,b]=scoreOf(m);
  const changed=m.log.filter(l=>/伤|复出|停 \d|停 \d+ 场|康复|休息|次机会|复审|价签|触球的价格|红牌/.test(l));
+ if(m.verdict)return trophyReport(g,m,changed);
  const title=m.id==='P38'?`联赛收官 · 第 ${u.rank} 名`:m.id==='P15'?'圣诞前复盘':m.pens?'点球大战 '+m.pens.join('–'):a>b?'赢下比赛':a===b?'战成平局':'没能拿下';
  const detail=m.id==='P38'?`${u.w} 胜 ${u.d} 平 ${u.l} 负，进 ${u.gf} 球，失 ${u.ga} 球。${u.rank===1?'英超冠军！':u.rank>17?'跌入降级区。':'赛季共拿到 '+u.pts+' 分。'} 欧冠联赛阶段 ${c.eu} 分。`:
  m.id==='P15'?`15 轮 ${u.pts} 分，第 ${u.rank} 名，净胜球 ${signed(u.gd)}。相比原赛季的 11 分，变化 ${signed(u.pts-11)} 分。接下来对阵阿森纳。`:
@@ -6404,6 +7128,7 @@ function careerResult(g,m){
  return [title,detail,changed.join(' ')||`董事会信任 ${g.staff.board}　更衣室凝聚 ${g.staff.unity}　球迷支持 ${g.club.fans}`];
 }
 function careerSchedule(){
+ if(modern(g))return tournamentCalendar();
  const c=g.career,played=games(g),stage=c.checkpoint;
  const rows=fixtures(g).map((id,i)=>{
   const s=SEASON[id],m=played[i];
@@ -6430,6 +7155,7 @@ function budgetLine(){
  return `<div class="balance"><span>可用资金<b>${gameMoney(c.fund)}</b></span><span>周薪余量<b>£${remainingPay(g)}k</b></span><span>下季应付<b>${gameMoney(c.deferred)}</b></span></div>`;
 }
 function marketView(tab=0,msg=''){
+ if(modern(g))return recruitmentView(tab,msg);
  const c=g.career,w=windowNow(g),manager=g.role==='coach';
  const playerRow=(n,subtitle,action,btn)=>`<button class="dealrow" ${action?`data-act="${action}"`:'disabled'}><strong>${overall(n)}</strong><span><b>${SQUAD[n][0]} · ${SQUAD[n][1]}</b><small>${subtitle}</small></span><em>${btn}</em></button>`;
  let items;
@@ -6481,7 +7207,7 @@ function dealView(n,sell=false,msg=''){
 function seasonLeaders(){
  const rows=rosterIds(g).map(n=>({n,...g.club.squad[n]})).filter(p=>p.mins).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.mins-a.mins);
  modal('队内数据',`<p>各项赛事合计 · 包含已离队球员</p><table class="league"><thead><tr><th>号</th><th>球员</th><th>首发</th><th>分钟</th><th>进球</th><th>助攻</th></tr></thead><tbody>
- ${rows.map(p=>`<tr><td>${p.n}</td><td>${SQUAD[p.n][0]}${g.career.sold[p.n]?'＊':''}</td><td>${games(g).filter(m=>m.xi.includes(p.n)).length}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>
+ ${rows.map(p=>`<tr><td>${shirt(g,p.n)}</td><td>${SQUAD[p.n][0]}${g.career.sold[p.n]?'＊':''}</td><td>${games(g).filter(m=>m.xi.includes(p.n)).length}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>
  ${rows.length?'':'<p>首场结束后更新。</p>'}${button('schedule','返回赛程','full')}`);
 }
 function medicalView(msg=''){
@@ -6507,10 +7233,11 @@ function medicalView(msg=''){
  <h4>停赛 · ${bans.length} 人</h4>
  ${bans.map(n=>`<p>${names(n)}<br>${Object.entries({'国内红牌':ps[n].red.domestic,'欧战红牌':ps[n].red.europe,...ps[n].ban}).filter(([,v])=>v).map(([k,v])=>`${k} ${v} 场`).join(' · ')}</p>`).join('')||'<p>目前无人停赛。</p>'}
  <p>本场再吃一黄将停赛　${near.map(n=>SQUAD[n][0]).join('、')||'无'}</p>
- <p class="fine">模拟规则 · 两黄或破坏明显进球机会停 1 场，严重犯规停 3 场。国内红牌跨英超和联赛杯，欧战单算。英超前 19 轮 5 黄、前 32 轮 10 黄、赛季 15 黄分别停 1、2、3 场。联赛杯 2 黄，欧冠第 4、6、8 黄停 1 场。</p>`);
+ <p class="fine">模拟规则 · 两黄或破坏明显进球机会停 1 场，严重犯规停 3 场。国内红牌跨英超和联赛杯，欧战单算。英超前 19 轮 5 黄、前 32 轮 10 黄、赛季 15 黄分别停 1、2、3 场。联赛杯、足总杯分别 2 黄，欧冠第 4、6、8 黄停 1 场。</p>`);
 }
 function careerAction(cmd,val){
  if(!g)return;
+ if(modern(g)&&seasonAction(cmd,val))return;
  const n=Number(val),c=g.career,field=k=>$('#'+k).valueAsNumber,select=k=>Number($('#'+k).value);
  if(cmd==='league')return leagueView(val===undefined?undefined:n);
  if(cmd==='leaders')return seasonLeaders();
@@ -6534,6 +7261,225 @@ function careerAction(cmd,val){
  const o=activeOffer(g,n);
  if(!o.closed&&(o.fee||o.round))return dealView(n,cmd==='sold',c.message);
  marketView(tab,c.message);
+}
+
+function ground(s){return s.neutral?s.comp==='欧冠'?'马德里 · 大都会球场':'温布利':s.home?'主场':'客场'}
+function competitionDesk(){
+ const m=g.current,s=SEASON[m.id],first=s.leg===2?firstLeg(g,m):null,c=g.career;
+ const intro=s.roundName?`${s.comp}${s.roundName} · ${ground(s)}${first?' · 首回合 '+scoreOf(first).join('–'):''}`:s.moved?`英超改期 · 原定 ${s.moved}`:'';
+ return `<div class="campaignline"><button data-act="cups">杯赛进度</button><span>${intro||'欧冠 '+c.eu+' 分 · 足总杯 '+c.status.F}</span><button data-act="euro">欧冠排名</button></div>`;
+}
+function trophyReport(g,m,changed){
+ const s=SEASON[m.id],c=g.career;
+ const header=s.final?(m.verdict.includes('捧起')?'冠军 · '+s.comp:s.comp+' · 亚军'):s.comp+' · '+(s.roundName||'赛后简报');
+ return [header,m.verdict,changed.join(' ')||`本季杯赛奖杯 ${c.titles.length} 座。${s.leg===1?'次回合按总比分决胜。':'联赛积分不变。'}`];
+}
+function tournamentCalendar(){
+ const c=g.career,list=fixtures(g),played=games(g);
+ const rows=list.map((id,i)=>{
+  const s=SEASON[id],m=played[i];
+  return `<button class="fixture calrow ${id===g.current.id?'nowgame':''}" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}<small>${roundOf(id)?'英超 '+roundOf(id):s.comp}${s.moved?' · 改期':''}</small></span><b>${s.opp}<small>${ground(s)} ${s.roundName||''}</small></b><span>${m?scoreOf(m).join('–')+(m.pens?' 点':m.extra?' 加时':''):i===g.done.length?'本场':'待赛'}</span></button>`;
+ });
+ modal('赛季日历',`<div class="cupnav">${button('league','英超积分榜')}${button('cups','杯赛进度')}${button('leaders','队内数据')}</div>
+ <p>已完成 ${played.length} 场 · 当前安排 ${list.length} 场。晋级后自动追加下一轮。</p>
+ <p class="fine">${c.review||'11.12 目标复审 · 前十轮 14 分'}${c.checkpoint?`<br>圣诞档案 · 第 ${c.checkpoint.rank} 名，${c.checkpoint.pts} 分`:''}</p>
+ ${c.movesLog.map(t=>`<p class="review-line">${t}</p>`).join('')}
+ ${played.length?`<details ${played.length===list.length?'open':''}><summary>已赛战报 · ${played.length} 场</summary>${rows.slice(0,played.length).join('')}</details>`:''}${rows.slice(played.length).join('')}`);
+}
+function cupView(){
+ const c=g.career;
+ const stages={F:'斯坦福桥起步 · 单场淘汰，半决赛起移师温布利。',K:'八强前平局直接点球。半决赛两回合，决赛在温布利。',U:'36 队争夺 24 席。淘汰赛两回合，决赛单场。'};
+ modal('杯赛进度',`<div class="cupboard">${Object.entries(TROPHIES).map(([k,name])=>{
+  const ms=games(g).filter(m=>m.id[0]===k);
+  const next=fixtures(g).slice(ms.length&&g.screen==='result'?g.done.length+1:g.done.length).find(id=>id[0]===k);
+  return `<section><b>${name}</b><strong>${c.status[k]}</strong><p>${stages[k]}</p>
+  ${next?`<p>下战 ${SEASON[next].date} · ${SEASON[next].opp} · ${ground(SEASON[next])}</p>`:''}
+  ${ms.map(m=>`<button class="cupmatch" data-act="past:${games(g).indexOf(m)}"><span>${SEASON[m.id].date}　${SEASON[m.id].opp}<small>${SEASON[m.id].roundName||''}</small></span><b>${scoreOf(m).join('–')}${m.pens?' 点 '+m.pens.join('–'):m.extra?' 加时':''}</b></button>`).join('')}
+  ${k==='U'?button('euro','查看欧冠联赛阶段','full'):''}</section>`;
+ }).join('')}</div><p class="fine">足总杯第三轮和欧冠联赛阶段沿用公布的对阵。后续签位和改期按本局推演。总比分不计客场进球优势，战平加时 30 分钟，再平点球决胜。</p>${button('schedule','赛季日历','full')}`);
+}
+function euroView(){
+ const {rows,team}=euroTable(g);
+ modal('欧冠 · 联赛阶段',`<p>${team.p?`曼联第 ${team.rank} 名 · ${team.p} 场 ${team.pts} 分`:'每队 8 场，主客各 4 场'}　${team.p===8?g.career.status.U:''}</p>
+ <div class="uclkey">1–8 直通　9–24 附加赛　25–36 出局</div>
+ <table class="league euro"><thead><tr>${'名 球队 赛 胜 平 负 净 分'.split(' ').map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>
+ ${rows.map(v=>`<tr class="${v.id===MANCHESTER?'united':''}">${[v.rank,v.name,v.p,v.w,v.d,v.l,signed(v.gd),v.pts].map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="fine">其他队前六轮用公开赛果，最后两轮由游戏推演。依次比较积分、净胜球、进球、客场进球、胜场、客胜与对手合计表现。仍同分时按固定队序排序。</p>${button('cups','杯赛进度','full')}`);
+}
+let marketFilter={query:'',pos:'',sort:'value',limit:'',page:0};
+const marketCount=12;
+const cashEUR=v=>'€'+v+'m';
+const wageText=d=>(d.wc==='EUR'?'€':'£')+d.wage+'k';
+const digitField=(id,title,value,lo,hi)=>`<label>${title}<input id="${id}" type="number" min="${lo}" max="${hi}" inputmode="numeric" value="${value}"></label>`;
+const pickField=(id,title,items,key)=>`<label>${title}<select id="${id}">${items.map(([a,b])=>`<option value="${a}" ${String(key)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`;
+function marketRows(){
+ const f=marketFilter,q=f.query.trim().toLowerCase(),c=g.career;
+ const sorters={value:(a,b)=>b.value-a.value,cheap:(a,b)=>a.value-b.value,wage:(a,b)=>gbpWeek(a)-gbpWeek(b),age:(a,b)=>b.born-a.born,ability:(a,b)=>overall(b.id)-overall(a.id)};
+ const list=MARKET_DATA.filter(d=>{
+  if(!represented(g,d.id)||f.pos&&f.pos!==d.pos)return false;
+  if(q&&![d.en,d.name,d.club,d.pos].some(s=>s.toLowerCase().includes(q)))return false;
+  if(f.limit==='loan')return loanable(d);
+  if(f.limit==='watched')return c.watch.includes(d.id);
+  if(f.limit==='terms')return !!activeOffer(g,d.id).fee;
+  if(f.limit==='year')return d.contract===2027;
+  if(f.limit==='cash')return clubQuote(g,d.id).ask*1000<=c.fund&&playerQuote(g,d.id).wage<=remainingPay(g);
+  return !f.limit||valueGBP(d)<=Number(f.limit);
+ }).sort(sorters[f.sort]);
+ const pages=Math.max(1,Math.ceil(list.length/marketCount));
+ f.page=bound(f.page,0,pages-1);
+ const start=f.page*marketCount;
+ const items=list.slice(start,start+marketCount).map(d=>{
+  const o=activeOffer(g,d.id);
+  const tag=o.closed?'暂停':o.fee?'谈合同':o.round?'回价':(2026-d.born)+' 岁';
+  return `<button class="dealrow target" data-act="target:${d.id}"><strong>${overall(d.id)}</strong><span><b>${c.watch.includes(d.id)?'★ ':''}${d.name} · ${d.pos}</b><small>${d.club}　${tag}</small></span><em>${cashEUR(d.value)}<small>${wageText(d)}/周</small></em></button>`;
+ }).join('');
+ const pager=`<div class="ranknav"><button data-act="page:-1" ${!f.page?'disabled':''}>上页</button><b>${list.length} 人　${f.page+1} / ${pages}</b><button data-act="page:1" ${f.page+1>=pages?'disabled':''}>下页</button></div>`;
+ $('#marketlist').innerHTML=pager+(items||'<p>没有符合条件的球员。可尝试其他位置或预算。</p>')+(list.length>7?pager:'');
+}
+function recruitmentView(tab=0,msg=''){
+ const c=g.career,w=windowNow(g),coach=g.role==='coach';
+ let items='';
+ if(tab===0){
+  const f=marketFilter;
+  items=`<div class="filters"><input type="search" id="lookup" aria-label="检索球员" placeholder="搜中文名、英文名、俱乐部" autocomplete="off">
+  ${pickField('position','位置',[['','全部'],...Object.keys(positionProfiles).map(k=>[k,k])],f.pos)}
+  ${pickField('range','筛选',[['','全部球员'],['watched','我的关注'],['terms','待签合同'],['cash','预算内'],['loan','可租借'],['year','合同末年'],[15,'£15m 以内'],[35,'£35m 以内']],f.limit)}
+  ${pickField('order','排序',[['value','身价最高'],['cheap','身价最低'],['wage','低薪优先'],['age','年轻优先'],['ability','能力最高']],f.sort)}</div><div id="marketlist"></div>`;
+ }else if(tab===3){
+  items=c.ledger.map(t=>`<p class="review-line">${t}</p>`).join('')||'<p>还没有谈判记录。</p>';
+ }else{
+  const players=registered(g).filter(n=>tab===1||forSale(g,n)).sort((a,b)=>c.contracts[a].end-c.contracts[b].end||c.contracts[b].wage-c.contracts[a].wage);
+  items=tab===1?'<p class="fine">按合同到期时间排序。每五次可用机会考核新承诺，轮换、主力、核心分别应首发 1、3、4 场。</p>':'<p class="fine">意向买家和报价由游戏推演，每季最多出售四人。保护队长及剧情关键人选。</p>';
+  items+=players.map(n=>{
+   const t=c.contracts[n],p=g.club.squad[n],bid=tab===2?saleOffer(g,n):null;
+   const text=bid?`${bid.buyer} · 意向 £${bid.price}m`:`${t.end} 年 · ${STATUS_NAMES[t.role]} · 士气 ${p.mood}`;
+   return `<button class="dealrow target" data-act="${bid?'exitdeal':'contract'}:${n}"><strong>${shirt(g,n)}</strong><span><b>${SQUAD[n][0]} · ${SQUAD[n][1]}</b><small>${text}</small></span><em>£${t.wage}k<small>${bid?'可出售':t.loan?'租借':t.renewed?'已签':t.end===2027?'将到期':'合同'}</small></em></button>`;
+  }).join('');
+ }
+ modal('转会与合同',`${budgetLine()}
+ <div class="clubbar"><span>${SEASON[g.current.id].date} · ${w?w+'开放':'休市，可续约'}${coach?'':' · 只读'}</span>${button('finance','预算与报名')}</div>
+ <div class="dealnav">${['引援','合同','出售','记录'].map((name,i)=>chip('office:'+i,name,i===tab)).join('')}</div>
+ ${msg?`<p class="negotiation">${msg}</p>`:''}${items}
+ <p class="fine">资料截面为 2026 年 12 月。身价来自 FotMob，周薪为 2026/27 税前固定薪资估计。能力、买家和报价为游戏推演。夏窗至 9 月 1 日，冬窗为 1 月 1 日至 2 月 1 日。</p>`);
+ if(!tab){
+  $('#lookup').value=marketFilter.query;
+  $('.filters').oninput=()=>{
+   marketFilter={query:$('#lookup').value,pos:$('#position').value,limit:$('#range').value,sort:$('#order').value,page:0};
+   marketRows();
+  };
+  marketRows();
+ }
+}
+function financesView(msg=''){
+ const c=g.career,manager=g.role==='coach',winter=winterIds(g);
+ modal('预算与报名',`${budgetLine()}${msg?`<p class="negotiation">${msg}</p>`:''}<p>已用周薪 £${weeklyCost(g)}k / £${c.cap}k${g.current.id==='P01'?'，另为巴莱巴预留 £150k':''}。本季浮动预留 ${gameMoney(c.escrow)}，已支付 ${gameMoney(c.bonusPaid)}。</p>
+ <h4>调整预算分配</h4><p>按 52 周折算。£5.2m 转会费可换 £100k 周薪额度，最多上下三档。当前 ${signed(c.rebalance)} 档。</p>
+ ${manager?`<div class="row">${button('budget:0','增加转会费')}${button('budget:1','增加周薪')}</div>`:''}
+ <h4>冬窗欧冠补报 · ${winter.filter(n=>c.contracts[n].registered).length}/3</h4><p>冬窗新援仅在淘汰赛可用。按签约顺序自动补报前三人，可在 2 月 4 日前手动调整。</p>
+ ${winter.map(n=>`<button class="benchpick" data-act="register:${n}" ${!manager||matchDay(g.current.id)>dayNumber('02.04')?'disabled':''}><b>${SQUAD[n][0]}</b><span>${c.contracts[n].registered?'已报 · 移除':'补报'}</span></button>`).join('')}
+ <p class="fine">1 欧元按 £0.8555 固定折算，k 为千，m 为百万。欧冠仅模拟冬窗补报名额，其余注册规则简化。</p>${button('office','返回市场','full')}`);
+}
+function scoutProfile(n){
+ const d=SCOUT[n],stats=SQUAD[n];
+ const data=d?`<b>${d.en}</b><p>${d.club} · ${d.pos} · ${d.born} 年生 ·  ${d.contract?d.contract+' 年合同到期':'合同年限未披露'}</p>`:'';
+ const source=d?.sourceWage||'https://fbref.com/en/squads/19538871/2026-2027/wages/Manchester-United-Wage-Details';
+ const valuation=d?.sourceValue||'https://www.fotmob.com/teams/10260/squad/manchester-united';
+ const wage=d?wageText(d):'£'+OWN_WAGES[n]+'k';
+ const worth=d?d.value:OWN_VALUE[n];
+ return `${data}<div class="scoutfacts"><div>估计身价<b>${cashEUR(worth)}</b><small>约 ${gameMoney(worth*EXCHANGE*1000)}</small></div><div>税前基本周薪<b>${wage}</b><small>约 £${d?gbpWeek(d):OWN_WAGES[n]}k</small></div></div>
+ <div class="skillset">${(stats[1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${stats[i+2]}</b></span>`).join('')}</div>
+ <p class="fine">2026.12 估值快照 · ${external(valuation,'FotMob')}　2026/27 估算周薪 · ${external(source,d?.wc==='GBP'?'Price of Sport':'FBref / Capology')}。能力值与谈判条件为模拟。</p>`;
+}
+function proposalView(n,tab=0,msg=''){
+ const c=g.career,manager=g.role==='coach',w=windowNow(g),o=activeOffer(g,n),d=SCOUT[n],t=c.contracts[n];
+ const name=SQUAD[n][0],sale=tab===2,terms=!sale&&(t||o.fee),bid=sale?saleOffer(g,n):null;
+ const ask=playerQuote(g,n);
+ let fields='',notes='',title='',action='';
+ const allowed=manager&&!o.closed&&(tab===1?!t.renewed:!!w);
+ if(sale){
+  title='转出';notes=`${bid.buyer} 意向价 £${bid.price}m。成交后立即离队，释放 £${t.wage}k 周薪。`;
+  fields=digitField('money','售价 · £m',o.ask||bid.price,1,300);action='acceptbid';
+ }else if(terms){
+  title=t?.loan?'租借中':t?'续约':'个人合同';
+  notes=t?`当前合同至 ${t.end} 年，${t.loan?'租借自'+d.club+'，我方承担 '+t.share+'%，':''}周薪 £${t.wage}k，${STATUS_NAMES[t.role]}待遇。${t.renewed?'本期 '+t.apps%5+' 次机会，首发 '+t.starts+' 次。':'原有合同期限为游戏设定。'}`:
+   `固定转会费 ${gameMoney(o.fee+o.later)}，另预留 ${gameMoney(o.bonus)}。下一场可上阵。`;
+  if(!t?.renewed)notes+=` 经纪人希望 £${ask.wage}k 周薪、${STATUS_NAMES[ask.role]}待遇。签字费可抵部分薪水。${ask.pressure?'联赛排名较低，球员要求额外待遇。':''}`;
+  fields=digitField('money','周薪 · £k',Math.ceil(ask.wage*(1-.025*o.round)),5,850)+digitField('signon','签字费 · £m',0,0,30)+digitField('duration','年限 · 1 至 5',ask.years,1,5)+pickField('promise','承诺',STATUS_NAMES.map((s,i)=>[i,s]),ask.role);
+  action='contractoffer';
+ }else{
+  title='俱乐部谈判';
+  const quote=clubQuote(g,n,o.delay||0,o.bonus||0);
+  notes=`球探预计卖方要价 £${quote.ask}m。${quote.reasons.join('，')}。经纪人初步要求 £${ask.wage}k 周薪、${STATUS_NAMES[ask.role]}待遇。`;
+  fields=digitField('money','固定总价 · £m',o.ask||Math.max(1,Math.round(valueGBP(d))),1,400)+pickField('deferred','下季支付',[[0,'全额现付'],[25,'25%'],[50,'50%']],o.delay||0)+digitField('appear','出场浮动 · £m',o.bonus||0,0,20);
+  action='cluboffer';
+ }
+ modal(`${name} · ${title}`,`${budgetLine()}${scoutProfile(n)}
+ ${!tab&&manager?`<div class="row">${button('watch:'+n,c.watch.includes(n)?'已关注 · 移除':'加入关注')}${loanable(d)&&allowed&&!terms?button('loan:'+n,'商谈租借'):''}</div>`:''}
+ ${msg?`<p class="negotiation">${msg}</p>`:''}<p>${notes}</p>
+ ${allowed?`<div class="termgrid">${fields}</div><p class="negotiation" id="estimate"></p><p class="fine">第 ${o.round+1} / 3 次出价 · ${sale?'卖方确认后执行交易。':terms?'按合同期基本工资的 3% 收经纪费。出场承诺每五次机会考核一次。':'累计分期上限 £40m。十次出场后支付浮动款，签约时预留，赛季结束未触发则退回。'}</p>`:`<p class="fine">${o.closed?'本轮谈判已经结束。':t?.renewed?'本赛季已签字。':!manager?'仅主帅可谈判。':'现在休市，可先加入关注。'}</p>`}
+ <div class="row">${button('office:'+tab,'返回')}${allowed?button(action+':'+n,sale?'确认出售':terms?'提交合同':'提交报价','red'):''}</div>`);
+ if(!allowed)return;
+ const update=()=>{
+  const val=$('#money').valueAsNumber;
+  const commission=terms?agentFee(val,$('#duration').valueAsNumber):0;
+  const later=!sale&&!terms?val*10*Number($('#deferred').value):0;
+  const now=sale?-val*1000:terms?(o.fee||0)+(o.bonus||0)+$('#signon').valueAsNumber*1000+commission:val*1000-later+$('#appear').valueAsNumber*1000;
+  const pay=remainingPay(g)+(t?.wage||0)-(terms?val:0);
+  $('#estimate').textContent=!Number.isFinite(now+pay)?'请补齐数值':`${terms?'经纪费 '+gameMoney(commission)+' · ':''}预计余款 ${gameMoney(c.fund-now)} · ${terms||sale?'可用周薪 £'+pay+'k':'下季累计应付 '+gameMoney(c.deferred+later)}`;
+ };
+ $('.termgrid').oninput=update;update();
+}
+function loanView(n,msg=''){
+ const d=SCOUT[n],ask=loanQuote(g,n);
+ modal('租借 · '+d.name,`${budgetLine()}<p>${d.club} · 租至 2027 年 6 月。母队期待${STATUS_NAMES[ask.role]}待遇。分摊更多工资可压低费用。英格兰俱乐部租借同时最多两人，同一母队最多一人，英超对阵母队时回避。</p>
+ ${msg?`<p class="negotiation">${msg}</p>`:''}
+ <div class="termgrid">${digitField('loanfee','租借费 · £k',ask.fee,0,20000)}${pickField('share','我方薪资占比',[25,50,75,100].map(k=>[k,k+'%']),75)}${pickField('loanrole','出场承诺',STATUS_NAMES.map((x,i)=>[i,x]),ask.role)}</div>
+ <p id="loanquote" class="negotiation"></p>
+ <p class="fine">第 ${activeOffer(g,n).round+1}/3 次报价，和买断共用轮次。成交后下一场生效。</p>
+ <div class="row">${button('target:'+n,'返回')}${button('borrow:'+n,'确认租借','red')}</div>`);
+ const update=()=>{
+  const q=loanQuote(g,n,Number($('#share').value));
+  $('#loanquote').textContent=`预计费用 £${q.fee}k · 我方周薪 £${q.wage}k`;
+ };
+ $('#share').oninput=update;update();
+}
+function seasonAction(cmd,val){
+ const n=Number(val),field=id=>$('#'+id).valueAsNumber,select=id=>Number($('#'+id).value);
+ let action,tab=0;
+ switch(cmd){
+  case 'cups':cupView();return true;
+  case 'euro':euroView();return true;
+  case 'finance':financesView();return true;
+  case 'target':proposalView(n);return true;
+  case 'contract':proposalView(n,1);return true;
+  case 'exitdeal':proposalView(n,2);return true;
+  case 'page':marketFilter.page+=n;recruitmentView();return true;
+  case 'loan':loanView(n);return true;
+  case 'borrow':action=[-2,6,n,field('loanfee'),select('share'),select('loanrole')];break;
+  case 'watch':action=[-2,3,n];break;
+  case 'budget':action=[-2,4,n];break;
+  case 'register':action=[-2,5,n];break;
+  case 'cluboffer':action=[-2,0,n,field('money'),select('deferred'),field('appear')];break;
+  case 'contractoffer':tab=g.career.contracts[n]?1:0;action=[-2,1,n,field('money'),field('signon'),field('duration'),select('promise')];break;
+  case 'acceptbid':tab=2;action=[-2,2,n,field('money')];break;
+  default:return false;
+ }
+ const finance=['budget','register'].includes(cmd);
+ try{commit(g,action)}catch(e){
+  if(finance)financesView(e.message);else if(cmd==='borrow')loanView(n,e.message);else proposalView(n,tab,e.message);
+  return true;
+ }
+ if(cmd==='acceptbid'&&g.career.sold[n]&&draft.slice(2,13).includes(n)){
+  draft.splice(2,11,...autoXI(g));
+  if(draft[9]!==8)draft[14]&=~16;
+ }
+ save();render(false);
+ const o=activeOffer(g,n);
+ if(finance)financesView(g.career.message);
+ else if(cmd==='borrow'&&!o.closed&&o.round)loanView(n,g.career.message);
+ else if(cmd==='watch'||!o.closed&&(o.fee||o.round))proposalView(n,tab,g.career.message);
+ else recruitmentView(tab,g.career.message);
+ return true;
 }
 
 // OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
@@ -6572,7 +7518,7 @@ function encode(a){
   return code.match(/.{4}/g).join('-');
 }
 function decode(raw){
-  if(raw.trim().startsWith('L7.'))return decodeCareer(raw.trim());
+  if(/^L[78]\./.test(raw.trim()))return decodeCareer(raw.trim());
   if(raw.trim().startsWith('M6.'))return decodeStaff(raw.trim());
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   if(str.length>=13&&str[0]==='R')return decodeClub(str);
@@ -6743,7 +7689,7 @@ function help(){
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.7.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.8.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   if(g.career)return careerSchedule();
@@ -6817,7 +7763,7 @@ function dispatch(act){
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
     case 'help':help();break;
-    case 'device':transferDialog();break;
+    case 'device':transferDialog(screen==='setup'&&saved[mode]?mode:undefined);break;
     case 'sharePlain':transferDialog('public');break;
     case 'challenge':challengeDialog();break;
     case 'acceptDuel':

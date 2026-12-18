@@ -29,7 +29,7 @@ const TASKS=[
 const WEEKS={P11:0,U05:1,P12:1,P13:2,P14:2,U06:3,P15:3};
 const WEEK_LABELS=['11.16–22','11.23–29','11.30–12.06','12.07–13'];
 const staffSlots=[[1,12,22,45],[2,3,15,41],[4,5,15,26,6],[6,15,5,26,4,23],[23,13,41,3,2],[20,25,17,18,37],[37,18,17,39,7,25],[8,7,10,38,18,39],[9,10,31,7,13,16],[11,19,10,9,7],[19,16,31,9,7]];
-const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':'英超';
+const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':id[0]==='F'?'足总杯':'英超';
 const spanOf=m=>SEASON[m.id].span||[60,82,94];
 const flagged=(mask,i)=>!!(mask&(1<<i));
 const selectedTasks=mask=>TASKS.map((t,i)=>i).filter(i=>flagged(mask,i));
@@ -138,11 +138,12 @@ function lineupAt(m,t){
  return xi;
 }
 function activeXI(m){return lineupAt(m,m.minute+1)}
-function playerSpell(m,n,limit=90){
+function playerSpell(m,n,limit=m.extra?120:90){
  const row=m.changes.find(c=>c[2]===n);
  const start=row?.[0]||0,i=row?.[1]??m.xi.indexOf(n);
  if(i<0||start>=limit)return {mins:0,drain:0,i};
- const end=Math.min(limit,90,m.off[i]??90,m.changes.find(c=>c[1]===i&&c[0]>start)?.[0]??90);
+ const max=m.extra?120:90;
+ const end=Math.min(limit,max,m.off[i]??max,m.changes.find(c=>c[1]===i&&c[0]>start)?.[0]??max);
  let drain=0;
  m.plans.forEach(([t,shape,press],j)=>{
   const dt=Math.max(0,Math.min(end,m.plans[j+1]?.[0]??end)-Math.max(t,start));
@@ -211,7 +212,7 @@ function book(g,m,minute,slot){
  const xi=lineupAt(m,minute);
  if(roll(m.seed,slot,64)>.04+m.press*.022+(m.issue==='cards0'?-.024:m.issue==='cards1'?.018:0)+(m.scheme===1 ? .014 : 0))return;
  const i=[1,2,3,4,5,5,6,7,8,10][Math.floor(roll(m.seed,slot,65)*10)],n=xi[i];
- if(!n||minute>=90)return;
+ if(!n||minute>=(m.extra?120:90))return;
  if(g.career&&roll(m.seed,slot,68)<.015){
   const straight=roll(m.seed,slot,69)<.55?'破坏明显进球机会':'严重犯规';
   m.off[i]=minute;m.cards.push({n,minute,second:false,straight});
@@ -231,7 +232,7 @@ function planMatchup(m,scheme,t){
 }
 function staffPower(g,m,minute,slot){
  book(g,m,minute,slot);
- if(g.career&&!m.rivalOff&&minute<90&&roll(m.seed,slot,70)<.00165){
+ if(g.career&&!m.rivalOff&&minute<(m.extra?120:90)&&roll(m.seed,slot,70)<.00165){
   m.rivalOff=minute;
   m.log.push(`${minute}′ ${SEASON[m.id].opp}后卫拉倒单刀球员，直接红牌。`);
  }
@@ -246,7 +247,7 @@ function staffPower(g,m,minute,slot){
  const shape=SHAPES[m.scheme],pair=shape.slice(6).map(i=>xi[i]),bond=s.links[pairKey(...pair)]||0;
  const know=((s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065)*(g.career ? .32 : 1);
  const fit=planMatchup(m,m.scheme,minute);
- const crowd=SEASON[m.id].home?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
+ const crowd=SEASON[m.id].home&&!SEASON[m.id].neutral?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
  const press=m.press-1,short=xi.filter(n=>!n).length;
  const [a,b]=scoreOf(m);
  const rival=minute>=60?Math.sign(a-b):0;

@@ -40,14 +40,15 @@ function assistGame(g){
 }
 function careerCommand(g,cmd){
  if(g.screen!=='camp'||!cmd.every(Number.isInteger))throw Error('仅在备战日开放');
- if(cmd[0]===-2)return bargain(g,cmd);
+ if(cmd[0]===-2)return modern(g)?negotiate(g,cmd):bargain(g,cmd);
  if(cmd[0]===-3)return rehab(g,cmd);
  if(cmd[0]===-4&&cmd.length===1)return assistGame(g);
  throw Error('无效事务');
 }
 function restoreCareer(a){
- if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>620)throw Error('赛季存档无效');
- const run=newGame('summer',a.role,a.seed);
+ if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1000:620))throw Error('赛季存档无效');
+ if(a.edition!==undefined&&a.edition!==8)throw Error('未知赛季版本');
+ const run=newGame('summer',a.role,a.seed,false,0,true,true,a.edition||7);
  for(const cmd of a.moves){
   if(run.screen==='result')advance(run);
   commit(run,cmd);
@@ -58,7 +59,7 @@ function restoreCareer(a){
 }
 // 只传输选择和可验证的数值。所有球员、余额及赛果通过同一引擎重放。
 function encodeCareer(a){
- let body='L7.';
+ let body=a.edition===8?'L8.':'L7.';
  function write(n){
   if(!Number.isSafeInteger(n)||n<0)throw Error('无效存档');
   while(n>=32){body+=WIRE[32+n%32];n=Math.floor(n/32)}
@@ -72,7 +73,7 @@ function encodeCareer(a){
  return body+wireCRC(body);
 }
 function decodeCareer(str){
- if(!/^L7\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
+ if(!/^L[78]\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
  let i=3;
  const read=()=>{
   let v=0;
@@ -89,5 +90,5 @@ function decodeCareer(str){
   if(k===3||k>20)throw Error('记录异常');
   moves.push(k<3?k:Array.from({length:k-3},(_,j)=>read()-(j?0:4)));
  }
- return replay({mode:'summer',seed,role,screen,moves,log:[],training:false,def:0,version:VERSION,pack:PACK});
+ return replay({mode:'summer',...(str[1]==='8'?{edition:8}:{}),seed,role,screen,moves,log:[],training:false,def:0,version:VERSION,pack:PACK});
 }
