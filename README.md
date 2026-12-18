@@ -4,13 +4,27 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+**[0.7 夏天重来 · 8 月 22 日开档](https://wengqidaifeng-code.github.io/save-man-utd/?v=070#summer)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/#summer)
+
+选主帅后，首战客场挑战赫尔城。备战页可以管理转会、查看医疗报告、安排战术，也可以把这一场交给助教。首轮巴莱巴尚未报到。第 10 轮后董事会复审，第 15 轮保留圣诞前快照，之后可继续踢到 5 月 30 日。
+
+- 38 轮英超、8 场欧冠联赛阶段和 1 至 3 场联赛杯，共 47 至 49 场。联赛杯沿用胜者签位，晋级后才出现曼城和布拉德福德。暂未加入足总杯、欧冠淘汰赛及联赛杯四强后的比赛。
+- 积分榜覆盖 20 队、380 场。前 15 轮沿用策划书的其他队赛果，替换曼联比赛时同时更新对手。余下轮次依据赛程、实力及主客场模拟。积分、净胜球、进球数相同则并列。赛程页可以查看队内首发、分钟、进球与助攻。
+- 主帅可在夏窗和冬窗引援或出售球员。先谈转会费与分期，再谈薪资、签字费、年限和出场承诺。新援下一场起注册，冬窗新援不参加欧冠联赛阶段。每五次可出场机会考核承诺。六名转会目标均为虚构，使用号码卡。预算、工资、合同、体能及伤病天数均为游戏设定。
+- 直接红牌和两黄变红都会减员，国内红牌跨英超和联赛杯，欧战另计。黄牌按赛事累计。伤病按实际赛程间隔恢复，专项康复更快，复出后需要更久的限时观察。
+- 新赛季使用 L7. 进度码。带进度的链接区分大小写，长存档请复制链接。旧赛程和存档独立保留。
+
+赛历与规则参照[英超 380 场对阵](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-202627-premier-league-season)、[转会窗口](https://www.premierleague.com/en/news/4664145/when-does-summer-2026-premier-league-transfer-window-open-and-close/)、[曼联欧冠赛历](https://www.manutd.com/en/news/champions-league-dates-confirmed-2026-27)和[欧足联纪律说明](https://www.uefa.com/uefachampionsleague/news/0295-1cd661bbe9cd-ded5a1c8b04d-1000--champions-league-europa-league-conference-league-yellow/)。转会交互参考 [FM 的转会市场指南](https://www.footballmanager.com/the-dugout/transfer-market-top-tips-fm26)。游戏省略申诉、部分注册条款及特殊换人规则。
+
+在仓库根目录运行 `node game/build.cjs` 生成离线单文件，再运行 `node game/qa/career.test.cjs` 检查赛季。安装 Playwright Core 和 Edge 后，可用 `node game/qa/career-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 检查公开版本。
+
 **[0.6 主帅开局](https://wengqidaifeng-code.github.io/save-man-utd/#coach)** · 选择七场接管或四场救火，新开局进入比赛中心。旧进度保留旧版规则，续玩旧档不会中途更换模拟引擎。
 
 - 六种战术会改变站位、关键搭档和攻守倾向。赛前有对手情报，录像分析提前揭示下半场的应对。周计划每周两点，双赛周共享。
 - 主帅可在中场、比赛后段和剧情暂停时调整战术与人员。每次暂停只提交一次，可以同时换多人。常规五人三窗，中场不扣窗。两黄变红后不能补人，黄牌与停赛按赛事分别记录。
 - 首发在比赛后积累默契和疲劳，连续高负荷可能导致下场伤停。场边快报可查看射正、进球及换人。教练复盘记录权威、凝聚、高层信任和球迷支持的变化。队长提前下场和青训 30 分钟按实踢分钟考核。
-- 开局累计牌数、欧战报名、体能与伤停均为游戏假设。参照 [英超换人说明](https://www.premierleague.com/en/news/2669074)、[英超停赛说明](https://www.premierleague.com/en/news/4425344) 及 [欧冠第 63 条](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-63-Yellow-and-red-cards-Online)。本篇只模拟两黄变红及相应单场停赛，未模拟直接红牌、申诉和特殊替换。
-- 新版 M6 进度码区分大小写，推荐扫码或复制链接。用 `node game/qa/staff.test.cjs` 检查赛程、换人、伤停和存档，安装 Playwright Core 与 Edge 后运行 `node game/qa/staff-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 测试手机与桌面流程。
+- 开局累计牌数、欧战报名、体能与伤停均为游戏假设。参照 [英超换人说明](https://www.premierleague.com/en/news/2669074)、[英超停赛说明](https://www.premierleague.com/en/news/4425344) 及 [欧冠第 63 条](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-63-Yellow-and-red-cards-Online)。0.6 短赛程只模拟两黄变红及相应单场停赛，未模拟直接红牌、申诉和特殊替换。
+- 短赛程 M6 进度码区分大小写，推荐扫码或复制链接。用 `node game/qa/staff.test.cjs` 检查赛程、换人、伤停和存档，安装 Playwright Core 与 Edge 后运行 `node game/qa/staff-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 测试手机与桌面流程。
 
 **[0.5 球员图鉴](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#cards)** · [球场影集](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#gallery) · [卡灵顿大巴试玩](https://wengqidaifeng-code.github.io/save-man-utd/?v=050#bus)
 

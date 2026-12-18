@@ -15,16 +15,18 @@ function help(){
   modal('玩法与设置',`<p><b>先看球场，再下决定</b></p>
    <p>红色是曼联，向上进攻。第一次点击预览跑位与可能露出的空当，第二次点同一项，或点确认按钮执行。每场做两次决定，战报会列出每脚射门。</p>
    <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
+   <p>夏天重来从 8 月 22 日开始。主帅在赛前办理引援、出售、续约和伤病康复。助教可独立执教一场，赛果照常生效。赛程里能回看比赛、队内数据和历轮积分榜。</p>
    <p>七场接管从 11 月 18 日开始，五轮联赛目标 6 分。四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
    <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.6.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.7.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
+  if(g.career)return careerSchedule();
   const t=table(g);
-  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>
+  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>${button("league","英超积分榜 · 全部 20 队","full")}
     ${fixtures(g).map((id,i)=>{
       const s=SEASON[id],m=games(g)[i];
       return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i&&g.screen!=='story'?'进行中':'未开始'}</span></button>`;
@@ -89,6 +91,7 @@ function dispatch(act){
   }
   if(pop.open)pop.close();
   switch(cmd){
+    case 'close':break;
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
     case 'help':help();break;
@@ -104,6 +107,7 @@ function dispatch(act){
       if(saved.corner?.game.screen==='match'){g=replay(saved.corner.game);showGame()}
       else begin('corner','coach',93,true);
       break;
+    case 'summer':challenger=null;mode='summer';role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'choose':challenger=null;mode=preferredSeries();role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'chooseMode':mode=val;render(false);break;
     case 'chooseRole':role=val;render(false);break;

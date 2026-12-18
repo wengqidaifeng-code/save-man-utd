@@ -48,6 +48,7 @@ function cornerCard(g,m){
 }
 function cardFor(g){
   const m=g.current;
+  if(g.career)return careerCard(g,m);
   if(g.mode==='corner')return cornerCard(g,m);
   const card=CARDS[m.id][g.role][m.actions.length];
   const live=g.mode==='seven'?liveCard(g,m,card):card;
@@ -101,13 +102,13 @@ function simulate(g,m,from,to,plan) {
   const observer=setup.comp==='欧冠'&&g.role==='rookie'||g.staff&&g.role==='player'&&!activeXI(m).includes(8);
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
-  const fit=style===setup.weak ? .087 : 0;
+  const fit=style===setup.weak ? (g.career ? .042 : .087) : 0;
   const carries=g.mode==='seven'||(g.mode==='rescue' && m.id!=='P13');
   const debt=carries?g.load*.022:0;
   const accord=g.role==='coach'&&['U06','P15'].includes(m.id)?(g.promise>=30 ? .022 : -.022):0;
   const [up,risk]=g.mode==='seven'?tactics(g,m,plan):[0,0];
   const danger=(forward+fit)*influence-debt+accord+up;
-  const space=(exposure-fit)*influence+debt+risk;
+  const space=((g.career?exposure*.63:exposure)-fit)*influence+debt+risk;
   const before=m.shots.length;
   let stops=0,free=0,looks=0;
   // 一小段内有多组相互独立的球权。推进判定在前，位置产生质量，最后才判射门结果。
@@ -187,9 +188,11 @@ function openMatch(g){
 }
 function newGame(mode,role,seed,training=false,def=0,enhanced=false,staff=false){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
+  if(mode==='summer')enhanced=staff=true;
   if(mode==='seven')g.notes=[];
   if(enhanced&&isSeries(g))g.club=initClub(seed);
   if(staff&&g.club)createStaff(g);
+  if(mode==='summer')initCareer(g);
   openMatch(g);return g;
 }
 function commit(g,index){
@@ -226,6 +229,7 @@ function basicCommit(g,index){
   m.actions[phase].job=proof.job||'';
   if(!phase)return;
   const [us,them]=scoreOf(m);
+  if(g.career&&m.id[0]==='K')cupGate(g,m);
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
   if(isSeries(g)){
@@ -243,6 +247,7 @@ function basicCommit(g,index){
   if(g.staff)staffSettle(g,m);
   else if(g.club)settleClub(g,m);
   g.screen='result';
+  if(g.career)seasonClose(g,m);
 }
 function advance(g){
   if(!isSeries(g)||g.screen!=='result'||g.done.length>=fixtures(g).length-1)throw Error('没有下一场');
@@ -250,6 +255,7 @@ function advance(g){
 }
 function games(g){return g.screen==='result'?[...g.done,g.current]:g.done}
 function table(g){
+  if(g.career)return summerSummary(g);
   const list=games(g).filter(m=>SEASON[m.id].comp==='英超');
   let earned=0,base=0,gd=g.mode==='seven'?-5:-13;
   for(const m of list){
@@ -260,14 +266,15 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.career?{complete:g.screen==='result'&&g.current.id==='P38'}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
     !Object.hasOwn(MODES,a.mode)||!Object.hasOwn(ROLES,a.role)||
-    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
+    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='summer'?100:a.mode==='seven'?17:8)||
     (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
+  if(a.mode==='summer')return restoreCareer(a);
   if(a.moves!==undefined)return restoreStaff(a);
   const enhanced=a.orders!==undefined||a.news!==undefined;
   if(enhanced){

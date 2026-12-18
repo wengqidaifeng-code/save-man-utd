@@ -23,12 +23,12 @@ function credits(){
 function cardClub(){return screen==='album'?catalogue:g.club}
 function playerTile(n,slot=-1,large=false,studio=false){
  const [name]=SQUAD[n],p=cardClub().squad[n],special=HIGHLIGHTS[n];
- const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${foilCard(n,slot,large,studio)}</span>`;
+ const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
  const cls=`pcard ${special?'special':''}`;
  return large?`<div class="${cls} jumbo">${content}</div>`:`<button class="${cls}" data-act="profile:${n}" aria-label="${name}，总评 ${overall(n)}，体能 ${p.energy}，士气 ${p.mood}，状态 ${FORM[p.form+2]}">${content}<span class="cnname">${name}</span><span class="fitness">体 ${p.energy}　士 ${p.mood}</span></button>`;
 }
 function matchPhotos(n){
- const list=[...(PHOTOS[n].gallery||[])];
+ const list=[...(PHOTOS[n]?.gallery||[])];
  if(SPECIAL[n])list.push(PHOTOS[SPECIAL[n]]);
  if(n===9)list.push(PHOTOS[236]);
  return list;
@@ -44,7 +44,7 @@ function gallery(n,i=0){
 function profile(n,studio=false){
  const club=cardClub(),p=club.squad[n],h=HIGHLIGHTS[n],slot=screen==='camp'?draft.slice(2,13).indexOf(n):-1;
  const options=slot<0||g.role!=='coach'?[]:(g.staff?eligible(g,slot):POOL[slot]).filter(x=>!draft.slice(2,13).includes(x));
- const hint=n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
+ const hint=screen!=='album'&&g?.career?(ruledOut(g,n)||(p.risk?'复出观察期，建议控制在 60 分钟内。':p.energy<65?'体能吃紧，建议轮休。':'可出场。')):n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
  modal(`${SQUAD[n][0]} · ${SQUAD[n][1]}`,`${playerTile(n,-1,true,studio)}
  <div class="lookswitch">${SPECIAL[n]||n===7?`<button class="viewgallery" data-act="face:${n}:${studio?0:1}">${studio?'切回高光卡':'官方定妆照'}</button>`:''}${matchPhotos(n).length?`<button class="viewgallery" data-act="photo:${n}:0">球场影集 · ${matchPhotos(n).length} 张 ${icon('go',16)}</button>`:''}</div>
  <div class="skillset">${(SQUAD[n][1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${SQUAD[n][i+2]}</b></span>`).join('')}</div>
@@ -113,7 +113,7 @@ function clubCommand(cmd,val,idx){
   case 'bus':modal('大巴堵在卡灵顿 · 试玩',matchBulletin(true));break;
   case 'tryreply':{
    const [title,msg,m,f,e]=bulletin({current:{id:'P14'},club:catalogue}).options[+val];
-   modal(title,`<p>${msg}</p><p>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(e)}</p><p>试玩不写入存档。四场或七场模式里，这个决定会带进考文垂一战。</p>${button('choose','进入赛程','red full')}${button('bus','再试一次','full')}`);break;
+   modal(title,`<p>${msg}</p><p>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(e)}</p><p>试玩不写入存档。完整赛季、四场或七场模式里，这个决定会带进考文垂一战。</p>${button('choose','进入赛程','red full')}${button('bus','再试一次','full')}`);break;
   }
   case 'reply':commit(g,+val);showGame();break;
   case 'subin':draft[+idx+2]=+val;if(g.staff&&draft[9]!==8)draft[14]&=~16;render(false);notify(SQUAD[+val][0]+' 进入首发');break;

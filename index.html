@@ -490,6 +490,78 @@ body.home .crest{width:36px;height:36px}
  .map-pane .coach-tip{font-size:14px}
  .decision .desk-note{margin:6px 0;font-size:14px}
 }
+
+/* 赛季办公室 */
+.tickets .summer{background:linear-gradient(112deg,#d32436,#8e1020 90%);box-shadow:inset 0 0 0 1px #ff879955,0 6px 25px #20040b45}
+.tickets .summer small{color:#fff3eb}
+.tickets{gap:10px;margin-top:clamp(18px,3vh,42px)}
+.switch.summerline{grid-template-columns:1fr;margin-bottom:6px}
+.clubdesk,.balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 0 8px}
+.clubdesk button,.balance>span{display:flex;align-items:flex-start;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #ffffff1f;border-radius:6px;background:linear-gradient(124deg,#272b31,#1b1d21);font-size:12px;color:#bfc3ca}
+.clubdesk button:first-child{background:linear-gradient(125deg,#731928,#361d25);border-color:#ef68704f}
+.clubdesk button:hover,.dealrow:hover{border-color:var(--gold)}
+.clubdesk b,.balance b{font-size:16px;font-weight:800;color:var(--paper)}
+.clubdesk small,.dealrow em{font-style:normal;color:var(--gold);font-size:12px}
+.delegate,.ranknav{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.delegate{font-size:12px;color:var(--quiet);margin-bottom:10px}
+.delegate button{color:var(--gold);min-height:44px;flex-shrink:0}
+.balance>span{padding:9px 8px}
+.balance b{font-variant-numeric:tabular-nums;color:var(--gold)}
+.dealnav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px 0}
+.dealnav .chip{min-height:44px;padding:5px}
+.dealrow{width:100%;display:grid;align-items:center;grid-template-columns:38px 1fr auto;gap:10px;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.dealrow strong{font:italic 800 20px/40px Arial;text-align:center;background:linear-gradient(140deg,#692233,#382534);border-radius:4px}
+.dealrow b,.dealrow small{display:block;font-size:14px}
+.dealrow small{font-size:12px;color:var(--quiet);line-height:1.6}
+.dealrow:disabled{opacity:.85}
+.dealrow:disabled strong{background:#2c2e35}
+.termgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:19px 0}
+.termgrid label{display:grid;gap:4px;font-size:13px;color:var(--quiet);min-width:0}
+.termgrid input,.termgrid select{min-width:0;width:100%;padding:9px 10px;min-height:44px;background:#101216;color:var(--paper);font-size:16px;border-radius:4px;border:1px solid #ffffff4a}
+.modal-content .negotiation,.injury{border-left:3px solid #ed4054;padding:10px 12px;background:#342229;border-radius:3px;margin:12px 0;color:var(--paper)}
+.injury progress{display:block;accent-color:#8ed2b6;width:100%;height:9px}
+.nowgame,.ranknav b{color:var(--gold)}
+.ranknav{margin-bottom:12px}
+.ranknav .btn{font-size:13px;min-height:44px;padding:5px 10px}
+.league{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;text-align:center;white-space:nowrap}
+.league :is(td,th){padding:5px 1px;line-height:1.45}
+.league th{color:var(--quiet);font-size:12px;font-weight:500}
+.league tr:nth-child(odd){background:#ffffff08}
+.league :is(td,th):nth-child(2){text-align:left;padding-left:4px}
+.league td:last-child{font-weight:bold;color:var(--gold)}
+.league tr.united{background:#a61f31;color:#fff;font-weight:800}
+.league .bottom3 td:first-child{border-left:2px solid #ff5867}
+.leaguepair{display:grid;grid-template-columns:1fr 64px 1fr;text-align:center;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.leaguepair span:first-child{text-align:right}
+.leaguepair span:last-child{text-align:left}
+.leaguepair b{color:var(--gold)}
+.academy{display:flex;position:relative;width:100%;aspect-ratio:300/426;background:linear-gradient(145deg,#5c0c25,#b31130 46%,#320724);border:2px solid #eab174;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 3%;color:#fff6d6;container-type:inline-size}
+.academy:before{content:"";position:absolute;inset:26% 8% 22%;background:#340719;clip-path:polygon(0 22%,34% 0,43% 12%,57% 12%,66% 0,100% 22%,89% 44%,77% 38%,77% 100%,23% 100%,23% 38%,11% 44%)}
+.academy strong{z-index:1;font:italic 900 32cqw Arial}
+.academy b{font:italic 900 18cqw Arial}
+.academy em{font-size:12cqw;font-weight:bold}
+.passcode{max-height:130px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .clubdesk{gap:5px}
+ .clubdesk button{padding:9px 5px;align-items:center;gap:2px}
+ .clubdesk b{font-size:14px;white-space:nowrap}
+ .clubdesk span,.clubdesk small{font-size:11px}
+ .delegate{font-size:11px}
+ dialog:has(.league,.dealrow,.termgrid) .modal-content{padding:5px 12px 18px}
+ .league{font-size:clamp(11px,3.25vw,13px)}
+ .balance b{font-size:15px}
+ .dealrow{gap:7px}
+ .summerline .chip{min-height:44px}
+ .tickets{gap:8px}
+ .tickets .ticket{min-height:64px;padding-block:8px}
+}
+@media(max-width:359px){
+ .clubdesk b{font-size:12px}
+ .clubdesk span{font-size:10px}
+ .league td{padding:5px 0}
+ .league th{font-size:11px}
+ .dealrow b{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -2817,7 +2889,7 @@ var qrcode = function() {
 
 // 比分始终以本队在前存储。原稿的基准数据和模拟局势分开。
 const PACK='ot26-xmas.1', VERSION='0.1.0';
-const SEASON = Object.freeze({
+const SEASON = ({
   P11: {date:'11.22',comp:'英超',home:false,opp:'利物浦',base:[0,4],clock:['15′','67′'],span:[15,67,96],factor:1.28,weak:'control',clue:'两名边锋向内封线，转到弱侧能绕开第一道逼抢。'},
   U05: {date:'11.25',comp:'欧冠',home:false,opp:'葡萄牙体育',base:[2,2],clock:['中场','70′'],span:[45,70,94],factor:1.09,weak:'cover',clue:'对手把两翼拉得很开，只追着球跑会拖垮中场。'},
   P12: {date:'11.28',comp:'英超',home:true,opp:'布伦特福德',base:[0,4],clock:['32′','74′'],span:[32,74,95],factor:1.04,weak:'cover',clue:'第一下争顶不是终点，第二个人正从远端插进来。'},
@@ -2830,9 +2902,9 @@ const SEASON = Object.freeze({
 });
 const RUN=['P13','P14','U06','P15'];
 const NOVEMBER=['P11','U05','P12',...RUN];
-const isSeries=g=>g.mode==='rescue'||g.mode==='seven';
-const fixtures=g=>g.mode==='seven'?NOVEMBER:RUN;
-const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&a.log.length<(a.mode==='seven'?17:8)));
+const isSeries=g=>g.mode==='rescue'||g.mode==='seven'||g.mode==='summer';
+const fixtures=g=>g.career?g.career.calendar:g.mode==='seven'?NOVEMBER:RUN;
+const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&(a.mode==='summer'?!a.complete:a.log.length<(a.mode==='seven'?17:8))));
 const ROLES={coach:'主帅',player:'现役',rookie:'新援'};
 const MODES={
   seven:{name:'七场接管',tag:'11.18 换帅日',intro:'10 轮 8 分，排在第 18。四天后去安菲尔德，接着飞里斯本。圣诞前的五轮英超，你能拿到 6 分吗？',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['决定谁轮休、谁顶上。两场欧冠单独记账，别把联赛的腿跑空。','带队破压，决定什么时候交出球权。队友会记住你在更衣室说过的话。','争取站稳中场。两场欧冠没有报名，从看台找出下场能用的线索。']},
@@ -3680,7 +3752,7 @@ function pressingIssue(g){
  const cautions=prev.cards.length;
  const tired=prev.ratings.filter(r=>r.end<40&&r.mins>=70);
  if(prev.log.some(t=>t.includes('超时，队长')))return ['captain','队长在等一个解释','你答应让 B 费在第 70 分钟前下场，他却继续留在场上。队友们都听见了那句承诺。','公开揽责 · 高层 −3，权威 +4','私下解释 · 队长士气 +7，凝聚 −2'];
- if(cautions>=4||prev.cards.some(c=>c.second))return ['cards','铲球还是卡线？',`上轮出现 ${cautions} 次黄牌判罚。对方分析师已经盯上前场的反抢。`,'收脚卡线 · 少犯规，放出传球空间','保持侵略性 · 争抢更多，吃牌风险增加'];
+ if(cautions>=4||prev.cards.some(c=>c.second||c.straight))return ['cards','铲球还是卡线？',`上轮出现 ${cautions} 次出牌判罚。对方分析师已经盯上前场的反抢。`,'收脚卡线 · 少犯规，放出传球空间','保持侵略性 · 争抢更多，吃牌风险增加'];
  if(back>=2)return ['far','录像停在第二根门柱',`上轮被对手在后点完成 ${back} 次头球。助教按下暂停键，画面里两个人同时冲向前点。`,'边锋回追 · 减少后点威胁，反击减速','中卫外扩 · 保护边路，弧顶留空'];
  if(us.length>=8&&xg-a>=.6)return ['finish','射门练到几点？',`上场 ${us.length} 脚射门、模拟 xG ${xg.toFixed(2)}，只进 ${a} 个。前锋坚持再留半小时。`,'前锋加练 · 终结更稳，体能 −6','放人回家 · 锋线体能 +5'];
  if(tired.length>=2)return ['tired','理疗室排起了队',`上场有 ${tired.length} 人至少踢了 70 分钟，终场体能低于 40。${SQUAD[tired[0].n][0]} 还在冰敷。`,'取消跑圈 · 疲劳球员体能 +6，开局慢热','照常合练 · 维持节奏，疲劳球员士气 −4'];
@@ -3761,7 +3833,7 @@ const TASKS=[
 const WEEKS={P11:0,U05:1,P12:1,P13:2,P14:2,U06:3,P15:3};
 const WEEK_LABELS=['11.16–22','11.23–29','11.30–12.06','12.07–13'];
 const staffSlots=[[1,12,22,45],[2,3,15,41],[4,5,15,26,6],[6,15,5,26,4,23],[23,13,41,3,2],[20,25,17,18,37],[37,18,17,39,7,25],[8,7,10,38,18,39],[9,10,31,7,13,16],[11,19,10,9,7],[19,16,31,9,7]];
-const compOf=id=>id[0]==='U'?'欧冠':'英超';
+const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':'英超';
 const spanOf=m=>SEASON[m.id].span||[60,82,94];
 const flagged=(mask,i)=>!!(mask&(1<<i));
 const selectedTasks=mask=>TASKS.map((t,i)=>i).filter(i=>flagged(mask,i));
@@ -3774,6 +3846,7 @@ function createStaff(g){
  }
 }
 function ruledOut(g,n,id=g.current.id){
+ if(g.career)return careerRestriction(g,n,id);
  const p=g.club.squad[n],comp=compOf(id);
  if(n===30)return '伤停观察';
  if(p.injury)return '伤停 '+p.injury+' 场';
@@ -3782,13 +3855,14 @@ function ruledOut(g,n,id=g.current.id){
  return '';
 }
 function eligible(g,i){
+ if(g.career)return careerPool(g,i);
  return staffSlots[i].filter(n=>!ruledOut(g,n));
 }
 function autoXI(g,carry=true){
  const xi=[],previous=g.club.orders.at(-1)?.slice(2)||POOL.map(slot=>slot[0]);
  function fill(i){
   if(i===11)return true;
-  const value=n=>overall(n)+readiness(g.club.squad[n])*.75+(carry&&previous?.[i]===n?100:0)+(POOL[i].includes(n)?5:0)+(g.role==='player'&&n===8?100:0);
+  const value=n=>overall(n)+readiness(g.club.squad[n])*.75+(carry&&previous?.[i]===n?100:0)+(POOL[i].includes(n)||g.career&&(RECRUITS[n]||n===30)?5:0)+(g.role==='player'&&n===8?100:0);
   for(const n of eligible(g,i).filter(n=>!xi.includes(n)).sort((a,b)=>value(b)-value(a))){
    xi.push(n);if(fill(i+1))return true;xi.pop();
   }
@@ -3798,14 +3872,14 @@ function autoXI(g,carry=true){
  return xi;
 }
 function staffDraft(g){
- const prev=g.done.at(-1),mask=g.staff.weeks[WEEKS[g.current.id]];
+ const prev=g.done.at(-1),mask=g.staff.weeks[g.career?teamWeek(g):WEEKS[g.current.id]];
  return [1,0,...autoXI(g),prev?.scheme??1,mask?0:1,0,0];
 }
 function planError(g,o){
  if(!Array.isArray(o)||o.length!==17||!o.every(Number.isInteger))return '备战安排不完整';
  const [press,drill]=o,xi=o.slice(2,13),[shape,mask,talk]=o.slice(13);
  if(!PRESS[press]||!DRILLS[drill]||!SHAPES[shape]||mask<0||mask>255||talk<0||talk>2||![0,1].includes(o[16]))return '安排不在范围内';
- const spent=g.staff.weeks[WEEKS[g.current.id]];
+ const spent=g.staff.weeks[g.career?teamWeek(g):WEEKS[g.current.id]];
  if(mask&spent||selectedTasks(mask|spent).length>2)return '本周行动点不足或重复安排';
  if(flagged(mask,4)&&(g.role!=='coach'||xi[7]!==8))return '私人谈话需要主帅安排 B 费首发';
  if(new Set(xi).size!==11||!xi.every((n,i)=>eligible(g,i).includes(n)))return '存在重复、伤停或不合资格的球员';
@@ -3815,7 +3889,7 @@ function planError(g,o){
 function weekly(g,o){
  const s=g.staff,ps=g.club.squad,xi=o.slice(2,13),[shape,mask,talk]=o.slice(13),log=[];
  const initial=[s.board,s.unity,s.authority,g.club.fans],issue=handleIssue(g,o,log);
- s.weeks[WEEKS[g.current.id]]|=mask;
+ s.weeks[g.career?teamWeek(g):WEEKS[g.current.id]]|=mask;
  const targets=key=>xi.slice().sort((a,b)=>ps[a][key]-ps[b][key]);
  const names=ns=>ns.map(n=>SQUAD[n][0]).join('、');
  if(flagged(mask,0)){
@@ -3848,6 +3922,7 @@ function startStaffMatch(g,m){
  const {shape,mask,talk,log,initial,issue}=g.staff.pending;
  const [a,b,end]=spanOf(m);
  Object.assign(m,{scheme:shape,mask,talk,log,minute:0,off:{},cards:[],breaks:[],plans:[],usedAt:[],effects:[],dangers:[0,0],initial,issue});
+ if(g.career)m.available=registered(g).filter(n=>!ruledOut(g,n));
  m.ticks=[...new Set([a,b,end,...(g.role==='coach'?[45,b<70?60:70]:[])])].sort((x,y)=>x-y);
  m.plans.push([0,shape,m.press]);
  stepClock(g,m);
@@ -3941,8 +4016,13 @@ function book(g,m,minute,slot){
  if(roll(m.seed,slot,64)>.04+m.press*.022+(m.issue==='cards0'?-.024:m.issue==='cards1'?.018:0)+(m.scheme===1 ? .014 : 0))return;
  const i=[1,2,3,4,5,5,6,7,8,10][Math.floor(roll(m.seed,slot,65)*10)],n=xi[i];
  if(!n||minute>=90)return;
+ if(g.career&&roll(m.seed,slot,68)<.015){
+  const straight=roll(m.seed,slot,69)<.55?'破坏明显进球机会':'严重犯规';
+  m.off[i]=minute;m.cards.push({n,minute,second:false,straight});
+  m.log.push(`${minute}′ ${SQUAD[n][0]} ${straight}，直接红牌，少一人应战。`);return;
+ }
  const second=m.cards.some(c=>c.n===n);
- if(second&&roll(m.seed,slot,66)>.26)return;
+ if(second&&roll(m.seed,slot,66)>(g.career ? .19 : .26))return;
  if(second)m.off[i]=minute;
  m.cards.push({n,minute,second});
  m.log.push(`${minute}′ ${SQUAD[n][0]}${second?'两黄变红，少一人作战':'吃到黄牌'}`);
@@ -3955,18 +4035,22 @@ function planMatchup(m,scheme,t){
 }
 function staffPower(g,m,minute,slot){
  book(g,m,minute,slot);
+ if(g.career&&!m.rivalOff&&minute<90&&roll(m.seed,slot,70)<.00165){
+  m.rivalOff=minute;
+  m.log.push(`${minute}′ ${SEASON[m.id].opp}后卫拉倒单刀球员，直接红牌。`);
+ }
  const xi=lineupAt(m,minute),s=g.staff,ps=g.club.squad;
  const power=xi.map((n,i)=>{
   if(!n)return -45;
   const fatigue=Math.max(0,55-liveEnergy(g,m,n,minute));
-  return readiness(ps[n])-fatigue*.85-(POOL[i].includes(n)?0:3)-(m.cards.some(c=>c.n===n)?4:0);
+  return readiness(ps[n])-fatigue*.85-(POOL[i].includes(n)||g.career&&(RECRUITS[n]||n===30)?0:3)-(m.cards.some(c=>c.n===n)?4:0);
  });
  const attack=mean(xi.slice(5).map((n,j)=>n?(SQUAD[n][2]*.24+SQUAD[n][4]*.41+SQUAD[n][5]*.35-80+power[j+5])*.0034:-.28));
  const defence=mean(xi.slice(1,6).map((n,j)=>n?(SQUAD[n][2]*.17+SQUAD[n][6]*.55+SQUAD[n][7]*.28-80+power[j+1])*.0035:-.32));
  const shape=SHAPES[m.scheme],pair=shape.slice(6).map(i=>xi[i]),bond=s.links[pairKey(...pair)]||0;
- const know=(s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065;
+ const know=((s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065)*(g.career ? .32 : 1);
  const fit=planMatchup(m,m.scheme,minute);
- const crowd=SEASON[m.id].home?(g.club.fans-50)*.00075:0;
+ const crowd=SEASON[m.id].home?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
  const press=m.press-1,short=xi.filter(n=>!n).length;
  const [a,b]=scoreOf(m);
  const rival=minute>=60?Math.sign(a-b):0;
@@ -3974,6 +4058,12 @@ function staffPower(g,m,minute,slot){
  const demand=m.talk===2?(minute<=25?.033:minute>70?-.025:0):0;
  const up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
  const risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
+ // 长赛季对手会针对连续使用的阵型，场上优势也有上限。
+ if(g.career){
+  const repeats=g.done.slice(-4).filter(v=>v.scheme===m.scheme).length;
+  const studied=Math.max(0,repeats-1)*.009-(m.rivalOff ? .068 : 0);
+  return {xi,power,up:bound(up,-.18,.095)-studied-.044,risk:bound(risk,-.088,.21)+studied+.058};
+ }
  return {xi,power,up,risk};
  function disruption(missing){return -missing*.03+rival*.018}
 }
@@ -3994,9 +4084,1203 @@ function shapeChance(m,team,side,z,t){
  return side&&m.issue==='far0'?-.085:side&&m.issue==='far1'?-.055:0;
 }
 
+// 前十五轮取自策划书的 standings-sandbox，之后使用英超公布的对阵（资料截点 2026-12-18）。
+const LEAGUE_NAMES={"ARS":"阿森纳","MCI":"曼城","BHA":"布莱顿","LIV":"利物浦","BRE":"布伦特福德","HUL":"赫尔城","LEE":"利兹联","CHE":"切尔西","AVL":"阿斯顿维拉","NEW":"纽卡斯尔联","BOU":"伯恩茅斯","TOT":"热刺","EVE":"埃弗顿","NFO":"诺丁汉森林","COV":"考文垂","FUL":"富勒姆","SUN":"桑德兰","IPS":"伊普斯维奇","MUN":"曼联","CRY":"水晶宫"};
+const LEAGUE_GAMES=[
+[1,"08.21","ARS","COV",3,0],
+[1,"08.22","HUL","MUN",2,0],
+[1,"08.22","EVE","CRY",2,0],
+[1,"08.22","NFO","LEE",0,1],
+[1,"08.22","IPS","SUN",2,1],
+[1,"08.22","BRE","TOT",3,0],
+[1,"08.23","MCI","BOU",2,1],
+[1,"08.23","BHA","AVL",4,0],
+[1,"08.23","NEW","LIV",2,2],
+[1,"08.24","FUL","CHE",2,3],
+[2,"08.28","CRY","MCI",1,4],
+[2,"08.29","LIV","NFO",2,2],
+[2,"08.29","BOU","EVE",1,1],
+[2,"08.29","COV","HUL",0,1],
+[2,"08.29","TOT","NEW",0,2],
+[2,"08.30","LEE","BRE",1,1],
+[2,"08.30","CHE","BHA",4,3],
+[2,"08.30","SUN","FUL",1,0],
+[2,"08.30","MUN","IPS",5,2],
+[2,"08.31","AVL","ARS",0,1],
+[3,"09.04","IPS","LIV",0,2],
+[3,"09.05","NEW","BOU",2,2],
+[3,"09.05","NFO","TOT",0,0],
+[3,"09.05","BHA","LEE",1,1],
+[3,"09.05","BRE","SUN",1,1],
+[3,"09.05","FUL","CRY",2,3],
+[3,"09.05","MCI","COV",1,0],
+[3,"09.05","HUL","AVL",0,0],
+[3,"09.06","EVE","MUN",2,2],
+[3,"09.06","ARS","CHE",2,1],
+[4,"09.12","CHE","HUL",2,2],
+[4,"09.12","CRY","IPS",2,3],
+[4,"09.12","AVL","NFO",1,2],
+[4,"09.12","BOU","BRE",2,2],
+[4,"09.12","LIV","FUL",0,0],
+[4,"09.12","TOT","EVE",0,0],
+[4,"09.12","SUN","ARS",0,2],
+[4,"09.13","COV","BHA",0,5],
+[4,"09.13","MUN","MCI",0,1],
+[4,"09.14","LEE","NEW",4,1],
+[5,"09.18","BRE","CHE",3,0],
+[5,"09.19","TOT","AVL",2,3],
+[5,"09.19","BHA","ARS",3,0],
+[5,"09.19","EVE","IPS",1,0],
+[5,"09.19","NEW","HUL",2,1],
+[5,"09.19","NFO","COV",0,1],
+[5,"09.20","MCI","SUN",5,3],
+[5,"09.20","LEE","CRY",0,0],
+[5,"09.20","BOU","LIV",0,1],
+[5,"09.20","FUL","MUN",1,1],
+[6,"10.10","ARS","LEE",2,1],
+[6,"10.10","AVL","BRE",2,2],
+[6,"10.10","CHE","BOU",5,1],
+[6,"10.10","IPS","FUL",2,1],
+[6,"10.10","SUN","BHA",0,2],
+[6,"10.10","MUN","TOT",1,1],
+[6,"10.11","HUL","EVE",2,2],
+[6,"10.11","CRY","NFO",3,1],
+[6,"10.11","LIV","MCI",0,3],
+[6,"10.12","COV","NEW",4,1],
+[7,"10.17","EVE","CHE",0,2],
+[7,"10.17","MCI","IPS",3,2],
+[7,"10.17","BRE","LIV",1,2],
+[7,"10.17","FUL","HUL",1,0],
+[7,"10.17","NEW","AVL",0,1],
+[7,"10.18","LEE","MUN",1,1],
+[7,"10.18","BHA","CRY",5,0],
+[7,"10.18","BOU","SUN",2,0],
+[7,"10.18","NFO","ARS",0,1],
+[7,"10.19","TOT","COV",3,1],
+[8,"10.23","IPS","NFO",1,1],
+[8,"10.24","AVL","MCI",2,1],
+[8,"10.24","ARS","EVE",2,0],
+[8,"10.24","COV","FUL",0,1],
+[8,"10.24","CHE","TOT",0,2],
+[8,"10.25","HUL","BRE",1,1],
+[8,"10.25","MUN","BOU",0,3],
+[8,"10.25","CRY","NEW",0,2],
+[8,"10.25","LIV","BHA",2,0],
+[8,"10.25","SUN","LEE",0,0],
+[9,"10.31","CHE","MUN",2,0],
+[9,"10.31","HUL","IPS",2,2],
+[9,"10.31","MCI","BHA",0,1],
+[9,"10.31","BOU","LEE",2,0],
+[9,"10.31","COV","SUN",3,1],
+[9,"10.31","BRE","NFO",2,0],
+[9,"10.31","TOT","CRY",2,0],
+[9,"10.31","AVL","FUL",1,1],
+[9,"11.01","LIV","ARS",0,1],
+[9,"11.02","NEW","EVE",0,1],
+[10,"11.06","EVE","COV",3,1],
+[10,"11.07","LEE","TOT",1,0],
+[10,"11.07","FUL","NEW",1,1],
+[10,"11.07","ARS","HUL",1,0],
+[10,"11.07","NFO","MCI",3,1],
+[10,"11.08","SUN","CHE",1,0],
+[10,"11.08","IPS","BOU",1,2],
+[10,"11.08","CRY","LIV",1,3],
+[10,"11.08","BHA","BRE",2,0],
+[10,"11.08","MUN","AVL",4,4],
+[11,"11.21","MCI","FUL",1,1],
+[11,"11.21","TOT","IPS",2,0],
+[11,"11.21","BOU","NFO",2,0],
+[11,"11.21","AVL","SUN",0,0],
+[11,"11.21","CHE","LEE",1,4],
+[11,"11.21","COV","CRY",3,2],
+[11,"11.21","NEW","ARS",2,2],
+[11,"11.22","HUL","BHA",2,0],
+[11,"11.22","LIV","MUN",4,0],
+[11,"11.23","BRE","EVE",4,0],
+[12,"11.27","NFO","CHE",3,2],
+[12,"11.28","LEE","COV",3,0],
+[12,"11.28","MUN","BRE",0,4],
+[12,"11.28","IPS","AVL",2,2],
+[12,"11.29","EVE","LIV",1,1],
+[12,"11.29","SUN","TOT",0,2],
+[12,"11.29","BHA","NEW",0,1],
+[12,"11.29","FUL","BOU",1,2],
+[12,"11.29","CRY","HUL",2,3],
+[12,"11.29","ARS","MCI",2,2],
+[13,"12.01","COV","IPS",2,0],
+[13,"12.02","LIV","SUN",2,1],
+[13,"12.02","HUL","NFO",1,1],
+[13,"12.02","CHE","CRY",2,1],
+[13,"12.02","MCI","LEE",2,0],
+[13,"12.02","NEW","MUN",2,1],
+[13,"12.02","BRE","ARS",1,1],
+[13,"12.02","AVL","EVE",2,1],
+[13,"12.02","BOU","BHA",0,0],
+[13,"12.03","TOT","FUL",1,1],
+[14,"12.05","CHE","LIV",3,0],
+[14,"12.05","AVL","CRY",3,3],
+[14,"12.05","LEE","IPS",2,1],
+[14,"12.05","BOU","HUL",0,2],
+[14,"12.05","MUN","COV",3,1],
+[14,"12.05","NFO","BHA",0,0],
+[14,"12.05","BRE","MCI",1,1],
+[14,"12.06","EVE","FUL",2,2],
+[14,"12.06","NEW","SUN",0,1],
+[14,"12.06","TOT","ARS",1,1],
+[15,"12.12","IPS","NEW",0,3],
+[15,"12.12","LIV","LEE",0,0],
+[15,"12.12","FUL","BRE",0,2],
+[15,"12.12","MCI","CHE",3,3],
+[15,"12.13","SUN","NFO",2,2],
+[15,"12.13","BHA","EVE",2,1],
+[15,"12.13","ARS","BOU",4,1],
+[15,"12.13","COV","AVL",0,6],
+[15,"12.13","CRY","MUN",2,1],
+[15,"12.14","HUL","TOT",2,0],
+[16,"12.19","BRE","NEW"],
+[16,"12.19","BOU","COV"],
+[16,"12.19","LEE","FUL"],
+[16,"12.19","MCI","HUL"],
+[16,"12.19","NFO","EVE"],
+[16,"12.19","LIV","TOT"],
+[16,"12.20","BHA","IPS"],
+[16,"12.20","SUN","CRY"],
+[16,"12.20","ARS","MUN"],
+[16,"12.21","CHE","AVL"],
+[17,"12.26","AVL","LEE"],
+[17,"12.26","EVE","SUN"],
+[17,"12.26","FUL","BHA"],
+[17,"12.26","IPS","BRE"],
+[17,"12.26","TOT","BOU"],
+[17,"12.26","HUL","LIV"],
+[17,"12.26","NEW","MCI"],
+[17,"12.27","COV","CHE"],
+[17,"12.27","MUN","NFO"],
+[17,"12.27","CRY","ARS"],
+[18,"12.29","HUL","LEE"],
+[18,"12.29","TOT","BHA"],
+[18,"12.29","EVE","MCI"],
+[18,"12.30","COV","BRE"],
+[18,"12.30","CRY","BOU"],
+[18,"12.30","FUL","ARS"],
+[18,"12.30","MUN","SUN"],
+[18,"12.30","NEW","NFO"],
+[18,"12.30","AVL","LIV"],
+[18,"12.30","IPS","CHE"],
+[19,"01.01","LEE","EVE"],
+[19,"01.02","BHA","MUN"],
+[19,"01.02","ARS","IPS"],
+[19,"01.02","BRE","CRY"],
+[19,"01.02","LIV","COV"],
+[19,"01.02","NFO","FUL"],
+[19,"01.02","SUN","HUL"],
+[19,"01.02","BOU","AVL"],
+[19,"01.03","CHE","NEW"],
+[19,"01.03","MCI","TOT"],
+[20,"01.05","ARS","BRE"],
+[20,"01.05","BHA","BOU"],
+[20,"01.05","EVE","AVL"],
+[20,"01.05","NFO","HUL"],
+[20,"01.05","SUN","LIV"],
+[20,"01.06","CRY","CHE"],
+[20,"01.06","FUL","TOT"],
+[20,"01.06","IPS","COV"],
+[20,"01.06","LEE","MCI"],
+[20,"01.07","MUN","NEW"],
+[21,"01.16","COV","EVE"],
+[21,"01.16","CHE","SUN"],
+[21,"01.16","HUL","ARS"],
+[21,"01.16","LIV","CRY"],
+[21,"01.16","MCI","NFO"],
+[21,"01.16","NEW","FUL"],
+[21,"01.16","AVL","MUN"],
+[21,"01.17","BOU","IPS"],
+[21,"01.17","TOT","LEE"],
+[21,"01.18","BRE","BHA"],
+[22,"01.23","FUL","AVL"],
+[22,"01.23","IPS","HUL"],
+[22,"01.23","ARS","NEW"],
+[22,"01.23","BHA","MCI"],
+[22,"01.24","CRY","TOT"],
+[22,"01.24","EVE","BRE"],
+[22,"01.24","NFO","BOU"],
+[22,"01.24","SUN","COV"],
+[22,"01.24","MUN","LIV"],
+[22,"01.25","LEE","CHE"],
+[23,"01.30","LIV","EVE"],
+[23,"01.30","AVL","IPS"],
+[23,"01.30","NEW","BHA"],
+[23,"01.30","CHE","NFO"],
+[23,"01.31","BOU","FUL"],
+[23,"01.31","COV","LEE"],
+[23,"01.31","HUL","CRY"],
+[23,"01.31","TOT","SUN"],
+[23,"01.31","MCI","ARS"],
+[23,"02.01","BRE","MUN"],
+[24,"02.06","ARS","LIV"],
+[24,"02.06","BHA","HUL"],
+[24,"02.06","CRY","COV"],
+[24,"02.06","EVE","NEW"],
+[24,"02.06","FUL","MCI"],
+[24,"02.06","IPS","TOT"],
+[24,"02.06","LEE","BOU"],
+[24,"02.06","MUN","CHE"],
+[24,"02.06","NFO","BRE"],
+[24,"02.06","SUN","AVL"],
+[25,"02.10","AVL","BOU"],
+[25,"02.10","COV","LIV"],
+[25,"02.10","CRY","BRE"],
+[25,"02.10","EVE","LEE"],
+[25,"02.10","FUL","NFO"],
+[25,"02.10","HUL","SUN"],
+[25,"02.10","IPS","ARS"],
+[25,"02.10","MUN","BHA"],
+[25,"02.10","NEW","CHE"],
+[25,"02.10","TOT","MCI"],
+[26,"02.20","BOU","CRY"],
+[26,"02.20","ARS","FUL"],
+[26,"02.20","BRE","COV"],
+[26,"02.20","BHA","TOT"],
+[26,"02.20","CHE","IPS"],
+[26,"02.20","LEE","AVL"],
+[26,"02.20","LIV","HUL"],
+[26,"02.20","MCI","NEW"],
+[26,"02.20","NFO","MUN"],
+[26,"02.20","SUN","EVE"],
+[27,"02.27","AVL","CHE"],
+[27,"02.27","COV","BOU"],
+[27,"02.27","CRY","SUN"],
+[27,"02.27","EVE","NFO"],
+[27,"02.27","FUL","LEE"],
+[27,"02.27","HUL","MCI"],
+[27,"02.27","IPS","BHA"],
+[27,"02.27","MUN","ARS"],
+[27,"02.27","NEW","BRE"],
+[27,"02.27","TOT","LIV"],
+[28,"03.03","BOU","TOT"],
+[28,"03.03","ARS","CRY"],
+[28,"03.03","BRE","IPS"],
+[28,"03.03","BHA","FUL"],
+[28,"03.03","CHE","COV"],
+[28,"03.03","LEE","HUL"],
+[28,"03.03","LIV","AVL"],
+[28,"03.03","MCI","EVE"],
+[28,"03.03","NFO","NEW"],
+[28,"03.03","SUN","MUN"],
+[29,"03.13","BOU","NEW"],
+[29,"03.13","AVL","HUL"],
+[29,"03.13","CHE","ARS"],
+[29,"03.13","COV","MCI"],
+[29,"03.13","CRY","FUL"],
+[29,"03.13","LEE","BHA"],
+[29,"03.13","LIV","IPS"],
+[29,"03.13","MUN","EVE"],
+[29,"03.13","SUN","BRE"],
+[29,"03.13","TOT","NFO"],
+[30,"03.20","ARS","SUN"],
+[30,"03.20","BRE","BOU"],
+[30,"03.20","BHA","COV"],
+[30,"03.20","EVE","TOT"],
+[30,"03.20","FUL","LIV"],
+[30,"03.20","HUL","CHE"],
+[30,"03.20","IPS","CRY"],
+[30,"03.20","MCI","MUN"],
+[30,"03.20","NEW","LEE"],
+[30,"03.20","NFO","AVL"],
+[31,"04.10","BOU","MCI"],
+[31,"04.10","AVL","BHA"],
+[31,"04.10","CHE","FUL"],
+[31,"04.10","COV","ARS"],
+[31,"04.10","CRY","EVE"],
+[31,"04.10","LEE","NFO"],
+[31,"04.10","LIV","NEW"],
+[31,"04.10","MUN","HUL"],
+[31,"04.10","SUN","IPS"],
+[31,"04.10","TOT","BRE"],
+[32,"04.17","ARS","AVL"],
+[32,"04.17","BRE","LEE"],
+[32,"04.17","BHA","CHE"],
+[32,"04.17","EVE","BOU"],
+[32,"04.17","FUL","SUN"],
+[32,"04.17","HUL","COV"],
+[32,"04.17","IPS","MUN"],
+[32,"04.17","MCI","CRY"],
+[32,"04.17","NEW","TOT"],
+[32,"04.17","NFO","LIV"],
+[33,"04.24","BOU","ARS"],
+[33,"04.24","AVL","COV"],
+[33,"04.24","BRE","FUL"],
+[33,"04.24","CHE","MCI"],
+[33,"04.24","EVE","BHA"],
+[33,"04.24","LEE","LIV"],
+[33,"04.24","MUN","CRY"],
+[33,"04.24","NEW","IPS"],
+[33,"04.24","NFO","SUN"],
+[33,"04.24","TOT","HUL"],
+[34,"05.01","ARS","TOT"],
+[34,"05.01","BHA","NFO"],
+[34,"05.01","COV","MUN"],
+[34,"05.01","CRY","AVL"],
+[34,"05.01","FUL","EVE"],
+[34,"05.01","HUL","BOU"],
+[34,"05.01","IPS","LEE"],
+[34,"05.01","LIV","CHE"],
+[34,"05.01","MCI","BRE"],
+[34,"05.01","SUN","NEW"],
+[35,"05.08","BOU","MUN"],
+[35,"05.08","BRE","AVL"],
+[35,"05.08","BHA","SUN"],
+[35,"05.08","EVE","HUL"],
+[35,"05.08","FUL","IPS"],
+[35,"05.08","LEE","ARS"],
+[35,"05.08","MCI","LIV"],
+[35,"05.08","NEW","COV"],
+[35,"05.08","NFO","CRY"],
+[35,"05.08","TOT","CHE"],
+[36,"05.15","ARS","NFO"],
+[36,"05.15","AVL","NEW"],
+[36,"05.15","CHE","EVE"],
+[36,"05.15","COV","TOT"],
+[36,"05.15","CRY","BHA"],
+[36,"05.15","HUL","FUL"],
+[36,"05.15","IPS","MCI"],
+[36,"05.15","LIV","BRE"],
+[36,"05.15","MUN","LEE"],
+[36,"05.15","SUN","BOU"],
+[37,"05.23","BOU","CHE"],
+[37,"05.23","BRE","HUL"],
+[37,"05.23","BHA","LIV"],
+[37,"05.23","EVE","ARS"],
+[37,"05.23","FUL","COV"],
+[37,"05.23","LEE","SUN"],
+[37,"05.23","MCI","AVL"],
+[37,"05.23","NEW","CRY"],
+[37,"05.23","NFO","IPS"],
+[37,"05.23","TOT","MUN"],
+[38,"05.30","ARS","BHA"],
+[38,"05.30","AVL","TOT"],
+[38,"05.30","CHE","BRE"],
+[38,"05.30","COV","NFO"],
+[38,"05.30","CRY","LEE"],
+[38,"05.30","HUL","NEW"],
+[38,"05.30","IPS","EVE"],
+[38,"05.30","LIV","BOU"],
+[38,"05.30","MUN","FUL"],
+[38,"05.30","SUN","MCI"]
+];
+const EPISODES={
+ "P01": [
+  "升班马先抢了落点",
+  [
+   "收一侧边卫帮后腰，少一路套上",
+   "让中锋回撤接球，禁区先空出来"
+  ],
+  [
+   "顶到对方中锋身前，身后交给搭档",
+   "让他背身拿球，先封回做线路"
+  ],
+  [
+   "第一次碰头就认领盯人任务，失位会被记名",
+   "先跟老队员跑一轮，失去一次表现机会"
+  ]
+ ],
+ "P02": [
+  "谁拿走比赛用球",
+  [
+   "保留主攻手追第三球，负荷累积",
+   "提前轮换，把下一次主罚权留给替补"
+  ],
+  [
+   "把最后一脚交给空位队友，放掉个人纪录",
+   "继续攻击门前空隙，中场少一个接应"
+  ],
+  [
+   "替补登场先做墙，争取固定搭档",
+   "主动争取下一次定位球，接受一次主罚考核"
+  ]
+ ],
+ "P03": [
+  "客场最后一口气",
+  [
+   "两翼轮流压上，放慢追分节奏",
+   "双翼压满禁区，回防只留两线"
+  ],
+  [
+   "抱稳球等全队推上，反击窗口消失",
+   "快速手抛到边路，边卫背身接球"
+  ],
+  [
+   "申请追加折返训练，熟悉客场转换",
+   "跟随恢复组，体能保留到周中"
+  ]
+ ],
+ "U01": [
+  "四天，两套首发",
+  [
+   "保留中轴只换两翼，主力消耗大",
+   "轮换中轴，牺牲前半小时配合"
+  ],
+  [
+   "提前转边找弱侧，承担长传失误",
+   "贴近新人做短传，禁区前沿少一人"
+  ],
+  [
+   "争取本场首发，接受德比替补安排",
+   "要求两场各踢一段，出场承诺更难兑现"
+  ]
+ ],
+ "P04": [
+  "德比的第一道门",
+  [
+   "锁住中路放边后卫，对手可带过半场",
+   "边锋跟人压到门将，远端留空"
+  ],
+  [
+   "弧线逼抢遮住后腰，门将可回传",
+   "直扑持球人，赌对方停球失误"
+  ],
+  [
+   "主动研究对方出球脚，少一次个人专项",
+   "申请充当最后半小时的反击点，首发机会下降"
+  ]
+ ],
+ "C03": [
+  "两球优势只剩一球",
+  [
+   "中场加一人抢二点，撤下一个接应点",
+   "保留前场速度，限定一侧边卫前插"
+  ],
+  [
+   "跟住套边到底线，下次反击起步更深",
+   "交给边卫后提前跑空当，身后可能二打一"
+  ],
+  [
+   "争取下半场继续踢，绑定一次回防任务",
+   "主动接受半场调整，换一次下一战轮换承诺"
+  ]
+ ],
+ "P05": [
+  "河边的回传球",
+  [
+   "让边后卫内收接球，边路宽度变小",
+   "直接找前锋身后，可能很快交还球权"
+  ],
+  [
+   "等第一名前锋上抢再塞肋部，容错很低",
+   "起高球找边线，队友争第二点"
+  ],
+  [
+   "自荐担任接应人，首次失误影响信任",
+   "先做录像笔记，等下次同类训练验证"
+  ]
+ ],
+ "P06": [
+  "回到同一张战术板",
+  [
+   "只恢复一个熟悉套路，变化较少",
+   "加练新站位，压缩恢复时间"
+  ],
+  [
+   "提示搭档一前一后，自己留守",
+   "轮流前插，要求边后卫及时内收"
+  ],
+  [
+   "把本周个人课换成合练，少涨专项",
+   "延续个人训练，等教练来安排搭档"
+  ]
+ ],
+ "U02": [
+  "客场的第二脚",
+  [
+   "留两人争二点，后排少一层保护",
+   "只留一人前压，宁愿重组也防直塞"
+  ],
+  [
+   "弧顶不停球抽射，容易撞上封堵",
+   "假射分到底线，让队友寻找倒三角"
+  ],
+  [
+   "请求练习弧顶接球，失去一次恢复",
+   "报名研究反击第一传，自己的触球减少"
+  ]
+ ],
+ "P07": [
+  "白色看台下的黄牌",
+  [
+   "让近侧后腰保护，远侧肋部露空",
+   "趁死球换人，花掉一次窗口"
+  ],
+  [
+   "站住内线放对手传中，交给中卫",
+   "提前截传球，慢一步就得收脚"
+  ],
+  [
+   "争取临时客串，熟练度低但有分钟",
+   "推荐更适配的队友，少一次露脸"
+  ]
+ ],
+ "U03": [
+  "压上去的人回不来",
+  [
+   "退到中圈，放弃威胁对手门将",
+   "只在对手回传时压上，错过侧向触发"
+  ],
+  [
+   "迎上去拖住接球队员，搭档要补身后",
+   "后退保护禁区，让出起脚空间"
+  ],
+  [
+   "把剪好的反例私发搭档，影响范围小",
+   "在战术会上提问，承担领练责任"
+  ]
+ ],
+ "P08": [
+  "看台开始数回传",
+  [
+   "把边锋钉在边线，禁区里少一人",
+   "让十号位回撤，最后一传离球门更远"
+  ],
+  [
+   "背身护球等外线套上，可能被夹击",
+   "一脚回敲后斜插，接球队友被迫冒险"
+  ],
+  [
+   "主动接下弱侧无球任务，个人触球减少",
+   "请求去常用侧单挑，队友需换边"
+  ]
+ ],
+ "C04": [
+  "又一场曼市德比",
+  [
+   "轮换锋线保中轴，牺牲前场压迫",
+   "启用年轻中轴，主力留给联赛"
+  ],
+  [
+   "只在边线夹抢，容许对手横传",
+   "贴身跟随对手后腰，带走自己的保护位置"
+  ],
+  [
+   "接下点球候选席位，训练时间被占",
+   "保留恢复课，放弃靠点球出头的机会"
+  ]
+ ],
+ "P09": [
+  "两名边卫只能走一个",
+  [
+   "让远侧边卫内收保护，放弃后点",
+   "批准后点包抄，让后腰回到中卫之间"
+  ],
+  [
+   "盯住对方起速的边锋，错过空门方向",
+   "冲后点，若球被截就得长距离回追"
+  ],
+  [
+   "请助教把回追剪进复盘，接受位置检查",
+   "把镜头留给助攻，执行任务不易被看见"
+  ]
+ ],
+ "U04": [
+  "追分时谁还留在外面",
+  [
+   "把中卫送到后点，留一名后腰兜底",
+   "换下疲惫边锋，改走地面小配合"
+  ],
+  [
+   "迎前点把球蹭向身后，自己放弃射门",
+   "留在点球点等回传，可能被夹住"
+  ],
+  [
+   "争取承担禁区外保护，队友更信任你",
+   "加练门前抢点，承担跑位冲突风险"
+  ]
+ ],
+ "P10": [
+  "补时牌还亮着",
+  [
+   "中卫常驻禁区，接受身后单防",
+   "压住第二落点，保留两名回追球员"
+  ],
+  [
+   "接球转身打门，防守者已经贴近",
+   "回做后转身冲刺，赌下一脚传得回来"
+  ],
+  [
+   "承诺作为后备冲击手，未来出场更晚",
+   "申请转为首发竞争，交出轮换保障"
+  ]
+ ],
+ "P11": [
+  "安菲尔德的第一刻钟",
+  [
+   "跳过前两线找边路，降低控球",
+   "引到门将脚下再转弱侧，失误代价高"
+  ],
+  [
+   "提前站高缩短回收距离，防吊射困难",
+   "守在小禁区，交给中卫争落点"
+  ],
+  [
+   "向教练索要一个简单职责，表现上限降低",
+   "主动承担出球枢纽，失误会被单列"
+  ]
+ ],
+ "U05": [
+  "里斯本没有休息日",
+  [
+   "半场完成成组轮换，减少下半场调整余地",
+   "保留主力打到六十分，带疲劳回国"
+  ],
+  [
+   "前二十分钟减少压迫，放对方组织",
+   "针对回传突然上抢，提前消耗冲刺"
+  ],
+  [
+   "申请欧战首发并承诺服从换下",
+   "为周末让出位置，失去一次欧洲舞台"
+  ]
+ ],
+ "P12": [
+  "第二根门柱",
+  [
+   "边锋回撤盯第二人，反击没人接",
+   "中卫横移顶走高点，中路交给后腰"
+  ],
+  [
+   "贴紧高点限制起跳，视野变窄",
+   "守在落点区，容许对手助跑"
+  ],
+  [
+   "接下最难的盯防，赛后按争顶质量复盘",
+   "负责解围后的接应，减少头球对抗"
+  ]
+ ],
+ "P13": [
+  "谁签那份承诺",
+  [
+   "按原计划给年轻人机会，承受当场波动",
+   "提前私谈延期，下一场必须补足"
+  ],
+  [
+   "私下陪新人过一次对位，牺牲个人准备",
+   "要求公开明确顺位，给教练选择压力"
+  ],
+  [
+   "要求书面化比赛任务，减少临场自由",
+   "愿意临时填补缺口，主位置竞争变慢"
+  ]
+ ],
+ "P14": [
+  "领先以后先做什么",
+  [
+   "保留速度点，撤去一位创造者",
+   "保留控球中轴，反击只能慢慢推"
+  ],
+  [
+   "阻断第一脚向前，背后需要队友保护",
+   "退回中卫身前，容许对手持球推进"
+  ],
+  [
+   "主动交出最后二十分钟，延续下场可用性",
+   "争取踢满拿到首次整场记录，背上负荷"
+  ]
+ ],
+ "U06": [
+  "两本停赛簿",
+  [
+   "保持角色找替补，个人能力下降",
+   "改为双人分担，牺牲一条前插线路"
+  ],
+  [
+   "主动回到底部接球，禁区前缺少最后一传",
+   "留在两线间，由中卫负责推进"
+  ],
+  [
+   "申请替代缺阵者，周末出场优先级降低",
+   "只接受熟悉角色，让出一次首发机会"
+  ]
+ ],
+ "P15": [
+  "第七脚该不该给中卫",
+  [
+   "打后点，留两人防反",
+   "短开引出盯人，耗掉十几秒"
+  ],
+  [
+   "直接送后点找高点，接应人挤在一起",
+   "地滚球找弧顶，可能被第一人断下"
+  ],
+  [
+   "赛前领走二点任务，放弃门前镜头",
+   "约定交叉跑位，牺牲一次稳定拿球"
+  ]
+ ],
+ "C05": [
+  "圣诞前的额外一夜",
+  [
+   "启用完整轮换，首发默契下降",
+   "保留中轴，客战阿森纳前被迫降负荷"
+  ],
+  [
+   "指挥防线前提抢落点，身后空间大",
+   "退回保护门前，让出外围远射"
+  ],
+  [
+   "申请担任点球手，个人训练改成定点练习",
+   "为队友提供守门习惯笔记，自己排位靠后"
+  ]
+ ],
+ "P16": [
+  "伦敦的最后一道题",
+  [
+   "封弧顶放边路，接受较多角球",
+   "高压逼向一侧，承受身后冲刺"
+  ],
+  [
+   "先留住球让队友喘气，失去反击机会",
+   "直塞穿第一道线，失误就地反抢"
+  ],
+  [
+   "接下无球牵制任务，争教练信任",
+   "向教练申请最后一攻的自由权，承担球权损失"
+  ]
+ ]
+};
+
+// 以周次锁定快照，排名只看已结束的整轮，不把未来的比分带入当前存档。
+const POWER={ARS:93,MCI:91,LIV:88,CHE:86,AVL:84,NEW:82,BHA:80,TOT:80,BRE:78,EVE:77,BOU:78,FUL:76,NFO:76,CRY:75,LEE:74,SUN:74,HUL:71,COV:70,IPS:71,MUN:80};
+const leagueId=r=>r===10?'A10':'P'+String(r).padStart(2,'0');
+const roundOf=id=>id==='A10'?10:id[0]==='P'?Number(id.slice(1)):0;
+const dayNumber=date=>{
+ const [mo,d]=date.split('.').map(Number);
+ return Math.round((Date.UTC(mo>=8?2026:2027,mo-1,d)-Date.UTC(2026,7,17))/86400000);
+};
+const matchDay=id=>dayNumber(SEASON[id].date);
+const SUMMER_MODE={name:'夏天重来',tag:'08.22 从零开始',intro:'从赫尔城客场开始。夏窗还剩十天，先顾第一场，还是把钱留给冬窗？联赛可踢到 5 月 30 日。',names:['一线队主帅','B 费 · 队长','青训中场 · 架空'],tasks:['掌控转会、续约和医疗计划。可逐场执教，也能交给助教。','以队长视角参与整季，转会与合同只供查阅。','从第一次随队出征开始。欧战未报名，只能提供观察。']};
+MODES.summer=SUMMER_MODE;
+const CUP_DATA={
+ U01:['09.10','萨巴赫',true,[4,0],.77],U02:['10.13','马德里竞技',false,[0,2],1.21],U03:['10.21','科莫',false,[1,4],1.07],
+ U04:['11.03','罗马',true,[3,2],1.08],U07:['01.20','拜仁慕尼黑',true,null,1.29],U08:['01.27','比利亚雷亚尔',false,null,1.08],
+ K03:['09.16','布莱顿',true,[2,3],1.02],K04:['10.28','曼城',false,null,1.26],K05:['12.15','布拉德福德',true,null,.72]
+};
+const MEETINGS={
+ P01:['长球开到两线之间','边翼收窄抢二点',0,3],P02:['低位防守，丢球后压上','双人封住边线',2,5],
+ P03:['压上争抢高球','撤掉后腰打双锋',0,1],U01:['密集防守，边路留人','直塞找中卫身后',3,4],
+ P04:['门将参与传导','边中卫持球推进',1,3],K03:['边路连续套上','双前锋争后点',1,5],
+ P05:['前锋盯门将出球','边路锁回传',4,5],P06:['高位逼抢节奏很快','回收反击',4,1],
+ U02:['收紧禁区守低位','收第二落点',2,1],P07:['边路持续对抗','打身后找单刀',1,3],
+ U03:['拉开边线转移','连续冲击后腰',0,3],P08:['前场压迫回传','反抢第一脚',4,5],
+ K04:['短传诱导前压','斜传打弱侧',0,1],P09:['边锋等反击','后腰前插打身后',5,3],
+ U04:['中卫守住第一点','改为双后腰',2,3],A10:['锋线埋伏反击','门前堆高点',0,3],
+ K05:['争顶后抢第二点','用两翼拖住边卫',0,3],P16:['弧顶传切','底线倒三角',0,3],
+ U07:['前场换位压迫','两翼直冲肋部',4,3],U08:['双线间斜传','后腰前压反抢',0,5]
+};
+const SUMMER_FIXTURES=[];
+for(const [round,date,h,a,x,y] of LEAGUE_GAMES){
+ if(h!=='MUN'&&a!=='MUN')continue;
+ const home=h==='MUN',opp=home?a:h,id=leagueId(round);
+ SUMMER_FIXTURES.push(id);
+ if(SEASON[id])continue;
+ SEASON[id]={date,home,opp:LEAGUE_NAMES[opp],comp:'英超',base:x===undefined?null:home?[x,y]:[y,x],factor:(POWER[opp]+(home?-3:4))/78};
+}
+for(const [id,[date,opp,home,base,factor]] of Object.entries(CUP_DATA)){
+ SEASON[id]={date,home,opp,base,factor,comp:id[0]==='K'?'联赛杯':'欧冠'};
+ if(!['K04','K05'].includes(id))SUMMER_FIXTURES.push(id);
+}
+SUMMER_FIXTURES.push('U05','U06');
+SUMMER_FIXTURES.sort((a,b)=>matchDay(a)-matchDay(b));
+
+const OPP_PLANS=[['中路短传渗透','拉边抢后点',0,3],['两翼套上','长传找远端',1,2],['右路前压','边翼回收到后场',2,4],['双中卫站位靠前','后腰沉入防线',3,0],['双前锋高压','边锋紧盯翼卫',4,5],['低位等反击','边锋内切围抢',5,3]];
+for(const id of [...SUMMER_FIXTURES,'K04','K05']){
+ const m=SEASON[id];if(m.clue)continue;
+ const r=MEETINGS[id]||OPP_PLANS[(roundOf(id)+m.opp.length*3)%6];
+ RIVALS[id]=r;
+ m.weak=['cover','attack','attack','attack','control','control'][r[2]];
+ m.clue=`${m.opp}习惯${r[0]}。教练建议试试${SHAPES[r[2]][0]}，注意${SHAPES[r[2]][3]}`;
+ m.span=[45,76,94];m.clock=['中场','76′'];
+}
+Object.freeze(SEASON);
+const TEAM_WEEKS=Array.from({length:43},(_,i)=>{
+ const fmt=k=>new Date(Date.UTC(2026,7,17+k)).toISOString().slice(5,10).replace('-','.');
+ return fmt(i*7)+'–'+fmt(i*7+6);
+});
+function teamWeek(g){return g.career?Math.floor(matchDay(g.current.id)/7):WEEKS[g.current.id]}
+function leagueRound(g){
+ return Math.max(g.mode==='seven'?10:g.mode==='rescue'?12:0,...games(g).map(m=>roundOf(m.id)));
+}
+function simulatedFixture(seed,n,h,a){
+ const sample=(mu,side)=>{
+  let v=0;
+  for(let i=0;i<14;i++)if(roll(seed,3400+n,side*16+i)<mu/14)v++;
+  return v;
+ };
+ const gap=(POWER[h]-POWER[a])*.048;
+ return [sample(bound(1.55+gap,.42,3.4),0),sample(bound(1.23-gap,.35,3.1),1)];
+}
+function leagueSnapshot(g,through=leagueRound(g),baseline=false){
+ const t={},matches=[],played={};
+ for(const id in LEAGUE_NAMES)t[id]={id,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0,form:[]};
+ if(!baseline)for(const m of games(g))if(roundOf(m.id))played[roundOf(m.id)]=scoreOf(m);
+ for(let i=0;i<through*10;i++){
+  let [r,date,h,a,x,y]=LEAGUE_GAMES[i];
+  const changed=played[r]&&(h==='MUN'||a==='MUN');
+  if(changed)[x,y]=h==='MUN'?played[r]:[...played[r]].reverse();
+  else if(x===undefined)[x,y]=simulatedFixture(g.seed,i,h,a);
+  matches.push({r,date,h,a,x,y});
+  for(const [key,f,c] of [[h,x,y],[a,y,x]]){
+   const v=t[key];v.p++;v.gf+=f;v.ga+=c;v.gd+=f-c;v.pts+=points([f,c]);
+   const res=f>c?'w':f===c?'d':'l';v[res]++;v.form.push(res);
+  }
+ }
+ const cmp=(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf;
+ const rows=Object.values(t).sort((a,b)=>cmp(a,b)||a.id.localeCompare(b.id));
+ rows.forEach((v,i)=>{v.rank=i&&cmp(rows[i-1],v)===0?rows[i-1].rank:i+1});
+ return {rows,matches,team:t.MUN};
+}
+function summerSummary(g){
+ const {team}=leagueSnapshot(g),base=leagueSnapshot(g,Math.min(15,team.p),true).team.pts;
+ return {earned:team.pts,pts:team.pts,base,delta:team.pts-base,gd:team.gd,rank:team.rank};
+}
+function episodeId(id){return id==='A10'?'P10':id.startsWith('K')?'C'+id.slice(1):id}
+function careerCard(g,m){
+ const s=SEASON[m.id],phase=m.actions.length,ep=EPISODES[episodeId(m.id)],score=scoreOf(m);
+ if(CARDS[m.id])return staffCard(g,m,CARDS[m.id][g.role][phase]);
+ if(g.role==='rookie'&&s.comp==='欧冠'||g.role==='player'&&!activeXI(m).includes(8)){
+  return pair('看台上的第二双眼睛',`你这场无法在场上踢球。${RIVALS[m.id][phase]}，给场边递什么消息？`,choice('标出回追空当','cover','guard','提醒保护','只能间接影响场上','助教收到保护线路。'),choice('记下弱侧接应','control','wide','提示转移','可能传达太迟','教练组尝试调度。'));
+ }
+ const [u,v]=score,need=u<v,up=u>v;
+ if(!phase&&ep){
+  const labels=ep[1+teamIndex(g.role)];
+  const context={P02:['禁区里谁来接应','保留主攻手冲击禁区，负荷累积','让边锋内收接下一次回做，中路容易拥堵'],P03:['客场的两条边路','两翼轮流压上，放慢推进节奏','双翼压满禁区，回防只留两线'],U01:['四天，两套首发','中轴留后保护，两翼消耗大','中路前插抢落点，阵型容易脱节'],K03:['第三轮的第二点'],P06:['回到同一张战术板','沿用熟悉的套路，变化较少','试验新站位，队友必须加速补位'],P07:['白色看台下的黄牌','让近侧后腰保护，远侧肋部露空','避免主动上抢，容许对手向前带球'],K04:['又一场曼市德比','前锋轮流回撤，牺牲前场压迫','中路小范围传切，身后容易漏人'],U04:['谁还留在禁区外面','把中卫送到后点，留一名后腰兜底','减少边路冲刺，改走地面小配合'],A10:['维拉的第二落点']}[m.id];
+  const options=(g.role==='coach'&&context?.length===3?context.slice(1):labels).map((t,i)=>{
+   const [name,...rest]=t.split('，'),style=/收|防守|回追|保护|封|撤|拦截|稳/.test(name)?'cover':/冲|压|前插|打|追|突/.test(name)||i?'attack':'control';
+   return choice(name,style,style==='cover'?'guard':style==='control'?'edge':'wide',rest.join('，')||'调整场上分工',style==='attack'?'压上后留出身后':'前场接应可能减少','调整跑位和分工。');
+  });
+  return pair(context?.[0]||ep[0],`半场 ${u}–${v}。${s.opp}转为${RIVALS[m.id][1]}。${g.role==='coach'?'人员调整在临场指挥里单独执行。':'按你的角色给出建议。'}`,...options);
+ }
+ const task=phase?'最后一段':s.home?'主场的第一道考验':'客场的第一道考验';
+ const scoreLine=up?'手里还有领先优势。':need?'必须先把比分追回来。':'还差一脚决定胜负。';
+ return pair(`${task} · ${up?'守住还是再打一个':need?'怎么追分':'谁先出手'}？`,`${scoreLine} 对手${RIVALS[m.id][phase]}。${s.comp==='联赛杯'?'打平直接点球决胜。':`近门机会 ${m.dangers.join('–')}。`}`,
+ choice(up?'控球拖慢节奏':'中场再加一道接应',up?'cover':'control','guard','减少失去球权','禁区内少一个抢点','中场主动接回第一传。'),
+ choice(need?'前插抢第二点':'弱侧边锋斜插','attack','box','冲击禁区','被反击时少一人保护','远端队员插入空当。'));
+}
+
+// 金额均为存档中的模拟英镑，周薪按千，所有转会款在账本中按千记录。
+const RECRUITS={
+ 50:[['诺兰','CB',77,42,69,71,83,87,'强硬制空'],[2,3],'里昂',25,32,86,1],
+ 51:[['奥尔蒂斯','CDM',77,67,85,83,84,80,'摆脱压迫'],[5,6],'比利亚雷亚尔',24,49,126,2],
+ 52:[['佩雷拉','ST',84,86,73,81,39,85,'门前嗅觉'],[9],'本菲卡',23,62,148,2],
+ 53:[['莱昂·韦伯','LB',87,56,75,77,75,80,'往返套边'],[1,4],'弗赖堡',21,18,52,0],
+ 54:[['埃利斯','RW',90,77,75,83,43,72,'纵深冲刺'],[8,10],'米德尔斯堡',20,24,58,1],
+ 55:[['马泰奥','CAM',74,78,85,85,61,69,'创造空间'],[6,7],'都灵',27,28,93,1]
+};
+for(const [n,d] of Object.entries(RECRUITS))SQUAD[n]=d[0];
+const STATUS_NAMES=['轮换','主力','核心'];
+const SALARIES={1:65,2:110,3:100,4:190,5:125,6:128,7:172,8:260,9:230,10:180,11:92,12:38,13:65,15:105,16:118,17:98,18:152,19:172,20:145,22:32,23:135,25:108,26:36,30:142,31:15,37:115,38:14,39:12,41:18,45:9};
+const BUYERS={2:['罗马',24],5:['西汉姆联',15],7:['纽卡斯尔联',29],11:['AC 米兰',32],16:['多特蒙德',46],23:['埃弗顿',14],25:['马赛',28]};
+const rosterIds=g=>g.career?Object.keys(g.club.squad).map(Number):numbers;
+const registered=g=>rosterIds(g).filter(n=>!g.career.sold[n]&&!(n===20&&g.current.id==='P01'));
+const weeklyCost=g=>registered(g).reduce((a,n)=>a+g.career.contracts[n].wage,0);
+const remainingPay=g=>g.career.cap-weeklyCost(g)-(g.current.id==='P01'?SALARIES[20]:0);
+function windowNow(g){
+ const t=matchDay(g.current.id);
+ if(t<=dayNumber('09.01'))return '夏窗';
+ if(t>=dayNumber('01.01')&&t<=dayNumber('02.01'))return '冬窗';
+ return '';
+}
+function initCareer(g){
+ const c=g.career={deferred:0,calendar:SUMMER_FIXTURES.slice(),fund:82000,cap:0,contracts:{},sold:{},offers:{},ledger:[],message:'',marketMoves:0,review:'',checkpoint:null,cup:'第三轮',eu:0};
+ g.staff.weeks=Array(43).fill(0);
+ for(const n of numbers){
+  const p=g.club.squad[n];
+  p.yellow={英超:0,欧冠:0,联赛杯:0};p.ban={英超:0,欧冠:0,联赛杯:0};p.red={domestic:0,europe:0};
+  p.med=null;p.risk=0;p.energy=Math.max(p.energy,89);
+  c.contracts[n]={wage:SALARIES[n],end:[5,22,23,45].includes(n)?2027:2028+n%3,role:SALARIES[n]>=170?2:SALARIES[n]>=80?1:0,apps:0,starts:0};
+ }
+ c.cap=Object.values(SALARIES).reduce((a,b)=>a+b,0)+210;
+ g.club.squad[30].energy=68;
+}
+function agentRequest(g,n){
+ const current=g.career.contracts[n],prospect=RECRUITS[n];
+ if(!current)return {wage:prospect[5],years:4,role:prospect[6]};
+ const p=g.club.squad[n];
+ return {wage:Math.round(current.wage*(p.form>0?1.12:1.06)+(p.mood<50?9:0)),years:current.end===2027?2:Math.min(5,current.end-2026+1),role:current.role};
+}
+const dealKey=(g,n)=>`${windowNow(g)||'续约'+teamWeek(g)}-${n}`;
+const activeOffer=(g,n)=>g.career.offers[dealKey(g,n)]||{round:0};
+const gameMoney=k=>'£'+(k/1000).toFixed(2).replace(/\.?0+$/,'')+'m';
+function bargain(g,cmd){
+ if(g.screen!=='camp'||g.role!=='coach'||!Array.isArray(cmd)||cmd.some(x=>!Number.isInteger(x))||cmd[0]!==-2)throw Error('交易指令无效');
+ const [,type,n,a,b,y,r]=cmd,c=g.career,w=windowNow(g),key=dealKey(g,n),o=activeOffer(g,n),contract=c.contracts[n],prospect=RECRUITS[n];
+ const requireDeal=(v,msg='报价不符合条件')=>{if(!v)throw Error(msg)};
+ requireDeal(SQUAD[n]&&!c.sold[n]&&(contract||prospect)&&(n!==20||g.current.id!=='P01'));
+ const name=SQUAD[n][0];
+ const say=msg=>{c.message=name+' · '+msg;c.ledger.unshift(`${SEASON[g.current.id].date}　${c.message}`);c.marketMoves++};
+ const counter=(text,limit=3)=>{
+  o.round++;o.closed=o.round>=limit;c.offers[key]=o;
+  say(o.closed?'对方结束了这轮谈判。':`第 ${o.round} 次回价 · ${text}`);
+ };
+ requireDeal(!o.closed,'对方已退出谈判');
+ requireDeal(c.marketMoves<150,'本赛季谈判记录已满');
+ if(type===0){
+  requireDeal(w&&prospect&&!contract&&!o.fee&&cmd.length===5&&a>=1&&a<=140&&[0,25,50].includes(b));
+  const due=a*(100-b)*10,deferred=a*1000-due;
+  requireDeal(due<=c.fund,'当期预算不足，请降低首付');
+  requireDeal(c.deferred+deferred<=40000,'下季分期上限为 £40m');
+  const ask=Math.ceil(prospect[4]*(1+b/400)*(1-o.round*.035));
+  if(a<ask){o.ask=ask;counter(`${prospect[2]} 希望总价达到 £${ask}m。分期越多，要价越高。`);return}
+  c.offers[key]={round:0,fee:due,later:deferred};
+  say(`俱乐部接受 £${a}m，现付 ${gameMoney(due)}。须再谈个人合同才能成交。`);return;
+ }
+ if(type===1){
+  requireDeal(cmd.length===7&&a>=5&&a<=400&&b>=0&&b<=12&&y>=1&&y<=5&&r>=0&&r<=2);
+  requireDeal(contract?!contract.renewed:!!w&&o.fee>0,'请先谈妥俱乐部报价');
+  const fee=(o.fee||0)+b*1000;
+  requireDeal(fee<=c.fund&&a-(contract?.wage||0)<=remainingPay(g),'签字费或周薪超出可用预算');
+  requireDeal((c.deferred||0)+(o.later||0)<=40000,'分期超过下季上限');
+  const ask=agentRequest(g,n),cost=a+b*1000/(52*y);
+  if(cost<ask.wage*(1.06-.025*o.round)||r<ask.role||y<ask.years-1){
+   counter(`下轮期望周薪 £${Math.ceil(ask.wage*(1.035-.025*o.round))}k、至少 ${Math.max(ask.years-1,contract?contract.end-2025:1)} 年、${STATUS_NAMES[ask.role]}待遇。签字费可补周薪差额。`);return;
+  }
+  requireDeal(!contract||2026+y>contract.end,'续约需要延长合同期限');
+  if(!contract){
+   const p=g.club.squad[n]=structuredClone(g.club.squad[1]);
+   Object.assign(p,{energy:91,mood:77,form:0,injury:0,assists:0,mins:0,goals:0,streak:0,risk:0,med:null,red:{domestic:0,europe:0},yellow:{英超:0,欧冠:0,联赛杯:0},ban:{英超:0,欧冠:0,联赛杯:0}});
+  }
+  c.fund-=fee;c.deferred=(c.deferred||0)+(o.later||0);
+  c.contracts[n]={wage:a,signOn:b*1000,transfer:(o.fee||0)+(o.later||0),role:r,end:2026+y,apps:0,starts:0,renewed:true,joined:contract?null:g.current.id,window:w};
+  g.club.squad[n].mood=bound(g.club.squad[n].mood+6);
+  c.offers[key]={round:0};
+  say(`${contract?'续约':'签约'}至 ${2026+y} 年，周薪 £${a}k，签字费 £${b}m，承诺${STATUS_NAMES[r]}。${contract?'':'下一场起可注册。'}`);return;
+ }
+ if(type===2){
+  requireDeal(w&&contract&&BUYERS[n]&&cmd.length===4&&a>=1&&a<=110&&!contract.renewed);
+  requireDeal(Object.keys(c.sold).length<3,'主力阵容需要保留足够深度');
+  requireDeal(!g.club.squad[n].med,'伤病期间暂缓体检');
+  const [buyer,price]=BUYERS[n],max=Math.round(price*(1.13-.03*o.round));
+  if(a>max){o.ask=max;counter(`${buyer} 只肯出 £${max}m。`);return}
+  c.fund+=a*1000;c.sold[n]=true;
+  say(`转会至${buyer}，回收 £${a}m，腾出周薪 £${contract.wage}k。`);return;
+ }
+ throw Error('没有此交易');
+}
+function nextGap(g){
+ const next=fixtures(g)[g.done.length+1];
+ return next?matchDay(next)-matchDay(g.current.id):0;
+}
+function careerRestriction(g,n,id){
+ const p=g.club.squad[n],c=g.career,contract=c.contracts[n],comp=compOf(id);
+ if(c.sold[n])return '已离队';
+ if(n===20&&id==='P01')return '8.25 才加盟';
+ if(contract.joined===id)return '注册办理中';
+ if(comp==='欧冠'&&[38,39,41,45].includes(n))return '欧冠未报名';
+ if(p.med)return `康复中 · 余 ${p.med.left} 天`;
+ if(p.red[comp==='欧冠'?'europe':'domestic'])return `红牌停赛 ${p.red[comp==='欧冠'?'europe':'domestic']} 场`;
+ if(p.ban[comp])return comp+'停赛 '+p.ban[comp]+' 场';
+ if(comp==='欧冠'&&contract.window==='冬窗'&&RECRUITS[n])return '联赛阶段未注册';
+ return '';
+}
+function noteInjury(g,n,title,days){
+ const p=g.club.squad[n];
+ p.med={title,days,left:days,plan:0,setAt:null,extra:0};p.energy=Math.min(54,p.energy);
+}
+function rehab(g,cmd){
+ const [,n,plan]=cmd,p=g.club.squad[n];
+ if(g.screen!=='camp'||cmd.length!==3||!p?.med||![1,2].includes(plan)||p.med.setAt===g.current.id||g.role!=='coach')throw Error('康复方案不可用');
+ if(plan===1&&g.career.fund<150)throw Error('专项康复需要 £150k');
+ if(plan===1)g.career.fund-=150;
+ p.med.plan=plan;p.med.setAt=g.current.id;
+ g.career.message=`${SQUAD[n][0]} · 已安排${plan===1?'专项康复':'保守恢复'}。`;
+}
+function careerMedicine(g,m,p,n,mins,end,gap){
+ if(g.career.sold[n])return;
+ if(n===30&&m.id==='P08'){
+  noteInjury(g,n,'十月伤缺 · 复健计划',84);p.med.left-=gap;m.log.push('谢什科进入康复计划，预计 84 天。');return;
+ }
+ if(p.med){
+  const a=p.med;
+  // 专项恢复每完整四天获得额外一天，余数带到下一场。
+  const rehabDays=a.extra+(a.plan===1?gap:0);
+  a.extra=rehabDays%4;
+  a.left=Math.max(0,a.left-gap-Math.floor(rehabDays/4));
+  p.energy=Math.min(80,p.energy);
+  if(a.left===0){
+   p.risk=a.plan===2?1:a.plan===1?3:2;p.med=null;p.energy=a.plan===2?86:74;
+   m.log.push(`${SQUAD[n][0]} 下场获准复出，建议限时。`);
+  }
+  return;
+ }
+ if(!gap)return;
+ const chance=mins<30?0:.008+Math.max(0,52-end)*.0026+Math.max(0,p.streak-2)*.006+(p.risk&&mins>60?.085:0);
+ if(roll(m.seed,1201,n)<Math.min(.29,chance)){
+  const t=roll(m.seed,1202,n);
+  const [label,days]=t<.52?['疲劳反应',6]:t<.89?['肌肉拉伤',17]:['踝部扭伤',32];
+  if(days>gap){
+   noteInjury(g,n,label,days);p.med.left-=gap;
+   m.log.push(`${SQUAD[n][0]} · ${label}，赛后预计休息 ${days} 天。`);
+  }else m.log.push(`${SQUAD[n][0]} · 轻微疲劳，间歇期足够恢复。`);
+ }
+ if(p.risk>0)p.risk--;
+}
+function careerBan(g,m,n,p,booked,comp){
+ const scope=comp==='欧冠'?'europe':'domestic';
+ if(p.red[scope])p.red[scope]--;
+ else if(p.ban[comp])p.ban[comp]--;
+ const sent=booked.find(c=>c.second||c.straight);
+ if(sent){
+  const count=sent.straight==='严重犯规'?3:1;
+  p.red[scope]=count;
+  m.log.push(`${SQUAD[n][0]} · ${sent.straight||'两黄变红'}，${scope==='europe'?'欧战':'国内赛事'}停 ${count} 场。`);
+ }
+ if(booked.length&&!sent?.second&&booked.some(c=>!c.straight)){
+  const y=++p.yellow[comp],r=roundOf(m.id);
+  if(comp==='英超'){
+   if(y===5&&r<=19)p.ban[comp]=1;
+   if(y===10&&r<=32)p.ban[comp]=2;
+   if(y===15)p.ban[comp]=3;
+  }else if(comp==='欧冠'&&y>=4&&y%2===0||comp==='联赛杯'&&y===2)p.ban[comp]=1;
+  if(p.ban[comp])m.log.push(`${SQUAD[n][0]} · 累计 ${y} 黄，${comp}停 ${p.ban[comp]} 场。`);
+ }
+}
+function cupGate(g,m){
+ const c=g.career,[a,b]=scoreOf(m);
+ if(a===b)m.pens=penalty(m.seed);
+ const won=m.pens?m.pens[0]>m.pens[1]:a>b;
+ const next={K03:'K04',K04:'K05'}[m.id];
+ c.cup=won?(next?SEASON[next].opp+' · 下一轮':'晋级四强，后续不在本篇'):({K03:'第三轮',K04:'第四轮',K05:'八强'})[m.id]+'止步';
+ if(won&&next)c.calendar.splice(c.calendar.findIndex(id=>matchDay(id)>matchDay(next)),0,next);
+}
+function seasonClose(g,m){
+ const c=g.career,s=g.staff,pts=points(scoreOf(m));
+ if(compOf(m.id)==='欧冠')c.eu+=pts;
+ const r=leagueRound(g),u=leagueSnapshot(g).team;
+ if(m.rivalOff)m.log.push('对手少打一人，终场前被迫收缩防线。');
+ if(m.id==='A10'){
+  c.review=u.pts>=14?'11.12 目标复审通过，董事会确认留任。':'11.12 目标复审未达 14 分，董事会要求在圣诞前改善。';
+  s.board=bound(s.board+(u.pts>=14?8:-8));m.log.push(c.review);
+ }
+ if(m.id==='P15')c.checkpoint={pts:u.pts,rank:u.rank,gd:u.gd};
+ for(const n of registered(g)){
+  const v=c.contracts[n];
+  if(!v.renewed||v.joined===m.id||!m.available.includes(n))continue;
+  v.apps++;v.starts+=+m.xi.includes(n);
+  if(v.apps%5===0&&v.starts<[1,3,4][v.role]){
+   const p=g.club.squad[n];p.mood=bound(p.mood-10);s.unity=bound(s.unity-3);
+   m.log.push(`${SQUAD[n][0]} · 承诺${STATUS_NAMES[v.role]}，近五次机会只首发 ${v.starts} 场，士气 −10。`);
+  }
+  if(v.apps%5===0)v.starts=0;
+  if(v.transfer>=40000&&['ST','RW','CAM'].includes(SQUAD[n][1])&&playerSpell(m,n).mins>=55){
+   const p=g.club.squad[n];
+   v.qualifyingApps=(v.qualifyingApps||0)+1;
+   if(v.qualifyingApps===3&&!p.goals&&!p.assists){
+    m.log.push(`第二笔转会费 · ${SQUAD[n][0]} 三次踢满 55 分钟还没有进球或助攻。看台开始算每次触球的价格，士气 −7。`);
+    p.mood=bound(p.mood-7);v.pressure=true;
+   }else if(v.pressure&&(p.goals||p.assists)){
+    p.mood=bound(p.mood+10);v.pressure=false;
+    m.log.push(`把价签撕下来 · ${SQUAD[n][0]} 参与进球，士气 +10。`);
+   }
+  }
+ }
+ s.audit=r===38?`赛季结束 · 第 ${u.rank} 名`:`第 ${r} 轮 · ${u.pts} 分，第 ${u.rank} 名`;
+ m.final=[s.board,s.unity,s.authority,g.club.fans];
+}
+
+// 先用熟悉的位置排阵。伤停使某一条线无人可用时，允许其他外场队员应急。
+function careerPool(g,i){
+ const opts=staffSlots[i].slice();
+ if(i===9)opts.push(30);
+ for(const n of registered(g))if(RECRUITS[n]?.[1].includes(i))opts.push(n);
+ const can=opts.filter(n=>!ruledOut(g,n));
+ if(can.length>=(i===0?1:2))return can;
+ return [...new Set([...can,...registered(g).filter(n=>!ruledOut(g,n)&&SQUAD[n][1]!=='GK')])];
+}
+function assistGame(g){
+ const start=g.staff.moves.length;
+ const o=staffDraft(g);
+ if(g.role==='coach'){
+  o.splice(2,11,...autoXI(g,false));
+  o[13]=RIVALS[g.current.id][2];
+ }
+ staffCommit(g,o);
+ const m=g.current;
+ while(g.screen!=='result'){
+  const [us,them]=scoreOf(m);
+  if(g.screen==='touch'){
+   const cmd=[-1,m.scheme,us>them?0:1],available=activeXI(m);
+   const tired=available.map((n,i)=>[i,n]).filter(([i,n])=>i&&n).sort(([,a],[,b])=>{
+    const priority=n=>g.club.squad[n].energy-g.club.squad[n].risk*14-(m.cards.some(c=>c.n===n)?15:0);
+    return priority(a)-priority(b);
+   });
+   const used=new Set();
+   for(const [i] of tired){
+    if(m.subs===5)break;
+    const sub=reservePool(g,i).filter(n=>!used.has(n)).sort((a,b)=>overall(b)-overall(a))[0];
+    if(sub){cmd.push(i,sub);used.add(sub)}
+    if(used.size>=Math.min(3,5-m.subs))break;
+   }
+   staffCommit(g,cmd);
+  }else if(g.screen==='match')staffCommit(g,us<them?1:0);
+  else throw Error('无法委托');
+ }
+ g.staff.moves.length=start;
+ m.log.push('本场由助教带队，采用教练组推荐首发。');
+}
+function careerCommand(g,cmd){
+ if(g.screen!=='camp'||!cmd.every(Number.isInteger))throw Error('仅在备战日开放');
+ if(cmd[0]===-2)return bargain(g,cmd);
+ if(cmd[0]===-3)return rehab(g,cmd);
+ if(cmd[0]===-4&&cmd.length===1)return assistGame(g);
+ throw Error('无效事务');
+}
+function restoreCareer(a){
+ if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>620)throw Error('赛季存档无效');
+ const run=newGame('summer',a.role,a.seed);
+ for(const cmd of a.moves){
+  if(run.screen==='result')advance(run);
+  commit(run,cmd);
+ }
+ if(run.screen==='result'&&a.screen!=='result')advance(run);
+ if(run.screen!==a.screen)throw Error('赛程进度不一致');
+ return run;
+}
+// 只传输选择和可验证的数值。所有球员、余额及赛果通过同一引擎重放。
+function encodeCareer(a){
+ let body='L7.';
+ function write(n){
+  if(!Number.isSafeInteger(n)||n<0)throw Error('无效存档');
+  while(n>=32){body+=WIRE[32+n%32];n=Math.floor(n/32)}
+  body+=WIRE[n];
+ }
+ write(a.seed);write(identities.indexOf(a.role));write(STAFF_SCREENS.indexOf(a.screen));
+ for(const c of a.moves){
+  if(!Array.isArray(c)){write(c);continue}
+  write(3+c.length);c.forEach((v,i)=>write(i?v:v+4));
+ }
+ return body+wireCRC(body);
+}
+function decodeCareer(str){
+ if(!/^L7\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
+ let i=3;
+ const read=()=>{
+  let v=0;
+  for(let p=0;p<=6&&i<str.length-2;p++){
+   const n=WIRE.indexOf(str[i++]);
+   v+=(n%32)*32**p;
+   if(n<32)return v;
+  }
+  throw Error('存档不完整');
+ };
+ const seed=read(),role=identities[read()],screen=STAFF_SCREENS[read()],moves=[];
+ while(i<str.length-2){
+  const k=read();
+  if(k===3||k>20)throw Error('记录异常');
+  moves.push(k<3?k:Array.from({length:k-3},(_,j)=>read()-(j?0:4)));
+ }
+ return replay({mode:'summer',seed,role,screen,moves,log:[],training:false,def:0,version:VERSION,pack:PACK});
+}
+
 function staffSettle(g,m){
  const s=g.staff,ps=g.club.squad,[a,b]=scoreOf(m),res=Math.sign(a-b),comp=compOf(m.id);
- const gap={P11:3,U05:3,P12:4,P13:3,P14:3,U06:5,P15:0}[m.id];
+ const gap=g.career?nextGap(g):{P11:3,U05:3,P12:4,P13:3,P14:3,U06:5,P15:0}[m.id];
  const rows=[],goals=m.shots.filter(x=>x.side===0&&x.outcome==='进球');
  const endXI=activeXI(m);
  const inWindow=['P13','P14'].includes(m.id);
@@ -4010,7 +5294,7 @@ function staffSettle(g,m){
  }
  if(flagged(m.mask,4)){
   const mins=playerSpell(m,8).mins,kept=mins<=70;
-  const dismissed=m.cards.some(c=>c.n===8&&c.second);
+  const dismissed=m.cards.some(c=>c.n===8&&(c.second||c.straight));
   if(!dismissed){
    s.authority=bound(s.authority+(kept?7:-10));ps[8].mood=bound(ps[8].mood+(kept?6:-11));
   }
@@ -4022,21 +5306,25 @@ function staffSettle(g,m){
  s.unity=bound(s.unity+res*3);s.authority=bound(s.authority+res*2);
  g.club.fans=bound(g.club.fans+res*8);
  if(m.plans.length>2&&res<0){s.authority=bound(s.authority-4);m.log.push('反复变阵仍失利，球员质疑场边指令。')}
- for(const n of numbers){
+ for(const n of g.career?registered(g):numbers){
   const p=ps[n],{mins,drain,i}=playerSpell(m,n);
+  const booked=m.cards.filter(x=>x.n===n);
+  if(g.career)careerBan(g,m,n,p,booked,comp);
+  else {
   if(p.ban[comp])p.ban[comp]--;
   if(p.injury)p.injury--;
-  const booked=m.cards.filter(x=>x.n===n);
   if(booked.length>1)p.ban[comp]=1;
   else if(booked.length){
    const y=++p.yellow[comp];
    if(comp==='英超'?y===5:y>=4&&y%2===0)p.ban[comp]=1;
   }
   if(p.ban[comp])m.log.push(`${SQUAD[n][0]} 下轮${comp}停赛。`);
+  }
   const end=bound(p.energy-drain-(mins>60&&i>0?g.load*2:0));
   p.energy=bound(end+gap*(mins?10:13));
   p.streak=mins>=70?p.streak+1:0;
-  if(mins>=60&&gap&&end<48&&i>0&&roll(m.seed,1201,n)<(.018+(48-end)*.003+Math.min(4,p.streak)*.008)){
+  if(g.career)careerMedicine(g,m,p,n,mins,end,gap);
+  else if(mins>=60&&gap&&end<48&&i>0&&roll(m.seed,1201,n)<(.018+(48-end)*.003+Math.min(4,p.streak)*.008)){
    p.injury=1;m.log.push(`${SQUAD[n][0]} 终场体能 ${end}，赛后检查需休战下一场。`);
   }
   const scored=goals.filter(x=>x.scorer===n).length,assists=goals.filter(x=>x.provider===n).length;
@@ -4051,14 +5339,19 @@ function staffSettle(g,m){
  }
  s.familiar[m.scheme]=bound(s.familiar[m.scheme]+1,0,6);
  m.ratings=rows.sort((a,b)=>b.rating-a.rating);
- m.terrace=m.cards.some(c=>c.second)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
+ m.terrace=m.cards.some(c=>c.second||c.straight)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
  m.final=[s.board,s.unity,s.authority,g.club.fans];
+ if(g.career){
+  s.debrief=m.log.filter(l=>/约定|红牌|休息|获准|康复计划|承诺|复审/.test(l)).join(' ');
+  return;
+ }
  const earned=table(g).earned+(comp==='英超'?points([a,b]):0),target=g.mode==='seven'?6:4;
  s.audit=earned>=target?'联赛目标已完成。':s.board<30?'收到书面警告，合同待复审。':m.id==='P15'?'未达积分目标，董事会要求提交整改计划。':`还差 ${target-earned} 分，董事会继续观察。`;
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(g.screen==='camp'){
+ if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
+ else if(g.screen==='camp'){
   const err=planError(g,cmd);if(err)throw Error(err);
   weekly(g,cmd);clubDecision(g,cmd.slice(0,13));
  }else if(Array.isArray(cmd))doChanges(g,cmd);
@@ -4163,6 +5456,7 @@ function cornerCard(g,m){
 }
 function cardFor(g){
   const m=g.current;
+  if(g.career)return careerCard(g,m);
   if(g.mode==='corner')return cornerCard(g,m);
   const card=CARDS[m.id][g.role][m.actions.length];
   const live=g.mode==='seven'?liveCard(g,m,card):card;
@@ -4216,13 +5510,13 @@ function simulate(g,m,from,to,plan) {
   const observer=setup.comp==='欧冠'&&g.role==='rookie'||g.staff&&g.role==='player'&&!activeXI(m).includes(8);
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
-  const fit=style===setup.weak ? .087 : 0;
+  const fit=style===setup.weak ? (g.career ? .042 : .087) : 0;
   const carries=g.mode==='seven'||(g.mode==='rescue' && m.id!=='P13');
   const debt=carries?g.load*.022:0;
   const accord=g.role==='coach'&&['U06','P15'].includes(m.id)?(g.promise>=30 ? .022 : -.022):0;
   const [up,risk]=g.mode==='seven'?tactics(g,m,plan):[0,0];
   const danger=(forward+fit)*influence-debt+accord+up;
-  const space=(exposure-fit)*influence+debt+risk;
+  const space=((g.career?exposure*.63:exposure)-fit)*influence+debt+risk;
   const before=m.shots.length;
   let stops=0,free=0,looks=0;
   // 一小段内有多组相互独立的球权。推进判定在前，位置产生质量，最后才判射门结果。
@@ -4302,9 +5596,11 @@ function openMatch(g){
 }
 function newGame(mode,role,seed,training=false,def=0,enhanced=false,staff=false){
   const g={version:VERSION,pack:PACK,mode,role,seed,training,def,done:[],log:[],load:0,promise:0};
+  if(mode==='summer')enhanced=staff=true;
   if(mode==='seven')g.notes=[];
   if(enhanced&&isSeries(g))g.club=initClub(seed);
   if(staff&&g.club)createStaff(g);
+  if(mode==='summer')initCareer(g);
   openMatch(g);return g;
 }
 function commit(g,index){
@@ -4341,6 +5637,7 @@ function basicCommit(g,index){
   m.actions[phase].job=proof.job||'';
   if(!phase)return;
   const [us,them]=scoreOf(m);
+  if(g.career&&m.id[0]==='K')cupGate(g,m);
   if(m.id==='C03'&&us===them)m.pens=penalty(m.seed);
   if(m.id==='C03')m.nextCup=(m.pens?m.pens[0]>m.pens[1]:us>them)?'C04':null;
   if(isSeries(g)){
@@ -4358,6 +5655,7 @@ function basicCommit(g,index){
   if(g.staff)staffSettle(g,m);
   else if(g.club)settleClub(g,m);
   g.screen='result';
+  if(g.career)seasonClose(g,m);
 }
 function advance(g){
   if(!isSeries(g)||g.screen!=='result'||g.done.length>=fixtures(g).length-1)throw Error('没有下一场');
@@ -4365,6 +5663,7 @@ function advance(g){
 }
 function games(g){return g.screen==='result'?[...g.done,g.current]:g.done}
 function table(g){
+  if(g.career)return summerSummary(g);
   const list=games(g).filter(m=>SEASON[m.id].comp==='英超');
   let earned=0,base=0,gd=g.mode==='seven'?-5:-13;
   for(const m of list){
@@ -4375,14 +5674,15 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.career?{complete:g.screen==='result'&&g.current.id==='P38'}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||
     !Object.hasOwn(MODES,a.mode)||!Object.hasOwn(ROLES,a.role)||
-    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='seven'?17:8)||
+    !Number.isInteger(a.seed)||a.seed<0||a.seed>4294967295||!Array.isArray(a.log)||a.log.length>(a.mode==='summer'?100:a.mode==='seven'?17:8)||
     (a.mode==='seven'&&(a.training||a.def!==0))||
     ![0,1,2].includes(a.def)||typeof a.training!=='boolean')throw Error('不兼容的记录');
+  if(a.mode==='summer')return restoreCareer(a);
   if(a.moves!==undefined)return restoreStaff(a);
   const enhanced=a.orders!==undefined||a.news!==undefined;
   if(enhanced){
@@ -4534,25 +5834,26 @@ function button(act,text,style='',sym=''){return `<button class="btn ${style}" d
 function heroEntry(k,title,desc,ico){
   const a=saved[k]?.game;
   const active=unfinished(a);
-  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
+  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':k==='summer'?'summer':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
 }
 function home(){
   return `<section class="home">${head('')}<div class="splash">
-    <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
+    <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','完整英超 · 转会 / 续约 / 医疗','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
 function chip(act,text,active){return `<button class="chip ${active?'chosen':''}" data-act="${act}" aria-pressed="${active}">${text}</button>`}
 function setup(){
   const card=MODES[mode],i=teamIndex(role);
-  const a=saved[mode]?.game,canResume=unfinished(a);
+  const a=saved[mode]?.game,canResume=unfinished(a)||mode==='summer'&&a?.complete;
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
+    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 38 轮英超',mode==='summer')}</div>
     <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
-    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
-    <h2>${mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
+    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='summer'?'08.22 – 05.30':mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
+    <h2>${mode==='summer'?'夏窗还剩十天':mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
     <p>${card.intro}</p></div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
@@ -4564,6 +5865,7 @@ function setup(){
 function coachText(){
   const m=g.current,s=SEASON[m.id];
   if(g.staff&&g.role==='coach')return `${SHAPES[m.scheme][1]}　·　换人 ${m.subs}/5　·　窗口 ${m.windows}/3`;
+  if(g.career)return SEASON[m.id].clue;
   if(g.mode==='seven')return seasonSignal(g);
   if(g.mode==='corner')return m.actions.length?'普通换人已用完，只能调整场上站位。':`已用完 5 个换人名额　·　${DEFENCE[g.def][0]}`;
   if(g.mode==='C03')return `曼联半场换人 ${m.subs}/5　·　已用窗口 ${m.windows}/3`;
@@ -4608,6 +5910,7 @@ function match(){
   </section>`;
 }
 function jumpResult(m){
+  if(g.career)return careerResult(g,m);
   const score=scoreOf(m),s=SEASON[m.id];
   const win=score[0]>score[1],level=score[0]===score[1];
   if(g.mode==='corner'){
@@ -4648,7 +5951,7 @@ function comparison(m){
 function report(){
   const m=g.current,[title,detail,personal]=jumpResult(m);
   const totalsBySide=[totals(m,0),totals(m,1)];
-  const more=isSeries(g)&&m.id!=='P15';
+  const more=isSeries(g)&&g.done.length<fixtures(g).length-1;
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
@@ -4662,6 +5965,7 @@ function report(){
       ${m.actions.map(a=>`<div class="step"><b><span>${a.minute}</span>${a.title}<em>${a.after.join('–')}</em></b><p>${a.text}</p>${a.job?`<small class="task">${a.job}　${a.success?'✓ 达标':'未达标'}</small>`:''}<small>代价　${a.risk}</small></div>`).join('')}
       ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:isSeries(g)?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
       <div class="result-commands">
+        ${isSeries(g)?button('league','英超积分榜 · 全部 20 队','full'):''}
         ${g.mode==='corner'?button('challenge','发给朋友挑战','full'):''}
         ${more?button('next',nextLabel(),'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
         <div class="row">${button('again',more?'从首场重来':'同局重试','','retry')}${g.mode==='corner'&&!challenger?button('random','自由重赛'):button('back','主菜单')}</div>
@@ -4728,7 +6032,8 @@ function foilCard(n,slot,large,studio=false){
  const id=SPECIAL[n]||n;
  const [x,y,scale,d]=CUT[id]||[0,0,1,''];
  const pose=action||classic?`<g transform="${n===8?'translate(7 132) scale(.59)':n===5?'translate(6 141) scale(.59)':''}"><g transform="translate(${x} ${y}) scale(${scale})" clip-path="${ref('cut')}"><image href="${n===7?MOUNT:PHOTOS[id].img}" width="${n===7?250:300}" height="${n===7?379:340}" preserveAspectRatio="xMidYMin slice"/></g></g>`:'';
- const lvl=n===30?0:bound(Math.round(2.5+readiness(p)/9),0,4);
+ const injured=screen!=='album'&&g?.career?!!p.med:n===30;
+ const lvl=injured?0:bound(Math.round(2.5+readiness(p)/9),0,4);
  const name=ENAMES[n],position=slot<0?pos:POS[slot],stars=HIGHLIGHTS[n]||overall(n)>=83?5:overall(n)>=74?4:3;
  const star=`M0 -10L2.6 -3.4L10 -3.2L4 1.4L6.2 9L0 4.7L-6.2 9L-4 1.4L-10 -3.2L-2.6 -3.4Z`;
  const glint=`M0 -34L2 -4L17 -15L5 -1L37 0L4 2L13 13L2 5L0 36L-2 4L-14 15L-4 2L-33 0L-3 -2L-11 -12L-2 -4Z`;
@@ -4763,7 +6068,7 @@ function foilCard(n,slot,large,studio=false){
   <text x="59" y="117" font-size="35">${CARD_POS[position]||position}</text>
   <image href="${BADGE}" x="22" y="124" width="75" height="75"/>
   <rect x="29" y="204" width="56" height="60" fill="#060712" opacity=".89" rx="8" stroke-width="1"/>
-  <text x="57" y="250" font-size="${n===30?32:45}" fill="${['#ff4262','#ff972b','#ffe952','#75ff2b','#30f3ff'][lvl]}">${n===30?'伤':TIER[lvl]}</text>
+  <text x="57" y="250" font-size="${injured?32:45}" fill="${['#ff4262','#ff972b','#ffe952','#75ff2b','#30f3ff'][lvl]}">${injured?'伤':TIER[lvl]}</text>
   <g transform="rotate(${action?-9:0},150,313)">
    <path d="M-8 285H308V336H-8Z" stroke="none" fill="#06060b" opacity="${action?.96:.53}"/>
    <path d="M-5 284H305 M-5 336H305" stroke="${ref('edge')}" stroke-width="2"/>
@@ -4804,12 +6109,12 @@ function credits(){
 function cardClub(){return screen==='album'?catalogue:g.club}
 function playerTile(n,slot=-1,large=false,studio=false){
  const [name]=SQUAD[n],p=cardClub().squad[n],special=HIGHLIGHTS[n];
- const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${foilCard(n,slot,large,studio)}</span>`;
+ const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
  const cls=`pcard ${special?'special':''}`;
  return large?`<div class="${cls} jumbo">${content}</div>`:`<button class="${cls}" data-act="profile:${n}" aria-label="${name}，总评 ${overall(n)}，体能 ${p.energy}，士气 ${p.mood}，状态 ${FORM[p.form+2]}">${content}<span class="cnname">${name}</span><span class="fitness">体 ${p.energy}　士 ${p.mood}</span></button>`;
 }
 function matchPhotos(n){
- const list=[...(PHOTOS[n].gallery||[])];
+ const list=[...(PHOTOS[n]?.gallery||[])];
  if(SPECIAL[n])list.push(PHOTOS[SPECIAL[n]]);
  if(n===9)list.push(PHOTOS[236]);
  return list;
@@ -4825,7 +6130,7 @@ function gallery(n,i=0){
 function profile(n,studio=false){
  const club=cardClub(),p=club.squad[n],h=HIGHLIGHTS[n],slot=screen==='camp'?draft.slice(2,13).indexOf(n):-1;
  const options=slot<0||g.role!=='coach'?[]:(g.staff?eligible(g,slot):POOL[slot]).filter(x=>!draft.slice(2,13).includes(x));
- const hint=n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
+ const hint=screen!=='album'&&g?.career?(ruledOut(g,n)||(p.risk?'复出观察期，建议控制在 60 分钟内。':p.energy<65?'体能吃紧，建议轮休。':'可出场。')):n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
  modal(`${SQUAD[n][0]} · ${SQUAD[n][1]}`,`${playerTile(n,-1,true,studio)}
  <div class="lookswitch">${SPECIAL[n]||n===7?`<button class="viewgallery" data-act="face:${n}:${studio?0:1}">${studio?'切回高光卡':'官方定妆照'}</button>`:''}${matchPhotos(n).length?`<button class="viewgallery" data-act="photo:${n}:0">球场影集 · ${matchPhotos(n).length} 张 ${icon('go',16)}</button>`:''}</div>
  <div class="skillset">${(SQUAD[n][1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${SQUAD[n][i+2]}</b></span>`).join('')}</div>
@@ -4894,7 +6199,7 @@ function clubCommand(cmd,val,idx){
   case 'bus':modal('大巴堵在卡灵顿 · 试玩',matchBulletin(true));break;
   case 'tryreply':{
    const [title,msg,m,f,e]=bulletin({current:{id:'P14'},club:catalogue}).options[+val];
-   modal(title,`<p>${msg}</p><p>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(e)}</p><p>试玩不写入存档。四场或七场模式里，这个决定会带进考文垂一战。</p>${button('choose','进入赛程','red full')}${button('bus','再试一次','full')}`);break;
+   modal(title,`<p>${msg}</p><p>全队士气 ${signed(m)}　球迷 ${signed(f)}　体能 ${signed(e)}</p><p>试玩不写入存档。完整赛季、四场或七场模式里，这个决定会带进考文垂一战。</p>${button('choose','进入赛程','red full')}${button('bus','再试一次','full')}`);break;
   }
   case 'reply':commit(g,+val);showGame();break;
   case 'subin':draft[+idx+2]=+val;if(g.staff&&draft[9]!==8)draft[14]&=~16;render(false);notify(SQUAD[+val][0]+' 进入首发');break;
@@ -4942,24 +6247,24 @@ function tacticsUI(xi){
  <section class="calls">
  <b class="forecast">情报　${r[0]}</b><p>${SEASON[m.id].clue}</p>
  <div class="formations">${SHAPES.map(([name,f],i)=>`<button class="chip ${i===shape?'chosen':''}" data-act="plan:13:${i}" aria-pressed="${i===shape}">${name}<small>${f}</small></button>`).join('')}</div>
- <div class="analysis-strip"><b>${shape===r[2]?'对位有利':shape===r[3]?'容易被针对':'对位均衡'}</b>　${s[2]}${s[3]}<br>${flagged(draft[14],3)?'录像预警 · 下半场'+r[1]+'。':'录像课可提前查看下半场对手的变化。'}</div>
+ <div class="analysis-strip"><b>${shape===r[2]?'对位有利':shape===r[3]?'容易被针对':'对位均衡'}</b>　${s[2]}${s[3]}${g.career&&g.done.slice(-4).filter(v=>v.scheme===shape).length>=2?'<br>对手已研究过这套打法，继续沿用会被针对。':''}<br>${flagged(draft[14],3)?'录像预警 · 下半场'+r[1]+'。':'录像课可提前查看下半场对手的变化。'}</div>
  ${[PRESS,DRILLS,['平常心','减压','施压']].map((list,i)=>`<div class="trainrow"><b>${['强度','热身','训话'][i]}</b>${list.map((v,j)=>chip(`plan:${[0,1,15][i]}:${j}`,v,draft[[0,1,15][i]]===j)).join('')}</div>`).join('')}
  <p>${['回收降低攻守节奏','均衡兼顾体能和进攻','高压增加机会、身后空当和吃牌风险'][draft[0]]}，外场踢满基础消耗 ${[28,38,52][draft[0]]}。${['首发恢复 7 体能。','配合提升衔接，士气 +4，体能 −2。','加强终结，首发体能 −5。'][draft[1]]}${['','减压能拉起低士气球员。','施压争开局，低士气队员可能紧张，末段容易乏力。'][draft[15]]}</p>
  </section></div>`;
 }
 function rosterUI(xi){
  const comp=compOf(g.current.id);
- const unavailable=numbers.filter(n=>ruledOut(g,n)),risk=xi.filter(n=>g.club.squad[n].yellow[comp]===(comp==='英超'?4:3));
+ const unavailable=rosterIds(g).filter(n=>ruledOut(g,n)),risk=xi.filter(n=>g.career?oneYellowAway(g,n,comp):g.club.squad[n].yellow[comp]===(comp==='英超'?4:3));
  const tired=xi.filter(n=>g.club.squad[n].energy<70);
  return `<div class="coach-head"><b>首发名单 · ${xi.length} 人</b>${g.role==='coach'?button('recommend','按状态轮换'):''}</div>
  <p>${g.role==='coach'?'点球员卡选择替补。兼任其他位置时，个人表现会略有折损。':'首发由主帅决定。'}${risk.length?'再吃一黄将停赛 · '+risk.map(n=>SQUAD[n][0]).join('、')+'。':''}${tired.length?'体能告急 · '+tired.map(n=>SQUAD[n][0]).join('、'):''}</p>
  <div class="absences">${unavailable.map(n=>`<span>${SQUAD[n][0]} · ${ruledOut(g,n)}</span>`).join('')}</div>
  <div class="cardgrid">${xi.map((n,i)=>playerTile(n,i)).join('')}</div>
- <p>开局黄牌、欧冠报名限制和新增伤停均为模拟设定。英超前 19 轮累计 5 黄停赛一轮，欧冠联赛阶段第 4、6、8 黄停赛。两黄变红后少打一人，本篇按同项赛事停一场结算。</p>`;
+ <p>${g.career?'伤停以医疗报告为准。国内红牌跨英超与联赛杯执行，欧战另计。点击医疗与停赛查看全部规则。':'开局黄牌、欧冠报名限制和新增伤停均为模拟设定。英超前 19 轮累计 5 黄停赛一轮，欧冠联赛阶段第 4、6、8 黄停赛。两黄变红后少打一人，本篇按同项赛事停一场结算。'}</p>`;
 }
 function weekUI(){
- const w=WEEKS[g.current.id],spent=g.staff.weeks[w],mask=draft[14];
- return `<div class="coach-head"><b>${WEEK_LABELS[w]}　行动 ${selectedTasks(spent|mask).length}/2</b><small>同周赛程共享</small></div>
+ const w=teamWeek(g),spent=g.staff.weeks[w],mask=draft[14];
+ return `<div class="coach-head"><b>${g.career?TEAM_WEEKS[w]:WEEK_LABELS[w]}　行动 ${selectedTasks(spent|mask).length}/2</b><small>同周赛程共享</small></div>
  <p>每个自然周两次安排，同周双赛可以留点。开球时结算，未使用的点数下周清零。训练和首发热身单独计算。</p>
  <div class="agendas">${TASKS.map(([t,d],i)=>{
  const done=flagged(spent,i),chosen=flagged(mask,i);
@@ -4971,10 +6276,11 @@ function weekUI(){
 function staffPrep(){
  const m=g.current,s=SEASON[m.id],xi=draft.slice(2,13),prior=g.club.history.find(e=>e.id===m.id);
  const after=m.id==='U06'?['球迷代表寄来了回信，队长把它钉在白板上。','记者还在问那扇没摇下来的车窗。','热身时，看台唱起了录音里那首歌。'][g.club.news[1]]:'';
- const warning=xi.filter(n=>g.club.squad[n].energy<70).length,week=WEEKS[m.id];
+ const warning=xi.filter(n=>g.club.squad[n].energy<70).length,week=teamWeek(g);
  const remaining=2-selectedTasks(g.staff.weeks[week]|draft[14]).length;
  return `${head('比赛中心')}<section class="staffbook">
  <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
+  ${g.career?careerDesk():''}
  ${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}
@@ -4987,7 +6293,7 @@ function liveFeed(m){
  const a=totals(m,0),b=totals(m,1);
  const [u,v]=scoreOf(m);
  const feed=m.log.filter(t=>t.includes('′')||t.startsWith('半场'));
- const recent=feed.filter(t=>t.includes('进球')||t.includes('变红')).at(-1);
+ const recent=feed.filter(t=>t.includes('进球')||t.includes('变红')||t.includes('红牌')).at(-1);
  return `<details class="livefeed"><summary>场边快报　射门 ${a[0]}–${b[0]}　xG ${a[2]}–${b[2]}${recent?`<small>${recent}</small>`:''}</summary>
  <p>射正 ${a[1]}–${b[1]}　近门机会 ${m.dangers.join('–')}</p>
  ${m.minute>=60&&u!==v?`<p>${u>v?'对手前提压迫，身后有反击空间。':'对手收紧防线，开始控制比赛节奏。'}</p>`:''}
@@ -5000,6 +6306,7 @@ function staffSignal(){
  return `<div class="desk-note">${m.minute>=45?'对手变招 · '+RIVALS[m.id][1]:'对手 · '+RIVALS[m.id][0]}　${planMatchup(m,m.scheme,m.minute+1)<0?'当前阵型受压':planMatchup(m,m.scheme,m.minute+1)>0?'对位有利':'对位均衡'}
  ${tired.length?'<br>体能低 · '+tired.map(n=>SQUAD[n][0]).join('、'):''}
  ${alert.length?'<br>已有黄牌 · '+alert.join('、'):''}
+ ${m.rivalOff?'<br>对手红牌减员 · 10 人应战':''}
  ${Object.keys(m.off).length?`<br>红牌减员 · 场上 ${xi.filter(Boolean).length} 人`:''}
  ${m.minute<=70&&flagged(m.mask,4)&&xi.includes(8)?'<br>队长等你履行 70′ 前换下的约定。':''}</div>`;
 }
@@ -5054,7 +6361,7 @@ function manageAction(cmd,val){
  case 'staffpage':staffPage=+val;render(false);break;
  case 'taskpick':{
   const mask=draft[14]^(1<<+val);
-  if(selectedTasks(mask|g.staff.weeks[WEEKS[g.current.id]]).length>2){notify('本周仅两点，先取消一项安排');return}
+  if(selectedTasks(mask|g.staff.weeks[teamWeek(g)]).length>2){notify('本周仅两点，先取消一项安排');return}
   draft[14]=mask;render(false);break;
  }
  case 'manage':modal('临场指挥 · '+g.current.minute+'′',changePanel());break;
@@ -5064,7 +6371,169 @@ function manageAction(cmd,val){
   commit(g,action);showGame();break;
  }
  case 'audit':audit();break;
+ default:careerAction(cmd,val);break;
  }
+}
+
+function oneYellowAway(g,n,comp){
+ const p=g.club.squad[n],r=roundOf(g.current.id),y=p.yellow[comp];
+ if(comp==='英超')return y===4&&r<=19||y===9&&r<=32||y===14;
+ return comp==='欧冠'?y>=3&&y%2===1:y===1;
+}
+function jerseyCard(n){
+ return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${n}</strong><em>${SQUAD[n][8]}</em></span>`;
+}
+function careerDesk(){
+ const c=g.career,u=leagueSnapshot(g).team,w=windowNow(g);
+ const out=registered(g).filter(n=>g.club.squad[n].med||Object.values(g.club.squad[n].red).some(Boolean)||Object.values(g.club.squad[n].ban).some(Boolean));
+ const next=fixtures(g)[g.done.length+1];
+ return `<div class="clubdesk">
+ <button data-act="office"><small>${w?w+'开放':'合同管理'}</small><b>转会与合同</b><span>${gameMoney(c.fund)} 可用</span></button>
+ <button data-act="doctor"><small>${out.length?'伤停 '+out.length+' 人':'无伤停'}</small><b>医疗与停赛</b><span>${next?nextGap(g)+' 天后再战':'赛季收官'}</span></button>
+ <button data-act="league"><small>${u.p?'第 '+u.rank+' 名':'未开赛'}</small><b>英超积分榜</b><span>${u.p} 场 · ${u.pts} 分</span></button>
+ </div><div class="delegate"><span>${g.current.id==='P01'?'8.25 巴莱巴将报到，已预留周薪':g.current.id==='P02'?'巴莱巴已报到 · 夏窗最后一次报价':g.current.id==='P19'?'冬窗开启 · 2 月 1 日截止':g.current.id==='P23'?'冬窗最后一次报价':next?'下场 '+SEASON[next].date+' · '+SEASON[next].opp:'联赛最后一轮'}</span><button data-act="assistant">委托助教本场 ›</button></div>`;
+}
+function careerResult(g,m){
+ const c=g.career,u=leagueSnapshot(g).team,s=SEASON[m.id],[a,b]=scoreOf(m);
+ const changed=m.log.filter(l=>/伤|复出|停 \d|停 \d+ 场|康复|休息|次机会|复审|价签|触球的价格|红牌/.test(l));
+ const title=m.id==='P38'?`联赛收官 · 第 ${u.rank} 名`:m.id==='P15'?'圣诞前复盘':m.pens?'点球大战 '+m.pens.join('–'):a>b?'赢下比赛':a===b?'战成平局':'没能拿下';
+ const detail=m.id==='P38'?`${u.w} 胜 ${u.d} 平 ${u.l} 负，进 ${u.gf} 球，失 ${u.ga} 球。${u.rank===1?'英超冠军！':u.rank>17?'跌入降级区。':'赛季共拿到 '+u.pts+' 分。'} 欧冠联赛阶段 ${c.eu} 分。`:
+ m.id==='P15'?`15 轮 ${u.pts} 分，第 ${u.rank} 名，净胜球 ${signed(u.gd)}。相比原赛季的 11 分，变化 ${signed(u.pts-11)} 分。接下来对阵阿森纳。`:
+ s.comp==='联赛杯'?`联赛杯 · ${c.cup}。杯赛不计入联赛。`:s.comp==='欧冠'?`欧冠已得 ${c.eu} 分。英超仍为 ${u.pts} 分。`:
+ `英超 ${u.p} 轮 ${u.pts} 分，排名第 ${u.rank}，净胜球 ${signed(u.gd)}。${s.base?'原赛季本场 '+s.base.join('–')+'。':''}`;
+ return [title,detail,changed.join(' ')||`董事会信任 ${g.staff.board}　更衣室凝聚 ${g.staff.unity}　球迷支持 ${g.club.fans}`];
+}
+function careerSchedule(){
+ const c=g.career,played=games(g),stage=c.checkpoint;
+ const rows=fixtures(g).map((id,i)=>{
+  const s=SEASON[id],m=played[i];
+  return `<button class="fixture ${id===g.current.id?'nowgame':''}" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${roundOf(id)?'英超 '+roundOf(id):s.comp}</span><b>${s.opp} · ${s.home?'主':'客'}${['K04','K05'].includes(id)?'⁕':''}</b><span>${m?scoreOf(m).join('–')+(m.pens?' 点':'')+' ›':i===g.done.length?'本场':'待赛'}</span></button>`;
+ });
+ modal('2026/27 · 赛季日历',`${button('league','英超积分榜 · 20 队','full')}${button('leaders','队内数据 · 出场 / 进球 / 助攻','full')}
+ <p>已完成 ${played.length}/${rows.length} 场　·　欧冠 ${c.eu} 分<br>联赛杯 · ${c.cup}</p>
+ <p>${c.review||'11.12 董事会复审 · 前十轮目标 14 分。'}<br>${stage?`圣诞档案 · 第 ${stage.rank}，${stage.pts} 分，净胜球 ${signed(stage.gd)}`:'第 15 轮后保留圣诞前成绩。'}</p>
+ <p class="fine">含全部联赛、欧冠联赛阶段及联赛杯至八强。⁕ 为杯赛晋级后追加的架空对阵。后半程赛期按初始赛历模拟。</p>
+ ${played.length?`<details ${played.length===rows.length?'open':''}><summary>已赛战报 · ${played.length} 场</summary>${rows.slice(0,played.length).join('')}</details>`:''}${rows.slice(played.length).join('')}`);
+}
+function leagueView(r=leagueRound(g)){
+ const last=leagueRound(g),{rows,matches,team}=leagueSnapshot(g,r);
+ const results=r?matches.slice(-10):[];
+ modal('英超积分榜',`<div class="ranknav">${r>0?button('league:'+(r-1),'‹ 上轮'):'<span></span>'}<b>${r?'第 '+r+' 轮 / 38':'揭幕前'}</b>${r<last?button('league:'+(r+1),'下轮 ›'):'<span></span>'}</div>
+ <table class="league"><thead><tr>${'名 队名 赛 胜 平 负 进 失 净 分'.split(' ').map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>
+ ${rows.map(v=>`<tr class="${v.id==='MUN'?'united':''} ${v.rank>17?'bottom3':''}">${[v.rank,LEAGUE_NAMES[v.id],v.p,v.w,v.d,v.l,v.gf,v.ga,signed(v.gd),v.pts].map(a=>`<td>${a}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="fine">按积分、净胜球、进球数排序，同值并列。每轮全部结算，杯赛不计分。前 15 轮其他球队沿用策划数据，之后模拟赛果。</p>
+ ${r?`<h4>第 ${r} 轮 · 10 场赛果</h4><p>曼联近况　${team.form.slice(-5).map(v=>({w:'胜',d:'平',l:'负'})[v]).join('　')}</p>${results.map(m=>`<div class="leaguepair"><span>${LEAGUE_NAMES[m.h]}</span><b>${m.x} – ${m.y}</b><span>${LEAGUE_NAMES[m.a]}</span></div>`).join('')}`:''}
+ ${button('schedule','赛程与战报','full')}`);
+}
+function budgetLine(){
+ const c=g.career;
+ return `<div class="balance"><span>可用资金<b>${gameMoney(c.fund)}</b></span><span>周薪余量<b>£${remainingPay(g)}k</b></span><span>下季应付<b>${gameMoney(c.deferred)}</b></span></div>`;
+}
+function marketView(tab=0,msg=''){
+ const c=g.career,w=windowNow(g),manager=g.role==='coach';
+ const playerRow=(n,subtitle,action,btn)=>`<button class="dealrow" ${action?`data-act="${action}"`:'disabled'}><strong>${overall(n)}</strong><span><b>${SQUAD[n][0]} · ${SQUAD[n][1]}</b><small>${subtitle}</small></span><em>${btn}</em></button>`;
+ let items;
+ if(tab===0){
+  items=Object.keys(RECRUITS).map(Number).filter(n=>!c.contracts[n]).map(n=>{
+   const o=activeOffer(g,n),a=RECRUITS[n];
+   return playerRow(n,`${a[2]} · ${a[3]} 岁 · ${a[0][8]}<br>估价 £${a[4]}m　周薪 £${a[5]}k`,manager&&w&&!o.closed?'deal:'+n:'',o.closed?'已退出':!w?'休市':o.fee?'谈合同 ›':o.round?'再报价 ›':'报价 ›');
+  }).join('')||'<p>已签下全部目标。</p>';
+ }else if(tab===1){
+  items=registered(g).sort((a,b)=>c.contracts[a].end-c.contracts[b].end||c.contracts[b].wage-c.contracts[a].wage).map(n=>{
+   const t=c.contracts[n],closed=activeOffer(g,n).closed;
+   return playerRow(n,`£${t.wage}k / 周 · ${t.end} 年 · ${STATUS_NAMES[t.role]}${t.renewed?`<br>本期 ${t.apps%5} 次机会，首发 ${t.starts} 次 · 士气 ${g.club.squad[n].mood}`:''}`,manager&&!t.renewed&&!closed?'deal:'+n:'',t.renewed?'已签':closed?'暂停':t.end===2027?'即将到期 ›':'续约 ›');
+  }).join('');
+ }else if(tab===2){
+  items=registered(g).filter(n=>BUYERS[n]&&!c.contracts[n].renewed).map(n=>{
+   const [club,price]=BUYERS[n],closed=activeOffer(g,n).closed;
+   return playerRow(n,`${club} · 报价 £${price}m<br>腾出 £${c.contracts[n].wage}k / 周`,manager&&w&&!closed?'sell:'+n:'',closed?'已退出':!w?'休市':'谈售价 ›');
+  }).join('')||'<p>暂无意向买家。</p>';
+ }else items=c.ledger.map(t=>`<p class="review-line">${t}</p>`).join('')||'<p>暂无交易记录。</p>';
+ modal('转会与合同',`${budgetLine()}<p class="fine">${manager?'':'当前身份仅可查阅。'}${SEASON[g.current.id].date} · ${w?w+'开放':'休市，可续约'}　夏窗至 9.01，冬窗 1.01 – 2.01。每场备战时办理。虚构引援及模拟薪资，k 为千，m 为百万英镑。</p>
+ <div class="dealnav">${['引援','合同','出售','记录'].map((label,i)=>chip('office:'+i,label,tab===i)).join('')}</div>
+ ${msg||c.message?`<p class="negotiation">${msg||c.message}</p>`:''}
+ ${tab===1?`<p class="fine">已用周薪 £${weeklyCost(g)}k / £${c.cap}k${g.current.id==='P01'?'，另为巴莱巴预留 £145k':''}。每五次可出场机会检查一次首发承诺，轮换至少 1 次，主力 3 次，核心 4 次。</p>`:tab===2?'<p class="fine">每季最多售出三人，伤员暂缓体检。已续约球员本季不再出售。</p>':''}${items}`);
+}
+function dealView(n,sell=false,msg=''){
+ const c=g.career,t=c.contracts[n],o=activeOffer(g,n),a=RECRUITS[n],terms=!sell&&(t||o.fee),ask=agentRequest(g,n);
+ const num=(id,label,v,lo,hi)=>`<label>${label}<input id="${id}" type="number" inputmode="numeric" min="${lo}" max="${hi}" value="${v}"></label>`;
+ const select=(id,label,opts,index)=>`<label>${label}<select id="${id}">${opts.map((v,i)=>`<option value="${i}" ${i===index?'selected':''}>${v}</option>`).join('')}</select></label>`;
+ const fields=sell?`${num('money','总价 · £m',o.ask||BUYERS[n][1],1,110)}`:
+ terms?`${num('money','周薪 · £k',Math.ceil(ask.wage*(1.06-.025*o.round)),5,400)}${num('bonus','签字费 · £m',0,0,12)}${num('years','到 6 月 · 合同年数',ask.years,1,5)}${select('status','出场承诺',STATUS_NAMES,ask.role)}`:
+ `${num('money','总报价 · £m',o.ask||a[4],1,140)}${select('later','付款方式',['全额现付','25%','50%'],0)}`;
+ const intro=sell?`${BUYERS[n][0]}愿出 £${BUYERS[n][1]}m。报价被接受后立即离队。`:
+ terms?`${t?`现有合同至 ${t.end} 年，周薪 £${t.wage}k。续约须延长年限。`:`成交时扣除 ${gameMoney(o.fee)}，另有 ${gameMoney(o.later)} 延后支付。下一场起注册，冬窗新援不参加欧冠联赛阶段。`} 经纪人期望周薪约 £${ask.wage}k，${STATUS_NAMES[ask.role]}待遇。承诺会影响士气。`:
+ `${a[2]} · ${a[3]} 岁 · ${a[0][8]}。估价 £${a[4]}m，预计周薪 £${ask.wage}k。分期会抬高要价，累计延期上限 £40m。双方签字后才扣款。`;
+ modal(`${SQUAD[n][0]} · ${sell?'谈售价':t?'续约':terms?'个人待遇':'俱乐部报价'}`,`${budgetLine()}<p>${intro}</p>
+ ${!t?`<div class="skillset">${['速度','射门','传球','盘带','防守','身体'].map((k,i)=>`<span>${k}<b>${a[0][i+2]}</b></span>`).join('')}</div>`:''}
+ ${msg?`<p class="negotiation">${msg}</p>`:''}
+ <div class="termgrid">${fields}</div><p id="mathline" class="negotiation"></p><p class="fine">第 ${o.round+1} / 3 次报价 · 整数填写，谈崩后对方会暂停谈判。合同按 2027 年 6 月为第 1 年到期日。</p>
+ <div class="row">${button('office:'+(sell?2:t?1:0),'返回')}${button((sell?'sold':terms?'terms':'bid')+':'+n,sell?'确认售价':terms?'提交合同':'提交报价','red')}</div>`);
+ const update=()=>{
+  const amount=$('#money').valueAsNumber;
+  const cash=terms?(o.fee||0)+$('#bonus').valueAsNumber*1000:sell?-amount*1000:amount*(100-Number($('#later').value)*25)*10;
+  const balance=c.fund-cash;
+  const pay=remainingPay(g)+(t?.wage||0)-(terms?amount:0);
+  $('#mathline').textContent=!Number.isFinite(balance+pay)?'请填入完整数字':balance<0||pay<0?'本次方案超出预算':`成交后余款 ${gameMoney(balance)} · ${terms||sell?'可用周薪 £'+pay+'k':'下季累计应付 '+gameMoney(c.deferred+amount*1000-cash)}`;
+ };
+ $('.termgrid').oninput=update;update();
+}
+function seasonLeaders(){
+ const rows=rosterIds(g).map(n=>({n,...g.club.squad[n]})).filter(p=>p.mins).sort((a,b)=>b.goals-a.goals||b.assists-a.assists||b.mins-a.mins);
+ modal('队内数据',`<p>各项赛事合计 · 包含已离队球员</p><table class="league"><thead><tr><th>号</th><th>球员</th><th>首发</th><th>分钟</th><th>进球</th><th>助攻</th></tr></thead><tbody>
+ ${rows.map(p=>`<tr><td>${p.n}</td><td>${SQUAD[p.n][0]}${g.career.sold[p.n]?'＊':''}</td><td>${games(g).filter(m=>m.xi.includes(p.n)).length}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td></tr>`).join('')}</tbody></table>
+ ${rows.length?'':'<p>首场结束后更新。</p>'}${button('schedule','返回赛程','full')}`);
+}
+function medicalView(msg=''){
+ const c=g.career,roster=registered(g),ps=g.club.squad;
+ const hurt=roster.filter(n=>ps[n].med||ps[n].risk);
+ const bans=roster.filter(n=>Object.values(ps[n].red).some(Boolean)||Object.values(ps[n].ban).some(Boolean));
+ const names=n=>`<b>${SQUAD[n][0]} · ${SQUAD[n][1]}</b>`;
+ const near=roster.filter(n=>oneYellowAway(g,n,compOf(g.current.id)));
+ modal('医疗与停赛',`<p>随队报告 · ${SEASON[g.current.id].date}　${gameMoney(c.fund)} 可用</p>
+ ${msg?`<p class="negotiation">${msg}</p>`:''}
+ <h4>伤病与复出 · ${hurt.length} 人</h4>
+ ${hurt.map(n=>{
+  const a=ps[n].med;
+  if(!a)return `<p>${names(n)}<br>复出观察还剩 ${ps[n].risk} 场，超过 60 分钟会增加复发风险。</p>`;
+  const target=fixtures(g).slice(g.done.length+1).find(id=>{
+   const gap=matchDay(id)-matchDay(g.current.id);
+   return gap+(a.plan===1?Math.floor((a.extra+gap)/4):0)>=a.left;
+  });
+  return `<div class="injury">${names(n)}<p>${a.title} · 余 ${a.left} 天 · ${['常规','专项','保守'][a.plan]}<br>${target?'预计 '+SEASON[target].date+' 可出战'+SEASON[target].opp:'预计本赛季无法再上阵'}</p><progress max="${a.days}" value="${a.days-a.left}"></progress>
+  ${a.setAt!==g.current.id&&g.role==='coach'?`<div class="row">${a.plan!==2?button('rest:'+n,'保守恢复'):''}${a.plan!==1?button('rehab:'+n,'专项 £150k','red'):''}</div>`:''}</div>`;
+ }).join('')||'<p>目前没有伤员。密集赛程下，连续首发和高压逼抢会增加风险。</p>'}
+ <p class="fine">伤病按比赛间隔天数恢复。专项康复加快约 25%，复出观察 3 场。保守恢复免费，复出体能更好，观察 1 场。常规为 2 场。</p>
+ <h4>停赛 · ${bans.length} 人</h4>
+ ${bans.map(n=>`<p>${names(n)}<br>${Object.entries({'国内红牌':ps[n].red.domestic,'欧战红牌':ps[n].red.europe,...ps[n].ban}).filter(([,v])=>v).map(([k,v])=>`${k} ${v} 场`).join(' · ')}</p>`).join('')||'<p>目前无人停赛。</p>'}
+ <p>本场再吃一黄将停赛　${near.map(n=>SQUAD[n][0]).join('、')||'无'}</p>
+ <p class="fine">模拟规则 · 两黄或破坏明显进球机会停 1 场，严重犯规停 3 场。国内红牌跨英超和联赛杯，欧战单算。英超前 19 轮 5 黄、前 32 轮 10 黄、赛季 15 黄分别停 1、2、3 场。联赛杯 2 黄，欧冠第 4、6、8 黄停 1 场。</p>`);
+}
+function careerAction(cmd,val){
+ if(!g)return;
+ const n=Number(val),c=g.career,field=k=>$('#'+k).valueAsNumber,select=k=>Number($('#'+k).value);
+ if(cmd==='league')return leagueView(val===undefined?undefined:n);
+ if(cmd==='leaders')return seasonLeaders();
+ if(cmd==='office')return marketView(n||0);
+ if(cmd==='doctor')return medicalView();
+ if(cmd==='deal'||cmd==='sell')return dealView(n,cmd==='sell');
+ if(cmd==='assistant')return modal('委托本场比赛？',`<p>助教将重新挑选首发、制定战术并临场换人。已经办理的交易和康复方案保留，赛果及伤停会计入本赛季。</p><div class="row">${button('close','自己带队')}${button('delegate','委托并看战报','red')}</div>`);
+ if(cmd==='delegate'){commit(g,[-4]);showGame();return}
+ let action,tab=0;
+ switch(cmd){
+  case 'bid':action=[-2,0,n,field('money'),select('later')*25];break;
+  case 'terms':action=[-2,1,n,field('money'),field('bonus'),field('years'),select('status')];tab=c.contracts[n]?1:0;break;
+  case 'sold':action=[-2,2,n,field('money')];tab=2;break;
+  case 'rest':case 'rehab':action=[-3,n,cmd==='rest'?2:1];break;
+  default:return;
+ }
+ try{commit(g,action)}catch(e){return action[0]===-3?medicalView(e.message):dealView(n,cmd==='sold',e.message)}
+ if(c.sold[n]&&draft.slice(2,13).includes(n))draft.splice(2,11,...autoXI(g));
+ save();render(false);
+ if(action[0]===-3)return medicalView(c.message);
+ const o=activeOffer(g,n);
+ if(!o.closed&&(o.fee||o.round))return dealView(n,cmd==='sold',c.message);
+ marketView(tab,c.message);
 }
 
 // OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
@@ -5081,6 +6550,7 @@ function checksum(bits,width=52){
   return crc;
 }
 function encode(a){
+  if(a.mode==='summer')return encodeCareer(a);
   if(a.moves)return encodeStaff(a);
   if(a.orders)return encodeClub(a);
   // 七场线的 17 项二选一操作用最高位的 1 标记长度，旧 12 位码按原格式读取。
@@ -5102,6 +6572,7 @@ function encode(a){
   return code.match(/.{4}/g).join('-');
 }
 function decode(raw){
+  if(raw.trim().startsWith('L7.'))return decodeCareer(raw.trim());
   if(raw.trim().startsWith('M6.'))return decodeStaff(raw.trim());
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   if(str.length>=13&&str[0]==='R')return decodeClub(str);
@@ -5148,7 +6619,7 @@ let incoming=null, challenger=null;
 function challengeDialog(){
   const url=SITE+'#duel='+encode(archive(g));
   modal('发起角球挑战',`<div class="transfer">
-    <div class="scan">${qrGraphic(url)}</div>
+    <div class="scan">${url.length>1600?"赛季进度较长，请复制链接":qrGraphic(url)}</div>
     <b>90+3′　曼联 1–2 水晶宫</b>
     <p>让朋友用相同的身份、站位和随机种子试一次。完成两次选择后，才会看到你的路线和比分。</p>
     ${button('copyDuel','复制挑战链接','red full')}
@@ -5162,13 +6633,13 @@ function transferDialog(k){
   const url=SITE+(code?'#play='+code:'');
   modal(a?'换设备玩':'分享游戏',`<div class="transfer">
     ${a&&items.length>1?`<select aria-label="选择要带走的存档" id="slot">${items.map(i=>`<option value="${i}" ${i===slot?'selected':''}>${MODES[i].name} · ${ROLES[saved[i].game.role]}</option>`).join('')}</select>`:''}
-    <div class="scan">${qrGraphic(url)}</div>
+    <div class="scan">${url.length>1600?"赛季进度较长，请复制链接":qrGraphic(url)}</div>
     <b>${a?`${MODES[slot].name} · ${ROLES[a.role]} · ${a.moves?.length??(a.log.length+(a.news?.length||0)+(a.orders?.length||0))} 次决定`:'用手机浏览器扫码打开'}</b>
     ${a?`<div class="passcode">${code}</div>`:''}
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="700" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="8192" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
@@ -5194,11 +6665,11 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#coach'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
-    if(target==='coach'){mode='seven';role='coach';screen='setup';render()}
+    if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
     else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
     return;
@@ -5266,16 +6737,18 @@ function help(){
   modal('玩法与设置',`<p><b>先看球场，再下决定</b></p>
    <p>红色是曼联，向上进攻。第一次点击预览跑位与可能露出的空当，第二次点同一项，或点确认按钮执行。每场做两次决定，战报会列出每脚射门。</p>
    <p>角球教学使用固定样本，首问可点身份和防守站位切换情境。自由重赛按赛季内容库随机结算。同局重试保留原来的随机种子。</p>
+   <p>夏天重来从 8 月 22 日开始。主帅在赛前办理引援、出售、续约和伤病康复。助教可独立执教一场，赛果照常生效。赛程里能回看比赛、队内数据和历轮积分榜。</p>
    <p>七场接管从 11 月 18 日开始，五轮联赛目标 6 分。四场救火从 11 月 29 日接管。跑动越激进，下场越难持续冲刺。三场联赛拿到 4 分达标，欧冠单算。</p>
    <div class="row">${button('audio',prefs.audio?'音效已开':'音效已关','',prefs.audio?'sound':'mute')}${button('speed',prefs.fast?'已跳过动画':'动画已开','','motion')}</div>
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.6.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.7.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
+  if(g.career)return careerSchedule();
   const t=table(g);
-  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>
+  modal(MODES[g.mode].name,`<p>${g.mode==='seven'?'11.18 接手，10 轮 8 分。五轮英超目标 6 分':'11.29 接手，12 轮 8 分。三轮英超目标 4 分'}，同期基准 3 分。点已结束的场次可回看。</p>${button("league","英超积分榜 · 全部 20 队","full")}
     ${fixtures(g).map((id,i)=>{
       const s=SEASON[id],m=games(g)[i];
       return `<button class="fixture" ${m?`data-act="past:${i}"`:'disabled'}><span>${s.date}　${s.comp}</span><b>${s.opp}</b><span>${m?scoreOf(m).join('–')+'　›':g.done.length===i&&g.screen!=='story'?'进行中':'未开始'}</span></button>`;
@@ -5340,6 +6813,7 @@ function dispatch(act){
   }
   if(pop.open)pop.close();
   switch(cmd){
+    case 'close':break;
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
     case 'help':help();break;
@@ -5355,6 +6829,7 @@ function dispatch(act){
       if(saved.corner?.game.screen==='match'){g=replay(saved.corner.game);showGame()}
       else begin('corner','coach',93,true);
       break;
+    case 'summer':challenger=null;mode='summer';role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'choose':challenger=null;mode=preferredSeries();role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'chooseMode':mode=val;render(false);break;
     case 'chooseRole':role=val;render(false);break;

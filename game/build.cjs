@@ -3,10 +3,10 @@ const fs=require('node:fs'),path=require('node:path');
 process.chdir(__dirname);
 const read=x=>fs.readFileSync(x,'utf8');
 const cover=fs.readFileSync('assets/cover.webp');
-const script=read('assets/photos.js')+read('assets/qrcode.js')+'\n'+['season','cards','campaign','squad','debrief','staff','season-effects','engine','board','ui','foil','club-ui','staff-ui','transfer','control'].map(name=>read(`src/${name}.js`)).join('\n');
+const script=read('assets/photos.js')+read('assets/qrcode.js')+'\n'+['season','cards','campaign','squad','debrief','staff','fixtures','league','office','career','season-effects','engine','board','ui','foil','club-ui','staff-ui','career-ui','transfer','control'].map(name=>read(`src/${name}.js`)).join('\n');
 new Function(script);
 const html=read('src/shell.html')
-  .replace('/*STYLES*/',()=>read('src/game.css')+read('src/club.css')+read('src/staff.css'))
+  .replace('/*STYLES*/',()=>read('src/game.css')+read('src/club.css')+read('src/staff.css')+read('src/career.css'))
   .replace('<!--TITLE-->',()=>read('assets/title.svg'))
   .replace('/*GAME*/',()=>script);
 const dest=path.resolve('../index.html');

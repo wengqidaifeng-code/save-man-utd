@@ -1,6 +1,6 @@
 // 比分始终以本队在前存储。原稿的基准数据和模拟局势分开。
 const PACK='ot26-xmas.1', VERSION='0.1.0';
-const SEASON = Object.freeze({
+const SEASON = ({
   P11: {date:'11.22',comp:'英超',home:false,opp:'利物浦',base:[0,4],clock:['15′','67′'],span:[15,67,96],factor:1.28,weak:'control',clue:'两名边锋向内封线，转到弱侧能绕开第一道逼抢。'},
   U05: {date:'11.25',comp:'欧冠',home:false,opp:'葡萄牙体育',base:[2,2],clock:['中场','70′'],span:[45,70,94],factor:1.09,weak:'cover',clue:'对手把两翼拉得很开，只追着球跑会拖垮中场。'},
   P12: {date:'11.28',comp:'英超',home:true,opp:'布伦特福德',base:[0,4],clock:['32′','74′'],span:[32,74,95],factor:1.04,weak:'cover',clue:'第一下争顶不是终点，第二个人正从远端插进来。'},
@@ -13,9 +13,9 @@ const SEASON = Object.freeze({
 });
 const RUN=['P13','P14','U06','P15'];
 const NOVEMBER=['P11','U05','P12',...RUN];
-const isSeries=g=>g.mode==='rescue'||g.mode==='seven';
-const fixtures=g=>g.mode==='seven'?NOVEMBER:RUN;
-const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&a.log.length<(a.mode==='seven'?17:8)));
+const isSeries=g=>g.mode==='rescue'||g.mode==='seven'||g.mode==='summer';
+const fixtures=g=>g.career?g.career.calendar:g.mode==='seven'?NOVEMBER:RUN;
+const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&(a.mode==='summer'?!a.complete:a.log.length<(a.mode==='seven'?17:8))));
 const ROLES={coach:'主帅',player:'现役',rookie:'新援'};
 const MODES={
   seven:{name:'七场接管',tag:'11.18 换帅日',intro:'10 轮 8 分，排在第 18。四天后去安菲尔德，接着飞里斯本。圣诞前的五轮英超，你能拿到 6 分吗？',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['决定谁轮休、谁顶上。两场欧冠单独记账，别把联赛的腿跑空。','带队破压，决定什么时候交出球权。队友会记住你在更衣室说过的话。','争取站稳中场。两场欧冠没有报名，从看台找出下场能用的线索。']},

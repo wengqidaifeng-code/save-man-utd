@@ -68,25 +68,26 @@ function button(act,text,style='',sym=''){return `<button class="btn ${style}" d
 function heroEntry(k,title,desc,ico){
   const a=saved[k]?.game;
   const active=unfinished(a);
-  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
+  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':k==='summer'?'summer':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
 }
 function home(){
   return `<section class="home">${head('')}<div class="splash">
-    <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 圣诞前篇</div>
+    <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','完整英超 · 转会 / 续约 / 医疗','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
 function chip(act,text,active){return `<button class="chip ${active?'chosen':''}" data-act="${act}" aria-pressed="${active}">${text}</button>`}
 function setup(){
   const card=MODES[mode],i=teamIndex(role);
-  const a=saved[mode]?.game,canResume=unfinished(a);
+  const a=saved[mode]?.game,canResume=unfinished(a)||mode==='summer'&&a?.complete;
   return `${head('接过这支曼联')}<section class="setup pane">
     <div class="section-label">选择赛程</div>
+    <div class="switch summerline">${chip('chooseMode:summer','08.22　夏天重来 · 38 轮英超',mode==='summer')}</div>
     <div class="switch tracks">${['seven','rescue','C03','P10'].map(k=>chip('chooseMode:'+k,MODES[k].name,mode===k)).join('')}</div>
-    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
-    <h2>${mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
+    <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='summer'?'08.22 – 05.30':mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
+    <h2>${mode==='summer'?'夏窗还剩十天':mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
     <p>${card.intro}</p></div>
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
@@ -98,6 +99,7 @@ function setup(){
 function coachText(){
   const m=g.current,s=SEASON[m.id];
   if(g.staff&&g.role==='coach')return `${SHAPES[m.scheme][1]}　·　换人 ${m.subs}/5　·　窗口 ${m.windows}/3`;
+  if(g.career)return SEASON[m.id].clue;
   if(g.mode==='seven')return seasonSignal(g);
   if(g.mode==='corner')return m.actions.length?'普通换人已用完，只能调整场上站位。':`已用完 5 个换人名额　·　${DEFENCE[g.def][0]}`;
   if(g.mode==='C03')return `曼联半场换人 ${m.subs}/5　·　已用窗口 ${m.windows}/3`;
@@ -142,6 +144,7 @@ function match(){
   </section>`;
 }
 function jumpResult(m){
+  if(g.career)return careerResult(g,m);
   const score=scoreOf(m),s=SEASON[m.id];
   const win=score[0]>score[1],level=score[0]===score[1];
   if(g.mode==='corner'){
@@ -182,7 +185,7 @@ function comparison(m){
 function report(){
   const m=g.current,[title,detail,personal]=jumpResult(m);
   const totalsBySide=[totals(m,0),totals(m,1)];
-  const more=isSeries(g)&&m.id!=='P15';
+  const more=isSeries(g)&&g.done.length<fixtures(g).length-1;
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
@@ -196,6 +199,7 @@ function report(){
       ${m.actions.map(a=>`<div class="step"><b><span>${a.minute}</span>${a.title}<em>${a.after.join('–')}</em></b><p>${a.text}</p>${a.job?`<small class="task">${a.job}　${a.success?'✓ 达标':'未达标'}</small>`:''}<small>代价　${a.risk}</small></div>`).join('')}
       ${g.mode==='corner'?`<button class="text-button" data-act="other">另两条线路让出了什么 ${icon('go',16)}</button>`:isSeries(g)?`<button class="text-button" data-act="schedule">赛程与积分 ${icon('go',16)}</button>`:''}
       <div class="result-commands">
+        ${isSeries(g)?button('league','英超积分榜 · 全部 20 队','full'):''}
         ${g.mode==='corner'?button('challenge','发给朋友挑战','full'):''}
         ${more?button('next',nextLabel(),'red full','go'):g.mode==='corner'?button('choose','接过这支曼联','red full','book'):button('choose','再选赛程','red full','book')}
         <div class="row">${button('again',more?'从首场重来':'同局重试','','retry')}${g.mode==='corner'&&!challenger?button('random','自由重赛'):button('back','主菜单')}</div>

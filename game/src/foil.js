@@ -18,7 +18,8 @@ function foilCard(n,slot,large,studio=false){
  const id=SPECIAL[n]||n;
  const [x,y,scale,d]=CUT[id]||[0,0,1,''];
  const pose=action||classic?`<g transform="${n===8?'translate(7 132) scale(.59)':n===5?'translate(6 141) scale(.59)':''}"><g transform="translate(${x} ${y}) scale(${scale})" clip-path="${ref('cut')}"><image href="${n===7?MOUNT:PHOTOS[id].img}" width="${n===7?250:300}" height="${n===7?379:340}" preserveAspectRatio="xMidYMin slice"/></g></g>`:'';
- const lvl=n===30?0:bound(Math.round(2.5+readiness(p)/9),0,4);
+ const injured=screen!=='album'&&g?.career?!!p.med:n===30;
+ const lvl=injured?0:bound(Math.round(2.5+readiness(p)/9),0,4);
  const name=ENAMES[n],position=slot<0?pos:POS[slot],stars=HIGHLIGHTS[n]||overall(n)>=83?5:overall(n)>=74?4:3;
  const star=`M0 -10L2.6 -3.4L10 -3.2L4 1.4L6.2 9L0 4.7L-6.2 9L-4 1.4L-10 -3.2L-2.6 -3.4Z`;
  const glint=`M0 -34L2 -4L17 -15L5 -1L37 0L4 2L13 13L2 5L0 36L-2 4L-14 15L-4 2L-33 0L-3 -2L-11 -12L-2 -4Z`;
@@ -53,7 +54,7 @@ function foilCard(n,slot,large,studio=false){
   <text x="59" y="117" font-size="35">${CARD_POS[position]||position}</text>
   <image href="${BADGE}" x="22" y="124" width="75" height="75"/>
   <rect x="29" y="204" width="56" height="60" fill="#060712" opacity=".89" rx="8" stroke-width="1"/>
-  <text x="57" y="250" font-size="${n===30?32:45}" fill="${['#ff4262','#ff972b','#ffe952','#75ff2b','#30f3ff'][lvl]}">${n===30?'伤':TIER[lvl]}</text>
+  <text x="57" y="250" font-size="${injured?32:45}" fill="${['#ff4262','#ff972b','#ffe952','#75ff2b','#30f3ff'][lvl]}">${injured?'伤':TIER[lvl]}</text>
   <g transform="rotate(${action?-9:0},150,313)">
    <path d="M-8 285H308V336H-8Z" stroke="none" fill="#06060b" opacity="${action?.96:.53}"/>
    <path d="M-5 284H305 M-5 336H305" stroke="${ref('edge')}" stroke-width="2"/>

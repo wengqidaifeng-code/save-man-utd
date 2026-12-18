@@ -12,6 +12,7 @@ function checksum(bits,width=52){
   return crc;
 }
 function encode(a){
+  if(a.mode==='summer')return encodeCareer(a);
   if(a.moves)return encodeStaff(a);
   if(a.orders)return encodeClub(a);
   // 七场线的 17 项二选一操作用最高位的 1 标记长度，旧 12 位码按原格式读取。
@@ -33,6 +34,7 @@ function encode(a){
   return code.match(/.{4}/g).join('-');
 }
 function decode(raw){
+  if(raw.trim().startsWith('L7.'))return decodeCareer(raw.trim());
   if(raw.trim().startsWith('M6.'))return decodeStaff(raw.trim());
   const str=raw.toUpperCase().replace(/[-\s]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   if(str.length>=13&&str[0]==='R')return decodeClub(str);
@@ -79,7 +81,7 @@ let incoming=null, challenger=null;
 function challengeDialog(){
   const url=SITE+'#duel='+encode(archive(g));
   modal('发起角球挑战',`<div class="transfer">
-    <div class="scan">${qrGraphic(url)}</div>
+    <div class="scan">${url.length>1600?"赛季进度较长，请复制链接":qrGraphic(url)}</div>
     <b>90+3′　曼联 1–2 水晶宫</b>
     <p>让朋友用相同的身份、站位和随机种子试一次。完成两次选择后，才会看到你的路线和比分。</p>
     ${button('copyDuel','复制挑战链接','red full')}
@@ -93,13 +95,13 @@ function transferDialog(k){
   const url=SITE+(code?'#play='+code:'');
   modal(a?'换设备玩':'分享游戏',`<div class="transfer">
     ${a&&items.length>1?`<select aria-label="选择要带走的存档" id="slot">${items.map(i=>`<option value="${i}" ${i===slot?'selected':''}>${MODES[i].name} · ${ROLES[saved[i].game.role]}</option>`).join('')}</select>`:''}
-    <div class="scan">${qrGraphic(url)}</div>
+    <div class="scan">${url.length>1600?"赛季进度较长，请复制链接":qrGraphic(url)}</div>
     <b>${a?`${MODES[slot].name} · ${ROLES[a.role]} · ${a.moves?.length??(a.log.length+(a.news?.length||0)+(a.orders?.length||0))} 次决定`:'用手机浏览器扫码打开'}</b>
     ${a?`<div class="passcode">${code}</div>`:''}
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="700" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="8192" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
@@ -125,11 +127,11 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#coach'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
-    if(target==='coach'){mode='seven';role='coach';screen='setup';render()}
+    if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
     else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
     return;

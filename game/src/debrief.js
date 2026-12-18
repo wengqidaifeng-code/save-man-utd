@@ -8,7 +8,7 @@ function pressingIssue(g){
  const cautions=prev.cards.length;
  const tired=prev.ratings.filter(r=>r.end<40&&r.mins>=70);
  if(prev.log.some(t=>t.includes('超时，队长')))return ['captain','队长在等一个解释','你答应让 B 费在第 70 分钟前下场，他却继续留在场上。队友们都听见了那句承诺。','公开揽责 · 高层 −3，权威 +4','私下解释 · 队长士气 +7，凝聚 −2'];
- if(cautions>=4||prev.cards.some(c=>c.second))return ['cards','铲球还是卡线？',`上轮出现 ${cautions} 次黄牌判罚。对方分析师已经盯上前场的反抢。`,'收脚卡线 · 少犯规，放出传球空间','保持侵略性 · 争抢更多，吃牌风险增加'];
+ if(cautions>=4||prev.cards.some(c=>c.second||c.straight))return ['cards','铲球还是卡线？',`上轮出现 ${cautions} 次出牌判罚。对方分析师已经盯上前场的反抢。`,'收脚卡线 · 少犯规，放出传球空间','保持侵略性 · 争抢更多，吃牌风险增加'];
  if(back>=2)return ['far','录像停在第二根门柱',`上轮被对手在后点完成 ${back} 次头球。助教按下暂停键，画面里两个人同时冲向前点。`,'边锋回追 · 减少后点威胁，反击减速','中卫外扩 · 保护边路，弧顶留空'];
  if(us.length>=8&&xg-a>=.6)return ['finish','射门练到几点？',`上场 ${us.length} 脚射门、模拟 xG ${xg.toFixed(2)}，只进 ${a} 个。前锋坚持再留半小时。`,'前锋加练 · 终结更稳，体能 −6','放人回家 · 锋线体能 +5'];
  if(tired.length>=2)return ['tired','理疗室排起了队',`上场有 ${tired.length} 人至少踢了 70 分钟，终场体能低于 40。${SQUAD[tired[0].n][0]} 还在冰敷。`,'取消跑圈 · 疲劳球员体能 +6，开局慢热','照常合练 · 维持节奏，疲劳球员士气 −4'];

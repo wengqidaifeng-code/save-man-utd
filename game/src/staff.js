@@ -29,7 +29,7 @@ const TASKS=[
 const WEEKS={P11:0,U05:1,P12:1,P13:2,P14:2,U06:3,P15:3};
 const WEEK_LABELS=['11.16–22','11.23–29','11.30–12.06','12.07–13'];
 const staffSlots=[[1,12,22,45],[2,3,15,41],[4,5,15,26,6],[6,15,5,26,4,23],[23,13,41,3,2],[20,25,17,18,37],[37,18,17,39,7,25],[8,7,10,38,18,39],[9,10,31,7,13,16],[11,19,10,9,7],[19,16,31,9,7]];
-const compOf=id=>id[0]==='U'?'欧冠':'英超';
+const compOf=id=>id[0]==='U'?'欧冠':id[0]==='K'?'联赛杯':'英超';
 const spanOf=m=>SEASON[m.id].span||[60,82,94];
 const flagged=(mask,i)=>!!(mask&(1<<i));
 const selectedTasks=mask=>TASKS.map((t,i)=>i).filter(i=>flagged(mask,i));
@@ -42,6 +42,7 @@ function createStaff(g){
  }
 }
 function ruledOut(g,n,id=g.current.id){
+ if(g.career)return careerRestriction(g,n,id);
  const p=g.club.squad[n],comp=compOf(id);
  if(n===30)return '伤停观察';
  if(p.injury)return '伤停 '+p.injury+' 场';
@@ -50,13 +51,14 @@ function ruledOut(g,n,id=g.current.id){
  return '';
 }
 function eligible(g,i){
+ if(g.career)return careerPool(g,i);
  return staffSlots[i].filter(n=>!ruledOut(g,n));
 }
 function autoXI(g,carry=true){
  const xi=[],previous=g.club.orders.at(-1)?.slice(2)||POOL.map(slot=>slot[0]);
  function fill(i){
   if(i===11)return true;
-  const value=n=>overall(n)+readiness(g.club.squad[n])*.75+(carry&&previous?.[i]===n?100:0)+(POOL[i].includes(n)?5:0)+(g.role==='player'&&n===8?100:0);
+  const value=n=>overall(n)+readiness(g.club.squad[n])*.75+(carry&&previous?.[i]===n?100:0)+(POOL[i].includes(n)||g.career&&(RECRUITS[n]||n===30)?5:0)+(g.role==='player'&&n===8?100:0);
   for(const n of eligible(g,i).filter(n=>!xi.includes(n)).sort((a,b)=>value(b)-value(a))){
    xi.push(n);if(fill(i+1))return true;xi.pop();
   }
@@ -66,14 +68,14 @@ function autoXI(g,carry=true){
  return xi;
 }
 function staffDraft(g){
- const prev=g.done.at(-1),mask=g.staff.weeks[WEEKS[g.current.id]];
+ const prev=g.done.at(-1),mask=g.staff.weeks[g.career?teamWeek(g):WEEKS[g.current.id]];
  return [1,0,...autoXI(g),prev?.scheme??1,mask?0:1,0,0];
 }
 function planError(g,o){
  if(!Array.isArray(o)||o.length!==17||!o.every(Number.isInteger))return '备战安排不完整';
  const [press,drill]=o,xi=o.slice(2,13),[shape,mask,talk]=o.slice(13);
  if(!PRESS[press]||!DRILLS[drill]||!SHAPES[shape]||mask<0||mask>255||talk<0||talk>2||![0,1].includes(o[16]))return '安排不在范围内';
- const spent=g.staff.weeks[WEEKS[g.current.id]];
+ const spent=g.staff.weeks[g.career?teamWeek(g):WEEKS[g.current.id]];
  if(mask&spent||selectedTasks(mask|spent).length>2)return '本周行动点不足或重复安排';
  if(flagged(mask,4)&&(g.role!=='coach'||xi[7]!==8))return '私人谈话需要主帅安排 B 费首发';
  if(new Set(xi).size!==11||!xi.every((n,i)=>eligible(g,i).includes(n)))return '存在重复、伤停或不合资格的球员';
@@ -83,7 +85,7 @@ function planError(g,o){
 function weekly(g,o){
  const s=g.staff,ps=g.club.squad,xi=o.slice(2,13),[shape,mask,talk]=o.slice(13),log=[];
  const initial=[s.board,s.unity,s.authority,g.club.fans],issue=handleIssue(g,o,log);
- s.weeks[WEEKS[g.current.id]]|=mask;
+ s.weeks[g.career?teamWeek(g):WEEKS[g.current.id]]|=mask;
  const targets=key=>xi.slice().sort((a,b)=>ps[a][key]-ps[b][key]);
  const names=ns=>ns.map(n=>SQUAD[n][0]).join('、');
  if(flagged(mask,0)){
@@ -116,6 +118,7 @@ function startStaffMatch(g,m){
  const {shape,mask,talk,log,initial,issue}=g.staff.pending;
  const [a,b,end]=spanOf(m);
  Object.assign(m,{scheme:shape,mask,talk,log,minute:0,off:{},cards:[],breaks:[],plans:[],usedAt:[],effects:[],dangers:[0,0],initial,issue});
+ if(g.career)m.available=registered(g).filter(n=>!ruledOut(g,n));
  m.ticks=[...new Set([a,b,end,...(g.role==='coach'?[45,b<70?60:70]:[])])].sort((x,y)=>x-y);
  m.plans.push([0,shape,m.press]);
  stepClock(g,m);
@@ -209,8 +212,13 @@ function book(g,m,minute,slot){
  if(roll(m.seed,slot,64)>.04+m.press*.022+(m.issue==='cards0'?-.024:m.issue==='cards1'?.018:0)+(m.scheme===1 ? .014 : 0))return;
  const i=[1,2,3,4,5,5,6,7,8,10][Math.floor(roll(m.seed,slot,65)*10)],n=xi[i];
  if(!n||minute>=90)return;
+ if(g.career&&roll(m.seed,slot,68)<.015){
+  const straight=roll(m.seed,slot,69)<.55?'破坏明显进球机会':'严重犯规';
+  m.off[i]=minute;m.cards.push({n,minute,second:false,straight});
+  m.log.push(`${minute}′ ${SQUAD[n][0]} ${straight}，直接红牌，少一人应战。`);return;
+ }
  const second=m.cards.some(c=>c.n===n);
- if(second&&roll(m.seed,slot,66)>.26)return;
+ if(second&&roll(m.seed,slot,66)>(g.career ? .19 : .26))return;
  if(second)m.off[i]=minute;
  m.cards.push({n,minute,second});
  m.log.push(`${minute}′ ${SQUAD[n][0]}${second?'两黄变红，少一人作战':'吃到黄牌'}`);
@@ -223,18 +231,22 @@ function planMatchup(m,scheme,t){
 }
 function staffPower(g,m,minute,slot){
  book(g,m,minute,slot);
+ if(g.career&&!m.rivalOff&&minute<90&&roll(m.seed,slot,70)<.00165){
+  m.rivalOff=minute;
+  m.log.push(`${minute}′ ${SEASON[m.id].opp}后卫拉倒单刀球员，直接红牌。`);
+ }
  const xi=lineupAt(m,minute),s=g.staff,ps=g.club.squad;
  const power=xi.map((n,i)=>{
   if(!n)return -45;
   const fatigue=Math.max(0,55-liveEnergy(g,m,n,minute));
-  return readiness(ps[n])-fatigue*.85-(POOL[i].includes(n)?0:3)-(m.cards.some(c=>c.n===n)?4:0);
+  return readiness(ps[n])-fatigue*.85-(POOL[i].includes(n)||g.career&&(RECRUITS[n]||n===30)?0:3)-(m.cards.some(c=>c.n===n)?4:0);
  });
  const attack=mean(xi.slice(5).map((n,j)=>n?(SQUAD[n][2]*.24+SQUAD[n][4]*.41+SQUAD[n][5]*.35-80+power[j+5])*.0034:-.28));
  const defence=mean(xi.slice(1,6).map((n,j)=>n?(SQUAD[n][2]*.17+SQUAD[n][6]*.55+SQUAD[n][7]*.28-80+power[j+1])*.0035:-.32));
  const shape=SHAPES[m.scheme],pair=shape.slice(6).map(i=>xi[i]),bond=s.links[pairKey(...pair)]||0;
- const know=(s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065;
+ const know=((s.familiar[m.scheme]-1)*.005+bond*.003+(s.unity-50)*.00065)*(g.career ? .32 : 1);
  const fit=planMatchup(m,m.scheme,minute);
- const crowd=SEASON[m.id].home?(g.club.fans-50)*.00075:0;
+ const crowd=SEASON[m.id].home?(g.club.fans-50)*(g.career ? .00034 : .00075):0;
  const press=m.press-1,short=xi.filter(n=>!n).length;
  const [a,b]=scoreOf(m);
  const rival=minute>=60?Math.sign(a-b):0;
@@ -242,6 +254,12 @@ function staffPower(g,m,minute,slot){
  const demand=m.talk===2?(minute<=25?.033:minute>70?-.025:0):0;
  const up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
  const risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
+ // 长赛季对手会针对连续使用的阵型，场上优势也有上限。
+ if(g.career){
+  const repeats=g.done.slice(-4).filter(v=>v.scheme===m.scheme).length;
+  const studied=Math.max(0,repeats-1)*.009-(m.rivalOff ? .068 : 0);
+  return {xi,power,up:bound(up,-.18,.095)-studied-.044,risk:bound(risk,-.088,.21)+studied+.058};
+ }
  return {xi,power,up,risk};
  function disruption(missing){return -missing*.03+rival*.018}
 }
