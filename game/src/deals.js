@@ -46,6 +46,11 @@ function clubQuote(g,n,delay=0,bonus=0){
  return {ask,reasons,hot,role:RECRUITS[n][6]};
 }
 function playerQuote(g,n){
+ const ask=basePlayerQuote(g,n);
+ if(g.staff?.room)ask.wage=Math.ceil(ask.wage*(100+repDelta(g,n))/100);
+ return ask;
+}
+function basePlayerQuote(g,n){
  const d=SCOUT[n],v=g.career.contracts[n];
  if(v)return agentRequest(g,n);
  const role=RECRUITS[n][6],elite=d.value>=80;
@@ -159,6 +164,7 @@ function negotiate(g,cmd){
  check(!t||2026+y>t.end,'续约必须延长合同期限');
  const ask=playerQuote(g,n),acceptedPay=a+b*1000/(52*y);
  if(acceptedPay<ask.wage*(1-.025*o.round)||r<ask.role||y<ask.years-1){
+  if(g.staff.room)roomDeal(g,n,false);
   counter(`经纪人希望 £${ask.wage}k 周薪、至少 ${ask.years-1} 年和${STATUS_NAMES[ask.role]}待遇。`);return;
  }
  let shirtNo=n;
@@ -167,6 +173,10 @@ function negotiate(g,cmd){
  }
  c.fund-=fee;c.deferred+=o.later||0;c.escrow+=o.bonus||0;
  const registeredUCL=w==='冬窗'&&winterIds(g).filter(k=>c.contracts[k]?.registered).length<3;
+ if(g.staff.room){
+  roomDeal(g,n,true);
+  if(g.staff.room.motion&&a>=150)g.staff.room.motion.spend++;
+ }
  c.contracts[n]={wage:a,role:r,end:2026+y,apps:0,starts:0,renewed:true,joined:t?null:g.current.id,window:w,transfer:(o.fee||0)+(o.later||0),commission,signOn:b*1000,bonus:o.bonus||0,appearances:0,shirt:shirtNo,registered:registeredUCL};
  c.watch=c.watch.filter(k=>k!==n);c.offers[key]={round:0};g.club.squad[n].mood=bound(g.club.squad[n].mood+6);
  say(`${t?'续约':'签约'}至 ${2026+y} 年，周薪 £${a}k，${STATUS_NAMES[r]}。本次扣除 ${gameMoney(fee)}。${t?'':'下一场注册生效，身披 '+shirtNo+' 号。'}`);

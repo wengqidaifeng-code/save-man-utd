@@ -46,11 +46,11 @@ function careerCommand(g,cmd){
  throw Error('无效事务');
 }
 function restoreCareer(a){
- if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1000:620))throw Error('赛季存档无效');
+ if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1500:1100))throw Error('赛季存档无效');
  if(a.edition!==undefined&&a.edition!==8)throw Error('未知赛季版本');
  const run=newGame('summer',a.role,a.seed,false,0,true,true,a.edition||7);
  for(const cmd of a.moves){
-  if(run.screen==='result')advance(run);
+  if(run.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(run);
   commit(run,cmd);
  }
  if(run.screen==='result'&&a.screen!=='result')advance(run);
@@ -73,7 +73,7 @@ function encodeCareer(a){
  return body+wireCRC(body);
 }
 function decodeCareer(str){
- if(!/^L[78]\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
+ if(!/^L[78]\.[\w-]{5,16381}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
  let i=3;
  const read=()=>{
   let v=0;

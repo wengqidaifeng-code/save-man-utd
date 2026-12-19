@@ -658,6 +658,37 @@ dialog:has(.scoutfacts) .modal-content .fine a{color:var(--gold)}
 .file-actions .btn{flex:1;padding-inline:8px;font-size:14px}
 .file-actions .full{flex-basis:100%}
 @media(max-width:380px){.file-promo button,.file-promo button+button{font-size:12px;padding-inline:6px;gap:3px}.file-row{gap:8px}.file-promo small{font-size:11px}}
+.room-bar,.room-grid,.room-stats,.room-ui nav{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.room-bar{margin:10px 0}
+.room-bar .btn,.btn.room-promo{min-height:44px;font-size:15px;padding:8px 4px}
+.btn.room-promo{background:#171c21eb;border:1px solid #e9b76a99;color:var(--gold);font-weight:800}
+.room-ui{font-size:16px;line-height:1.56}
+.room-ui p{margin:10px 0;font-size:14px;color:#d2d5d8}
+.room-ui nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;position:sticky;top:0;background:#191c21;z-index:1}
+.room-ui nav button{min-height:44px;font-size:14px;padding:0 1px;border-bottom:3px solid #ffffff20}
+.room-ui nav button[aria-pressed=true]{border-color:#ff4356;background:#ffffff0b;color:#fff}
+.room-ui h4{color:var(--gold);font-size:16px;margin:18px 0 7px}
+.room-ui aside,.room-ui blockquote{padding:10px 13px;background:#ffe0a50c;border-left:3px solid var(--gold);margin:10px 0;font-size:15px}
+.room-ui blockquote{background:#ffffff0a;border-color:#aaa}
+.room-ui a{color:var(--gold);font-size:14px}
+.room-pick{display:block;border-radius:9px;border:1px solid #ffffff29;padding:11px 12px;text-align:left;background:#ffffff08;width:100%;margin:8px 0;word-break:break-word;line-height:1.5}
+.room-pick b{font-size:16px}
+.room-pick small{display:block;color:#c9cdd2;font-size:14px;margin-top:3px}
+.room-pick:hover:not(:disabled){border-color:#ff6676;background:#97253835}
+.room-pick:disabled{opacity:.54}
+.room-grid .room-pick{margin:0;padding:9px}
+.room-stats{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px;margin:14px 0}
+.room-stats b{display:block;font:bold 23px/1.6 monospace}
+.room-stats i{display:block;height:4px;background:linear-gradient(90deg,#ffca81 var(--v),#ffffff24 var(--v))}
+.room-ui summary{padding:11px 0;color:var(--gold);cursor:pointer}
+.room-ui details{border-top:1px solid var(--line)}
+.room-ui .btn{margin:6px 6px 4px 0;font-size:14px}
+.mic-head{background:repeating-linear-gradient(-55deg,transparent 0 10px,#ffffff06 10px 12px),linear-gradient(120deg,#b10925,#450d19);padding:17px 14px;border-radius:8px;position:relative;overflow:hidden}
+.mic-head small{letter-spacing:.08em;font-size:13px}
+.mic-head h2{font-size:22px;line-height:1.4;margin:6px 0 0}
+.room-ui .mic-q{font-size:18px;font-weight:700;line-height:1.55;color:white}
+@media(max-width:370px){.room-grid{grid-template-columns:1fr}.room-bar .btn{font-size:14px}.room-ui nav button{font-size:13px}}
+@media(max-width:600px) and (max-height:760px){.home .tickets{gap:6px;margin-top:12px}.home .splash{margin-bottom:8px}.home .ticket{min-height:58px}}
 </style>
 </head>
 <body>
@@ -4019,6 +4050,7 @@ function startStaffMatch(g,m){
  const [a,b,end]=spanOf(m);
  Object.assign(m,{scheme:shape,mask,talk,log,minute:0,off:{},cards:[],breaks:[],plans:[],usedAt:[],effects:[],dangers:[0,0],initial,issue});
  if(g.career)m.available=registered(g).filter(n=>!ruledOut(g,n));
+ else if(g.staff.room)m.roomAvailable=numbers.filter(n=>!ruledOut(g,n));
  m.ticks=[...new Set([a,b,end,...(g.role==='coach'?[45,b<70?60:70]:[])])].sort((x,y)=>x-y);
  m.plans.push([0,shape,m.press]);
  stepClock(g,m);
@@ -4156,6 +4188,7 @@ function staffPower(g,m,minute,slot){
  let up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
  let risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
  if(s.press)[up,risk]=pressPower(g,m,minute,xi,up,risk);
+ if(s.room)[up,risk]=roomPower(g,m,minute,xi,up,risk);
  // 长赛季对手会针对连续使用的阵型，场上优势也有上限。
  if(g.career){
   const repeats=g.done.slice(-4).filter(v=>v.scheme===m.scheme).length;
@@ -5336,11 +5369,11 @@ function careerCommand(g,cmd){
  throw Error('无效事务');
 }
 function restoreCareer(a){
- if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1000:620))throw Error('赛季存档无效');
+ if(a.def||a.training||!Array.isArray(a.moves)||a.moves.length>(a.edition===8?1500:1100))throw Error('赛季存档无效');
  if(a.edition!==undefined&&a.edition!==8)throw Error('未知赛季版本');
  const run=newGame('summer',a.role,a.seed,false,0,true,true,a.edition||7);
  for(const cmd of a.moves){
-  if(run.screen==='result')advance(run);
+  if(run.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(run);
   commit(run,cmd);
  }
  if(run.screen==='result'&&a.screen!=='result')advance(run);
@@ -5363,7 +5396,7 @@ function encodeCareer(a){
  return body+wireCRC(body);
 }
 function decodeCareer(str){
- if(!/^L[78]\.[\w-]{5,8189}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
+ if(!/^L[78]\.[\w-]{5,16381}$/.test(str)||wireCRC(str.slice(0,-2))!==str.slice(-2))throw Error('校验失败');
  let i=3;
  const read=()=>{
   let v=0;
@@ -5882,6 +5915,11 @@ function clubQuote(g,n,delay=0,bonus=0){
  return {ask,reasons,hot,role:RECRUITS[n][6]};
 }
 function playerQuote(g,n){
+ const ask=basePlayerQuote(g,n);
+ if(g.staff?.room)ask.wage=Math.ceil(ask.wage*(100+repDelta(g,n))/100);
+ return ask;
+}
+function basePlayerQuote(g,n){
  const d=SCOUT[n],v=g.career.contracts[n];
  if(v)return agentRequest(g,n);
  const role=RECRUITS[n][6],elite=d.value>=80;
@@ -5995,6 +6033,7 @@ function negotiate(g,cmd){
  check(!t||2026+y>t.end,'续约必须延长合同期限');
  const ask=playerQuote(g,n),acceptedPay=a+b*1000/(52*y);
  if(acceptedPay<ask.wage*(1-.025*o.round)||r<ask.role||y<ask.years-1){
+  if(g.staff.room)roomDeal(g,n,false);
   counter(`经纪人希望 £${ask.wage}k 周薪、至少 ${ask.years-1} 年和${STATUS_NAMES[ask.role]}待遇。`);return;
  }
  let shirtNo=n;
@@ -6003,6 +6042,10 @@ function negotiate(g,cmd){
  }
  c.fund-=fee;c.deferred+=o.later||0;c.escrow+=o.bonus||0;
  const registeredUCL=w==='冬窗'&&winterIds(g).filter(k=>c.contracts[k]?.registered).length<3;
+ if(g.staff.room){
+  roomDeal(g,n,true);
+  if(g.staff.room.motion&&a>=150)g.staff.room.motion.spend++;
+ }
  c.contracts[n]={wage:a,role:r,end:2026+y,apps:0,starts:0,renewed:true,joined:t?null:g.current.id,window:w,transfer:(o.fee||0)+(o.later||0),commission,signOn:b*1000,bonus:o.bonus||0,appearances:0,shirt:shirtNo,registered:registeredUCL};
  c.watch=c.watch.filter(k=>k!==n);c.offers[key]={round:0};g.club.squad[n].mood=bound(g.club.squad[n].mood+6);
  say(`${t?'续约':'签约'}至 ${2026+y} 年，周薪 £${a}k，${STATUS_NAMES[r]}。本次扣除 ${gameMoney(fee)}。${t?'':'下一场注册生效，身披 '+shirtNo+' 号。'}`);
@@ -6211,6 +6254,274 @@ function settlePress(g,m){
  }
 }
 
+// 每条记录只存选择。关系、报价、投票和承诺都从比赛顺序重算。
+const CIRCLES=['带队骨干','青训梯队','新援小组','轮换阵容'];
+const TRAITS=['看重担当','争取机会','需要鼓励','讲究公平'];
+const REPS=['北岸体育','桥街经纪','红砖体育','十一人事务所'];
+const CHAIRS=['足球运营','财务与股东','俱乐部管理层'];
+const MOTIONS=['成绩优先','保护工资空间','青训通道'];
+const JOBS=['对手分析','防线协同','门将专项','负荷管理'];
+const ACADEMY=[31,37,38,39,41,45];
+const roomRoster=g=>g.career?registered(g):numbers;
+const circleOf=n=>[8,5,6,22,23].includes(n)?0:ACADEMY.includes(n)?1:n>=50||[17,18,20].includes(n)?2:3;
+const traitOf=n=>[8,5,6].includes(n)?0:ACADEMY.includes(n)?1:(n*7+Math.floor(n/4))%4;
+const repOf=n=>(n*3+Math.floor(n/5))%4;
+const blankRoom=()=>({groups:[50,50,50,50],agents:[50,50,50,50],seats:[52,49,51],trust:{},work:[0,0,0,0],cred:50,days:{},pledges:[]});
+const roomOf=g=>g.staff.room||blankRoom();
+const today=g=>g.staff.room?.days[g.done.length]||{};
+const repDelta=(g,n)=>Math.round((50-(g.staff.room?.agents[repOf(n)]??50))/5);
+const youthMinutes=m=>m.ratings.reduce((a,r)=>a+(ACADEMY.includes(r.n)?r.mins:0),0);
+const roomAction=(type,value)=>[-1,62,type,Math.floor(value/64),value%64];
+function roomChange(obj,k,d){const v=obj[k];obj[k]=bound(v+d);return obj[k]-v}
+function roomNote(g,line){
+ const r=roomOf(g),day=r.days[g.done.length]??={id:g.current.id};
+ (day.notes??=[]).push(line);
+}
+function roomPolicy(g,k){
+ const r=roomOf(g),s=g.staff;
+ const base=[[12,-9,0],[-7,14,-1],[0,-6,12]][k];
+ return base.map((v,i)=>{
+  const who=[s.authority,s.board,g.club.fans][i];
+  const result=g.done.at(-1),form=result?Math.sign(scoreOf(result)[0]-scoreOf(result)[1]):0;
+  const weight=Math.round(r.seats[i]+v+(who-50)*.3+(i===0?form*5:i===2?(r.cred-50)*.2:0));
+  return {weight:bound(weight),yes:weight>=50};
+ });
+}
+function roomTalk(g,n,k){
+ const r=roomOf(g),p=g.club.squad[n],group=circleOf(n),type=traitOf(n);
+ const d=today(g);
+ r.trust[n]??=50;
+ const fit=type===k;
+ const change=roomChange(p,'mood',fit?7:type===2&&k===0?-5:1);
+ roomChange(r.trust,n,fit?6:-1);
+ roomChange(r.groups,group,fit?3:1);
+ const ask=['首发带队','出场至少 30 分钟','不超过 70 分钟','与同组队友都获得出场'][k];
+ d.talk={n,k,ask};
+ roomNote(g,`${SQUAD[n][0]} · ${fit?'谈到心坎上了':'还要看行动'}，士气 ${signedRoom(change)}。约定${ask}。`);
+}
+const signedRoom=x=>x>0?'+'+x:String(x);
+function roomAgent(g,n,k){
+ const r=roomOf(g),i=repOf(n),d=today(g);
+ d.agent={n,k};
+ roomChange(r.agents,i,[4,9,-5][k]);
+ if(k===1)roomChange(g.staff,'board',-3);
+ if(k===2)roomChange(g.staff,'board',3);
+ roomNote(g,`${REPS[i]} · ${['沟通轮换','优先安排谈判','坚持薪资红线'][k]}，旗下球员周薪要价修正 ${signedRoom(repDelta(g,n))}%。`);
+}
+function roomDeal(g,n,ok){
+ const r=g.staff.room;
+ if(!r)return;
+ roomChange(r.agents,repOf(n),ok?4:-4);
+ roomNote(g,`${SQUAD[n][0]} · 合同${ok?'谈妥':'遭还价'}，${REPS[repOf(n)]}关系 ${r.agents[repOf(n)]}。`);
+}
+// 向一方争取支持会影响另一方。游说和表决必须在同一场备战内完成。
+function lobbyRoom(g,k){
+ const r=roomOf(g),other=(k+1)%3;
+ today(g).lobby={k};
+ roomChange(r.seats,k,9);roomChange(r.seats,other,-7);
+ roomChange(g.staff,'authority',-2);
+ roomNote(g,`会前沟通 · ${CHAIRS[k]}支持 +9，${CHAIRS[other]}支持 −7，主帅权威 −2。`);
+}
+function roomVote(g,k){
+ const r=roomOf(g),votes=roomPolicy(g,k),yes=votes.filter(v=>v.yes).length;
+ const pass=yes>=2;
+ today(g).vote={k,votes,pass};
+ votes.forEach((v,i)=>roomChange(r.seats,i,v.yes?-3:2));
+ if(pass){
+  r.motion={k,left:3,points:0,mins:0,spend:0};
+  roomChange(g.staff,'authority',3);
+ }else roomChange(g.staff,'authority',-3);
+ roomNote(g,`${MOTIONS[k]} · ${yes} 票赞成，${pass?'通过，进入三场考核':'否决，主帅权威 −3'}。`);
+}
+function roomPair(g,a,b){
+ const r=roomOf(g),day=today(g);
+ day.jobs=[a,b];day.quality=JOBS.map((_,j)=>day.jobs.includes(j)?Math.max(.4,1-r.work[j]*.2):0);
+ if(day.quality[3]){
+  const list=roomRoster(g).filter(n=>!ruledOut(g,n)).sort((x,y)=>g.club.squad[x].energy-g.club.squad[y].energy).slice(0,3);
+  for(const n of list)roomChange(g.club.squad[n],'energy',Math.round(day.quality[3]*6));
+  roomNote(g,'减负名单 · '+list.map(n=>SQUAD[n][0]).join('、'));
+ }
+ roomNote(g,'本场分工 · '+day.jobs.map(j=>JOBS[j]+' '+Math.round(day.quality[j]*100)+'%').join('、'));
+}
+function roomPower(g,m,t,xi,up,risk){
+ const r=g.staff.room,d=today(g),q=d.quality||[0,0,0,0];
+ let feel=0;
+ for(const n of xi)if(n)feel+=((r.trust[n]??50)-50)*.35+(r.groups[circleOf(n)]-50)*.65;
+ const link=feel/11*.00045;
+ return [up+link+(t<=35?q[0]*.024:0),risk-link*.6-q[1]*.012-(t>=60?q[2]*.022:0)];
+}
+function settleRoom(g,m){
+ const r=roomOf(g),d=r.days[g.done.length]??={id:m.id},s=g.staff,c=g.club,ps=c.squad;
+ const [a,b]=scoreOf(m),win=Math.sign(a-b),youth=youthMinutes(m);
+ const mins=n=>m.ratings.find(v=>v.n===n)?.mins||0;
+ const available=roomRoster(g);
+ r.work=r.work.map((v,i)=>bound(v+(d.jobs?.includes(i)?1:-2),0,3));
+ for(const n of available){
+  const time=mins(n),type=traitOf(n);
+  if(g.career?!m.available.includes(n):!m.roomAvailable?.includes(n))continue;
+  const delta=[win*2,time>=30?2:time?0:-2,win<0?-2:1,time||!g.done.at(-1)?.ratings||g.done.at(-1).ratings.some(v=>v.n===n)?0:-3][type];
+  roomChange(ps[n],'mood',delta);
+ }
+ if(d.talk){
+  const {n,k,ask}=d.talk,t=mins(n),i=circleOf(n);
+  const met=[m.xi.includes(n),t>=30,t<=70,t>0&&m.ratings.some(v=>v.n!==n&&circleOf(v.n)===i)][k];
+  const forced=m.cards.some(v=>v.n===n&&(v.second||v.straight));
+  const value=met?1:forced?0:-1;
+  roomChange(r.trust,n,8*value);roomChange(r.groups,i,5*value);roomChange(ps[n],'mood',6*value);
+  roomChange(r.agents,repOf(n),4*value);roomChange(s,'unity',3*value);
+  roomNote(g,`${SQUAD[n][0]} · ${t} 分钟，${ask}${met?'兑现':forced?'因罚下免考':'未兑现'}。${CIRCLES[i]}支持 ${r.groups[i]}，${REPS[repOf(n)]}关系 ${r.agents[repOf(n)]}。`);
+ }
+ for(let i=0;i<4;i++){
+  const ns=available.filter(n=>circleOf(n)===i);
+  if(!ns.length)continue;
+  const low=ns.filter(n=>ps[n].mood<50).length;
+  roomChange(r.groups,i,low*2>=ns.length?-3:ns.some(n=>mins(n)>=30)?1:-1);
+  if(r.groups[i]<35||r.groups[i]>70)roomChange(s,'unity',r.groups[i]<35?-1:1);
+ }
+ roomChange(r.seats,0,win*3);roomChange(r.seats,2,c.fans>=55?1:-1);
+ if(r.motion){
+  const q=r.motion;
+  q.points+=win>0?3:win===0?1:0;q.mins+=youth;q.left--;
+  const met=[q.points>=5,g.career?.edition===8?q.spend===0:q.points>=3,q.mins>=90][q.k];
+  if(!q.left||!hasNextRoom(g)){
+   const games=3-q.left,ok=q.left?[q.points>=Math.ceil(games*5/3),g.career?.edition===8?!q.spend:q.points>=games,q.mins>=games*30][q.k]:met;
+   roomChange(s,'board',ok?7:-7);roomChange(r.seats,[0,1,2][q.k],ok?6:-6);
+   roomNote(g,`${MOTIONS[q.k]} · ${games} 场${q.points}分，青训 ${q.mins} 分钟，新增高薪合同 ${q.spend} 份。董事会 ${ok?'+7':'−7'}。`);delete r.motion;
+  }else roomNote(g,`${MOTIONS[q.k]} · 复审还剩 ${q.left} 场。`);
+ }
+ if(d.pre){
+  const {a:first,b:second}=d.pre;
+  const kept=[win>=0,b<=1,youth>=30][first];
+  const follow=[m.plans[0][2]===2,!!m.changes.length,true][second];
+  const delta=(kept?4:-6)+(second===2?0:follow?2:-3);
+  roomChange(r,'cred',delta);roomChange(c,'fans',kept?3:-4);
+  d.verdict=`赛前${['不败','最多丢一球','青训 30 分钟'][first]}${kept?'兑现':'落空'}，${second===2?'保留战术细节':follow?'追问也说到做到':'追问承诺落空'}。公信力 ${signedRoom(delta)}。`;
+  roomNote(g,d.verdict);
+ }
+ for(const q of r.pledges){
+  q.mins+=youth;q.left--;
+  if(q.mins>=30||!q.left||!hasNextRoom(g)){
+   const ok=q.mins>=30;q.left=0;
+   roomChange(r,'cred',ok?6:-9);roomChange(r.groups,1,ok?6:-8);roomChange(s,'authority',ok?4:-6);
+   roomNote(g,`发布会青训约定 · ${q.mins}/30 分钟，${ok?'兑现':'失约'}。看台算的是分钟，不是发布会字数。`);
+  }else roomNote(g,`青训累计 ${q.mins}/30 分钟，还剩一场。`);
+ }
+ r.pledges=r.pledges.filter(q=>q.left);
+ if(d.notes)m.log.push(...d.notes);
+}
+function canPromiseYouth(g){return g.done.length+2<fixtures(g).length}
+function hasNextRoom(g){return g.done.length+1<fixtures(g).length}
+function roomCommit(g,cmd){
+ const [,flag,type,hi,lo]=cmd,value=hi*64+lo,k=value%3,n=Math.floor(value/3);
+ const d=today(g),r=roomOf(g);
+ if(cmd.length!==5||!cmd.every(Number.isInteger)||flag!==62||hi<0||hi>63||lo<0||lo>63||type<0||type>6||
+ g.screen!==(type===5?'result':'camp')||d[['talk','agent','jobs','vote','pre','post','lobby'][type]])throw Error('此项已处理或不在开放时段');
+ if(type===0&&(!roomRoster(g).includes(n)||ruledOut(g,n))||
+ type===1&&!(roomRoster(g).includes(n)||g.career?.edition===8&&SCOUT[n]&&!g.career.sold[n])||
+ type===2&&!(Math.floor(value/4)<value%4&&value<16)||
+ type===3&&(value>2||r.motion)||type===6&&(value>2||d.vote||r.motion)||[4,5].includes(type)&&(value>8||type===5&&k===0&&(r.pledges.length||!canPromiseYouth(g))))throw Error('安排不可用');
+ g.staff.room=r;r.days[g.done.length]??={id:g.current.id};
+ if(type===0)roomTalk(g,n,k);
+ if(type===1)roomAgent(g,n,k);
+ if(type===2)roomPair(g,Math.floor(value/4),value%4);
+ if(type===3)roomVote(g,k);
+ if(type===6)lobbyRoom(g,k);
+ if(type===4||type===5)mediaAnswer(g,type===5,n,k);
+}
+
+const OUTLETS=['Sky Sports','BBC Sport','Manchester Evening News','The Guardian','The Athletic','MUTV'];
+const MEDIA_TOPICS={
+ P01:'从赫尔城开始，球队上赛季的问题解决了多少？',
+ P11:'首训录像被传上网。你怎么让球员在安菲尔德敢按原计划踢？',
+ U05:'B 费回到老东家，赛程这么紧，你打算把比赛交给谁？',
+ P12:'连续两场客场后回到老特拉福德，看台能期待什么？',
+ P13:'威尔科克斯刚离任。球迷在问，足球部门到底谁说了算？',
+ P14:'车被拦在基地门外，热身也受影响。今天还能给球迷什么保证？',
+ U06:'大巴事件后，球迷还在等俱乐部的回应。欧冠之夜能让看台团结起来吗？',
+ P15:'伤员也要参加战术会，今晚谁请客先放一边。到塞尔赫斯特公园，你要看到什么？'
+};
+function mediaScript(g,post,first){
+ const m=g.current,s=SEASON[m.id],d=today(g),r=roomOf(g),last=g.done.at(-1);
+ const seq=g.done.length*2+(post?1:0);
+ const outlets=[OUTLETS[seq%6],OUTLETS[(seq+1+(first??0))%6]];
+ const [a,b]=scoreOf(m),lastScore=last?scoreOf(last):null;
+ const youth=post?youthMinutes(m):0,red=m.cards?.find(c=>c.second||c.straight);
+ const subject=red?`${SQUAD[red.n][0]}被罚下，少打一人后`:
+  post&&m.changes.length?`用了 ${m.subs} 个换人名额后`:'终场哨响后';
+ const recent=lastScore?`上场对${SEASON[last.id].opp}踢成 ${lastScore.join(' 比 ')}，`:'';
+ const pressure=r.cred<45?'前几次的保证都有人拿笔记着。这一次，':'';
+ const angle=SEASON[m.id].home?'主场看台':'随队远征的球迷';
+ const q1=post?`曼联 ${a} 比 ${b} ${s.opp}。${subject}${a>b?'更衣室里谁最值得表扬？':a<b?'这场失利的责任谁来扛？':'你觉得是拿到一分还是丢掉两分？'}`:
+ MEDIA_TOPICS[m.id]||`${recent}${pressure}面对${s.opp}，${angle}可以用什么标准检验球队？`;
+ const q2=post?[
+  `你说责任在教练席。今天青训球员合计踢了 ${youth} 分钟，下一步准备怎么做？`,
+  `你提到了球员。${d.verdict||'替补席也在听。'} 下一次选人能给出具体标准吗？`,
+  `你谈到了赛程。${r.pledges.length?'之前的青训承诺还没兑现。':'有人担心轮换只是说说。'} 什么能让球迷信服？`
+ ][first]:[
+ '不败是底线？如果对手后场倒脚，你会不会让前锋一路追到门将脚下？',
+ '你把失球数定死了。球员开始跑不动时，替补席有多大决定权？',
+ '如果踢到一小时还是平局，年轻人真能等到第四官员举牌吗？'
+ ][first];
+ const one=post?[
+  [a>b?'我只负责选人，赢球的功劳归全队。':'排兵布阵是我的决定，我来承担。','团结 +4，权威 −2'],
+  [a>b?'场上领袖稳住了比赛，队长组值得表扬。':'球员也需要在场上自己解决问题。',a>b?'骨干支持 +5，轮换支持 −2':'权威 +3，骨干支持 −5'],
+  ['先看看这周的赛程，球员连恢复课都快在大巴上做了。','球员体谅你，球迷 −3，团结 +2']
+ ]:[
+  ['我们至少要守住平局。','承诺不败'],
+  ['防线要站稳，最多丢一球。','按实际失球结算'],
+  ['青训球员合计至少踢半小时。','按本场实际分钟结算']
+ ];
+ if(!post){
+  const contextual={
+   P11:['摄像头拍不走我们的信心。安菲尔德至少拿一分。','我不能让对方看到第二次同样的空当。最多丢一球。','就算他们猜到首发，也猜不到小将登场的时机。青训至少半小时。'],
+   P14:['车晚了，积分不能晚。至少拿一分。','先让队员把心跳稳下来，今天最多丢一个。','看台认得自家孩子。青训球员今天至少踢 30 分钟。'],
+   U05:['B 费认识这里的每个角落，我们要带分回去。','先封住两条边路，最多让他们进一个。','让年轻人也记住这座球场。青训至少踢半小时。'],
+   P13:['总监席空着，教练席有人。今天我保证不败。','我管不了任命，管得了禁区。今天最多丢一个。','董事会怎么变，青训通道不能关。今天给他们半小时。'],
+   P15:['今晚我买单，前提是大家至少带一分回来。','战术会的作业就是守第二点，今天最多丢一球。','小伙子们也来开会了，今天至少给他们 30 分钟。']
+  }[m.id];
+  const replies=contextual||(s.comp==='英超'?
+   [s.home?'至少得把一分留在家里。':'客场也不能空着手回去。','我要求防线把失球控制在一个以内。','别再让孩子们靠热身刷步数了。今天至少给青训半小时。']:
+   ['只看场上比分，不算点球决胜，我们不能输。','先守住禁区，失球控制在一个以内。','杯赛就是机会，给青训至少 30 分钟。']);
+  replies.forEach((t,i)=>one[i][0]=t);
+ }
+ const two=post?[
+  ['接下来两场，青训合计至少 30 分钟。','看台 +3，兑现后提升公信力和青训支持'],
+  ['首发看训练表现，我不会在这里点名。','权威 +2，球迷 −1'],
+  [s.home?'把阵容争论留在更衣室，谢谢主场球迷。':'把阵容争论留在更衣室，今晚先谢谢远征军。','球迷 +3，管理层支持 −2']
+ ]:[
+  ['开场就高位逼抢，第一脚回传就是信号。','核对开场压迫档位'],
+  ['我一定会动用替补席。','核对是否完成换人'],
+  ['这部分留给对手自己猜。','不作战术承诺，公信力 −1']
+ ];
+ const why=r.pledges.length?'已有青训承诺，先兑现再说':!canPromiseYouth(g)?'剩余赛程不足两场':'';
+ return {outlets,q1,q2,one,two,why:post?why:''};
+}
+function mediaAnswer(g,post,a,b){
+ const r=roomOf(g),d=today(g),s=g.staff,c=g.club,m=g.current;
+ const script=mediaScript(g,post,a);
+ const report={a,b,by:script.outlets,q:[script.q1,script.q2],lines:[script.one[a][0],script.two[b][0]]};
+ if(post){
+  d.post=report;
+  const [us,them]=scoreOf(m);
+  if(!a){roomChange(s,'unity',4);roomChange(s,'authority',-2)}
+  if(a===1){
+   roomChange(r.groups,0,us>them?5:-5);
+   if(us>them)roomChange(r.groups,3,-2);else roomChange(s,'authority',3);
+  }
+  if(a===2){roomChange(c,'fans',-3);roomChange(s,'unity',2)}
+  if(!b){r.pledges.push({mins:0,left:2});roomChange(c,'fans',3)}
+  if(b===1){roomChange(s,'authority',2);roomChange(c,'fans',-1)}
+  if(b===2){roomChange(c,'fans',3);roomChange(r.seats,2,-2)}
+  m.final=[s.board,s.unity,s.authority,c.fans];
+  report.head=[us>them?'主帅把胜利献给全队':'主帅揽责，教练席承压',us>them?'队长组获赞':'主帅要求队员自己破局','魔鬼赛程再成焦点'][a]+['，青训小将拿到半小时承诺','，首发要看训练','，感谢球迷'][b];
+ }else{
+  d.pre=report;
+  if(b===2)roomChange(r,'cred',-1);
+  report.head=`对阵${SEASON[m.id].opp}，曼联${['立下不败目标','要求最多丢一球','承诺给青训半小时'][a]}${['，开场就抢','，替补席有戏','，拒谈战术'][b]}`;
+ }
+ roomNote(g,`模拟标题 · ${report.head}`);
+}
+
 function staffSettle(g,m){
  const s=g.staff,ps=g.club.squad,[a,b]=scoreOf(m),res=Math.sign(a-b),comp=compOf(m.id);
  const gap=g.career?nextGap(g):{P11:3,U05:3,P12:4,P13:3,P14:3,U06:5,P15:0}[m.id];
@@ -6274,6 +6585,7 @@ function staffSettle(g,m){
  m.ratings=rows.sort((a,b)=>b.rating-a.rating);
  m.terrace=m.cards.some(c=>c.second||c.straight)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
  if(s.press)settlePress(g,m);
+ if(s.room)settleRoom(g,m);
  m.final=[s.board,s.unity,s.authority,g.club.fans];
  if(g.career){
   s.debrief=m.log.filter(l=>/约定|红牌|休息|获准|康复计划|承诺|复审/.test(l)).join(' ');
@@ -6284,7 +6596,8 @@ function staffSettle(g,m){
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===62)roomCommit(g,cmd);
+ else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
  else if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
  else if(g.screen==='camp'){
   const err=planError(g,cmd);if(err)throw Error(err);
@@ -6297,10 +6610,10 @@ function staffCommit(g,cmd){
  g.staff.moves.push(Array.isArray(cmd)?cmd.slice():cmd);
 }
 function restoreStaff(a){
- if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>64)throw Error('无法恢复教练记录');
+ if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>120)throw Error('无法恢复教练记录');
  const g=newGame(a.mode,a.role,a.seed,false,0,true,true);
  for(const cmd of a.moves){
-  if(g.screen==='result')advance(g);
+  if(g.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(g);
   commit(g,cmd);
  }
  if(g.screen==='result'&&a.screen!=='result')advance(g);
@@ -6326,7 +6639,7 @@ function encodeStaff(a){
  return raw+wireCRC(raw);
 }
 function decodeStaff(code){
- if(!/^M6\.[A-Za-z0-9_-]{11,680}$/.test(code)||wireCRC(code.slice(0,-2))!==code.slice(-2))throw Error('校验失败');
+ if(!/^M6\.[A-Za-z0-9_-]{11,1050}$/.test(code)||wireCRC(code.slice(0,-2))!==code.slice(-2))throw Error('校验失败');
  const [mode,role,screen,...rest]=[...code.slice(3,-2)].map(c=>WIRE.indexOf(c));
  if(mode>1||role>2||screen>=STAFF_SCREENS.length)throw Error();
  const seed=rest.splice(0,6).reduceRight((a,v)=>64*a+v,0),moves=[];
@@ -6779,7 +7092,7 @@ function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}${pressEntry()}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}${button('showmedia','发布会 · 安菲尔德前夜','room-promo')}${pressEntry()}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -6894,7 +7207,7 @@ function report(){
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
+      ${g.staff?roomResult():''}${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
       ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
@@ -7221,7 +7534,7 @@ function staffPrep(){
  return `${head('比赛中心')}<section class="staffbook">
  <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
   ${g.career?careerDesk():''}${modern(g)?competitionDesk():''}
- ${pressDesk(g)}${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
+ ${roomDesk()}${pressDesk(g)}${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}
  <div class="staff-tabs">${['战术部署',`阵容${warning?' · '+warning+'疲劳':''}`,`周计划 · 余${remaining}`].map((v,i)=>chip('staffpage:'+i,v,staffPage===i)).join('')}</div>
@@ -7632,7 +7945,7 @@ function proposalView(n,tab=0,msg=''){
  }
  modal(`${name} · ${title}`,`${budgetLine()}${scoutProfile(n)}
  ${!tab&&manager?`<div class="row">${button('watch:'+n,c.watch.includes(n)?'已关注 · 移除':'加入关注')}${loanable(d)&&allowed&&!terms?button('loan:'+n,'商谈租借'):''}</div>`:''}
- ${msg?`<p class="negotiation">${msg}</p>`:''}<p>${notes}</p>
+ ${msg?`<p class="negotiation">${msg}</p>`:''}<p>${notes}</p>${tab===2?'':roomAgentLink(n)}
  ${allowed?`<div class="termgrid">${fields}</div><p class="negotiation" id="estimate"></p><p class="fine">第 ${o.round+1} / 3 次出价 · ${sale?'卖方确认后执行交易。':terms?'按合同期基本工资的 3% 收经纪费。出场承诺每五次机会考核一次。':'累计分期上限 £40m。十次出场后支付浮动款，签约时预留，赛季结束未触发则退回。'}</p>`:`<p class="fine">${o.closed?'本轮谈判已经结束。':t?.renewed?'本赛季已签字。':!manager?'仅主帅可谈判。':'现在休市，可先加入关注。'}</p>`}
  <div class="row">${button('office:'+tab,'返回')}${allowed?button(action+':'+n,sale?'确认出售':terms?'提交合同':'提交报价','red'):''}</div>`);
  if(!allowed)return;
@@ -7782,6 +8095,157 @@ function pressArticle(i,live,trial){
  <p class="fine">${live?'仅赛前可决定一次。':'独立试玩不写入存档。正式赛程需重新选择。'}${SEASON[e.id].date}　曼联 vs ${SEASON[e.id].opp}</p></article>`);
 }
 
+let micTrial=null;
+const HOUSE_TABS=['更衣室','教练组','董事会','经纪人','纪要'];
+const roomBtn=(act,label,note,off=false)=>`<button class="room-pick" data-act="${act}" ${off?'disabled':''}><b>${label}</b><small>${note}</small></button>`;
+const roomWrap=body=>`<div class="room-ui">${body}</div>`;
+const roomStat=(label,n)=>`<span>${label}<b>${n}</b><i style="--v:${n}%"></i></span>`;
+function roomDesk(){
+ const d=today(g),r=roomOf(g);
+ return `<div class="room-bar">${button('house:0','俱乐部事务')}${button('mic:0',d.pre?'赛前实录':'赛前发布会','red')}</div>
+ ${r.pledges.length?`<p class="desk-note">发布会约定 · 青训 ${r.pledges[0].mins}/30 分钟，余 ${r.pledges[0].left} 场。</p>`:''}`;
+}
+function roomResult(){
+ const d=today(g);
+ return `<div class="room-bar">${button('house:4','本场纪要')}${button('mic:0',d.post?'赛后实录':'赛后发布会','red')}</div>`+
+ (d.verdict?`<p class="desk-note">${d.verdict}</p>`:'')+(d.post?`<p class="desk-note">模拟标题 · ${d.post.head}</p>`:'');
+}
+function roomAgentLink(n){
+ const i=repOf(n);
+ return roomBtn('rep:'+n,`${REPS[i]} · 关系 ${roomOf(g).agents[i]}`,`虚构代理 · 周薪修正 ${signedRoom(repDelta(g,n))}%　查看沟通选项`);
+}
+function housePanel(tab=0,pick=-1){
+ const r=roomOf(g),d=today(g),roster=roomRoster(g),live=g.screen==='camp';
+ let html=`<nav>${HOUSE_TABS.map((t,i)=>`<button data-act="house:${i}" aria-pressed="${tab===i}">${t}</button>`).join('')}</nav>`;
+ const gameLabel=`${SEASON[g.current.id].date} · ${live?g.role==='coach'?'赛前管理':'向教练组建言':'赛后回顾'}`;
+ if(tab===0){
+  html+=`<p>每场一次私聊。兑现约定会影响队友和同一经纪公司的客户。性格、圈子与关系均为虚构。</p>
+  ${d.talk?`<aside>本场约定 · ${SQUAD[d.talk.n][0]} ${d.talk.ask}</aside>`:''}`;
+  CIRCLES.forEach((name,i)=>{
+   const players=roster.filter(n=>circleOf(n)===i).sort((a,b)=>g.club.squad[a].mood-g.club.squad[b].mood);
+   if(!players.length)return;
+   html+=`<h4>${name}　支持 ${r.groups[i]}</h4><div class="room-grid">${players.map(n=>roomBtn('member:'+n,SQUAD[n][0],`${TRAITS[traitOf(n)]} · 士气 ${g.club.squad[n].mood}`)).join('')}</div>`;
+  });
+  html+='<p>组内至少一半球员士气低于 50 会降低支持。低于 35 或超过 70 时，赛后会牵动全队凝聚力。</p>';
+ }
+ if(tab===1){
+  const late=!g.career||matchDay(g.current.id)>=dayNumber('11.18');
+  const staff=late?['赫苏斯·佩雷斯','米格尔·达戈斯蒂诺','托尼·希门尼斯','塞巴斯蒂亚诺·波切蒂诺']:['史蒂夫·霍兰德','乔纳森·伍德盖特','克雷格·莫森','体能组'];
+  const jobs=['前 35 分钟改善进攻组织','全场降低防线失位风险','60 分钟后加强门前保护','给体能最低的三名可用球员恢复最多 6 点体能'];
+  html+=`<h4>${late?'波切蒂诺':'卡里克'}时期 · ${late?'11 月接管后':'夏季班底'}</h4><p>选两项专项工作。连续带课每场降低 20% 效率，最低 40%。轮休一场恢复 40%。分工与数值为模拟。</p>`;
+  if(d.jobs)html+=`<aside>本场已安排 · ${d.jobs.map(i=>JOBS[i]).join('、')}</aside>`;
+  else if(pick>=0)html+=`<aside>${JOBS[pick]} 已选，再点另一项确认。</aside>`;
+  html+=JOBS.map((job,i)=>roomBtn(pick<0?'work:'+i:'submitroom:2:'+(Math.min(i,pick)*4+Math.max(i,pick)),`${job} · ${staff[i]}`,`${Math.round((d.quality?.[i]||1-r.work[i]*.2)*100)}%　${jobs[i]}`,!live||!!d.jobs||pick===i)).join('');
+  html+=external(late?'https://www.manutd.com/en/news/pochettino-and-staff-officially-start-work-at-man-united':'https://www.manutd.com/en/news/manchester-united-confirm-michael-carrick-coaching-staff-2026','曼联公布的教练名单');
+ }
+ if(tab===2){
+  const q=r.motion;
+  html+=`<div class="room-stats">${CHAIRS.map((x,i)=>roomStat(x,r.seats[i])).join('')}</div><p>模拟三方博弈。足球运营看权威和近况，财务看董事会信任，管理层看球迷与公信力。倾向达到 50 即投赞成，两票通过。动用支持会消耗下次游说的余地。</p>`;
+  if(q)html+=`<aside>${MOTIONS[q.k]} · 余 ${q.left} 场<br>积分 ${q.points}　青训 ${q.mins} 分钟　高薪签约 ${q.spend}</aside>`;
+  if(d.vote)html+=`<p>表决记录 · ${MOTIONS[d.vote.k]} ${d.vote.pass?'通过':'否决'}<br>${d.vote.votes.map((v,i)=>CHAIRS[i]+(v.yes?' 赞成':' 反对')).join(' / ')}</p>`;
+  if(live&&!q&&!d.vote){
+   html+=d.lobby?`<aside>已争取${CHAIRS[d.lobby.k]}支持。下方为最新票数预测。</aside>`:`<details><summary>会前游说 · 可以争取一方支持</summary>${['争取竞技主导权','让财务先审工资单','让管理层牵头球迷沟通'].map((t,i)=>roomBtn('submitroom:6:'+i,t,CHAIRS[i]+' +9，'+CHAIRS[(i+1)%3]+' −7，权威 −2')).join('')}</details>`;
+  }
+  const plans=['三场拿 5 分',g.career?.edition===8?'三场内不签周薪达到 £150k 的正式新约或续约':'三场拿 3 分，降低成绩要求','三场合计给青训 90 分钟'];
+  html+=MOTIONS.map((label,i)=>{
+   const votes=roomPolicy(g,i);
+   return roomBtn('submitroom:3:'+i,`${label} · ${plans[i]}`,'预计 '+votes.map((v,j)=>['足球','财务','管理'][j]+' '+v.weight+(v.yes?' 赞成':' 反对')).join(' / '),!live||!!q||!!d.vote);
+  }).join('');
+  html+=`<p>每场最多提案一次。通过加 3 权威，否决减 3。达标与否影响 7 点董事会信任，收官不足三场时按比例复审。现实治理背景见${external('https://www.manutd.com/en/news/man-utd-reaches-agreement-for-sir-jim-ratcliffe-to-acquire-25-per-cent-shareholding?os=io__','俱乐部公告')}。投票与分歧为虚构。</p>`;
+ }
+ if(tab===3){
+  html+=`<p>每场约谈一名代表。经纪公司及代理名单为虚构，关系每提升 5 点，旗下球员要价约降 1%。新版夏天赛程的续约与正式签约实际采用这一报价。</p>`;
+  REPS.forEach((name,i)=>{
+   const list=roster.filter(n=>repOf(n)===i);
+   html+=`<h4>${name}　${r.agents[i]} / 100</h4><p>${list.map(n=>SQUAD[n][0]).join('、')}</p>`;
+   if(list.length)html+=roomAgentLink(list[0]);
+  });
+  html+=external('https://www.thefa.com/news/2026/apr/01/agent-fees-and-transactions','英足总经纪业务披露');
+ }
+ if(tab===4){
+  html+=`<h4>公信力 ${r.cred}　·　团结 ${g.staff.unity}　·　权威 ${g.staff.authority}</h4>`;
+  const days=Object.keys(r.days).reverse();
+  html+=days.length?days.map(key=>{
+   const rec=r.days[key],s=SEASON[rec.id];
+   return `<details ${+key===g.done.length?'open':''}><summary>${s.date}　${s.opp}</summary>${(rec.notes||[]).map(t=>`<p>${t}</p>`).join('')}${['pre','post'].map(k=>rec[k]?button('archiveDay:'+key+':'+k,k==='pre'?'赛前实录':'赛后实录'):'').join('')}</details>`;
+  }).join(''):'<p>暂时没有纪要。这里会保存约谈、表决和记者会记录。</p>';
+ }
+ modal(gameLabel,roomWrap(html));
+}
+function memberPanel(n){
+ const t=traitOf(n),r=roomOf(g),p=g.club.squad[n],i=circleOf(n),d=today(g);
+ const blocked=ruledOut(g,n);
+ const labels=['首发带队','出场至少 30 分钟','不超过 70 分钟','与同组队友都获得出场'];
+ const choices=['把第一声招呼交给你，带大家站稳。','不把你叫起来热身三次又坐回去。','赛程够挤了，我会控制你的负荷。','你和同组至少一位队友都会有机会。'];
+ modal(SQUAD[n][0]+' · 私聊',roomWrap(`<h4>${CIRCLES[i]}　/　${TRAITS[t]}</h4><div class="room-stats">${roomStat('个人信任',r.trust[n]??50)}${roomStat('士气',p.mood)}${roomStat('圈内支持',r.groups[i])}</div>
+ <p>${['想承担责任，愿意替队友发声。','靠出场时间建立信心，最怕空头支票。','需要鼓励，强行压担子可能适得其反。','连坐两场会失落，在意机会是否公平。'][t]}　${REPS[repOf(n)]}</p>
+ <aside>${blocked||(!d.talk?'谈妥后，按本场实际使用情况结算。':'本场私聊已经完成。')}</aside>
+ ${labels.map((label,k)=>roomBtn('submitroom:0:'+(n*3+k),label,choices[k],!!d.talk||!!blocked||g.screen!=='camp')).join('')}${button('house:0','回更衣室')}`));
+}
+function repPanel(n){
+ const t=g.career?.contracts[n],r=roomOf(g);
+ modal(REPS[repOf(n)]+' · 虚构代理',roomWrap(`<h4>${SQUAD[n][0]}　关系 ${r.agents[repOf(n)]}</h4>
+ <p>同公司共享关系。正式谈判还价 −4，签约 +4。私聊失约会让代表重新评估俱乐部。</p>
+ ${g.career?.edition===8?`<aside>当前要价 £${playerQuote(g,n).wage}k / 周　修正 ${signedRoom(repDelta(g,n))}%</aside>`:''}
+ ${['沟通轮换计划','优先安排谈判','坚持薪资红线'].map((v,k)=>roomBtn('submitroom:1:'+(n*3+k),v,['关系 +4','关系 +9，董事会 −3','关系 −5，董事会 +3'][k],g.screen!=='camp'||!!today(g).agent)).join('')}
+ ${today(g).agent?'<p>本场约谈已用。</p>':''}
+ ${g.career?.edition===8&&g.screen==='camp'?button((t?'contract:':'target:')+n,'查看合同谈判'):''}${button('house:3','代理名单')}`));
+}
+function micPanel(game,first,archive){
+ const post=game.screen==='result',day=today(game),trial=game===micTrial;
+ const report=archive||(post?day.post:day.pre),s=SEASON[game.current.id],stage=Number.isInteger(first)?1:0;
+ const part=post?'终场媒体席':s.comp==='欧冠'?'欧冠赛前媒体日':stage?'第二部分 · 延后刊发':'第一部分 · 公开提问';
+ const title=archive?'发布会实录':trial?'独立试玩 · 不写存档':post?'赛后发布会':'赛前发布会';
+ let html=`<div class="mic-head"><small>MUFC　/　${archive?'媒体档案':part}</small><h2>${archive?'记者问答':post?'曼联 '+scoreOf(game.current).join(' – ')+' '+s.opp:'曼联 vs '+s.opp}</h2></div>
+ <p>真实媒体名称 · 模拟问答及标题，非真实引述</p>`;
+ if(report){
+  html+=`<aside>模拟标题　${report.head}</aside>`+report.q.map((q,i)=>`<h4>${report.by[i]}</h4><p>${q}</p><blockquote>${report.lines[i]}</blockquote>`).join('');
+  if(trial)html+=post?button('storymode:seven','正式接管曼联','red full')+button('showmedia','重试发布会'):button('mockgame','推演比赛，出席赛后发布会','red full');
+  else html+=button('house:4','查看纪要')+button('close','返回');
+ }else{
+  const x=mediaScript(game,post,first);
+  if(stage)html+=`<blockquote>${x.one[first][0]}</blockquote>`;
+  else if(post&&day.verdict)html+=`<aside>${day.verdict}</aside>`;
+  else if(!post&&roomOf(game).pledges.length)html+=`<aside>上一场承诺仍在，青训已踢 ${roomOf(game).pledges[0].mins} 分钟。</aside>`;
+  html+=`<h4>${x.outlets[stage]}　·　${stage+1} / 2</h4><p class="mic-q">${stage?x.q2:x.q1}</p>`+
+   (stage?x.two:x.one).map(([label,desc],i)=>{
+    const blocked=stage&&!i&&x.why;
+    return roomBtn((stage?'answer':'followup')+':'+Number(trial)+':'+(stage?first*3+i:i),label,blocked||desc,!!blocked);
+   }).join('');
+  if(stage)html+=button('mic:'+Number(trial),'重选第一问');
+  html+=`<p>答完两问确认。公信力 ${roomOf(game).cred}。${external('https://www.manutd.com/en/news/inside-story-mauricio-meets-the-media-first-press-conference','发布会流程参考')}</p>`;
+ }
+ modal(title,roomWrap(html));
+}
+function roomUI(cmd,val,idx){
+ const n=+val,x=+idx;
+ if(cmd==='showmedia'){
+  micTrial=newGame('seven','coach',20261118,false,0,true,true);commit(micTrial,0);return micPanel(micTrial);
+ }
+ if(cmd==='mockgame'){
+  const t=micTrial;
+  commit(t,staffDraft(t));
+  while(t.screen!=='result')commit(t,t.screen==='touch'?[-1,t.current.scheme,1]:0);
+  return micPanel(t);
+ }
+ if(cmd==='mic'||cmd==='followup')return micPanel(n?micTrial:g,cmd==='followup'?x:undefined);
+ if(cmd==='archiveDay')return micPanel(g,undefined,roomOf(g).days[n][idx]);
+ if(cmd==='house')return housePanel(n);
+ if(cmd==='member')return memberPanel(n);
+ if(cmd==='work')return housePanel(1,n);
+ if(cmd==='rep')return repPanel(n);
+ const game=cmd==='answer'&&n?micTrial:g;
+ const type=cmd==='answer'?(game.screen==='result'?5:4):n;
+ commit(game,roomAction(type,x));
+ if(game===micTrial)return micPanel(game);
+ if(game.screen==='camp'&&g.role!=='coach')draft.splice(2,11,...autoXI(g));
+ save();render(false);
+ if(type===6)return housePanel(2);
+ if(type>=4)return micPanel(game);
+ if(type===1)return repPanel(Math.floor(x/3));
+ return housePanel(type===0?4:type-1);
+}
+
 // OT26 v1 format, 52 bits for a replay and 8 for transcription checks.
 // The site receives no saves. Only the client reads the URL fragment.
 const SITE='https://wengqidaifeng-code.github.io/save-man-utd/';
@@ -7885,7 +8349,7 @@ function transferDialog(k){
     <p class="fine">${a?'此码包含你的对局进度。发给朋友开新局，请选择下方的公开入口。':'任何人都可以扫码开玩。此链接不含个人进度，每位玩家独立存档。'}</p>
     ${button('copyURL',a?'复制带进度的链接':'复制游戏链接','full')}
     ${a?button('sharePlain','分享游戏 · 不带进度','red full'):items.length?button('device','带走我的进度','full'):''}
-    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="8192" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
+    <label for="importCode">在这台设备上接着玩</label><form id="importForm"><input id="importCode" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="16384" placeholder="输入进度码" aria-label="进度码"><button class="btn red" type="submit">读取</button></form>
     <div id="codeError" role="alert"></div></div>`);
   if($('#slot'))$('#slot').onchange=ev=>transferDialog(ev.target.value);
   $('#importForm').onsubmit=ev=>{
@@ -7911,11 +8375,12 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#drone','#stories','#coach','#summer'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#drone','#stories','#media','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
     if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
+    else if(target==='media'){dispatch('back');dispatch('showmedia')}
     else if(target==='drone'||target==='stories'){dispatch('back');dispatch(target==='drone'?'paper:3':'files')}
     else if(target==='bus'){dispatch('back');dispatch('bus')}
     else {group=target==='gallery'?6:0;screen='album';render()}
@@ -7990,7 +8455,7 @@ function help(){
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.9.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.10.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   if(g.career)return careerSchedule();
@@ -8061,6 +8526,8 @@ function dispatch(act){
   if(pop.open)pop.close();
   switch(cmd){
     case 'close':break;
+    case 'showmedia':case 'house':case 'member':case 'work':case 'rep':case 'submitroom':case 'mic':case 'followup':case 'answer':case 'mockgame':case 'archiveDay':
+      roomUI(cmd,val,idx);break;
     case 'files':pressList(false);break;
     case 'journal':pressList(true);break;
     case 'paper':pressArticle(+val,false);break;

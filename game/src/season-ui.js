@@ -150,7 +150,7 @@ function proposalView(n,tab=0,msg=''){
  }
  modal(`${name} · ${title}`,`${budgetLine()}${scoutProfile(n)}
  ${!tab&&manager?`<div class="row">${button('watch:'+n,c.watch.includes(n)?'已关注 · 移除':'加入关注')}${loanable(d)&&allowed&&!terms?button('loan:'+n,'商谈租借'):''}</div>`:''}
- ${msg?`<p class="negotiation">${msg}</p>`:''}<p>${notes}</p>
+ ${msg?`<p class="negotiation">${msg}</p>`:''}<p>${notes}</p>${tab===2?'':roomAgentLink(n)}
  ${allowed?`<div class="termgrid">${fields}</div><p class="negotiation" id="estimate"></p><p class="fine">第 ${o.round+1} / 3 次出价 · ${sale?'卖方确认后执行交易。':terms?'按合同期基本工资的 3% 收经纪费。出场承诺每五次机会考核一次。':'累计分期上限 £40m。十次出场后支付浮动款，签约时预留，赛季结束未触发则退回。'}</p>`:`<p class="fine">${o.closed?'本轮谈判已经结束。':t?.renewed?'本赛季已签字。':!manager?'仅主帅可谈判。':'现在休市，可先加入关注。'}</p>`}
  <div class="row">${button('office:'+tab,'返回')}${allowed?button(action+':'+n,sale?'确认出售':terms?'提交合同':'提交报价','red'):''}</div>`);
  if(!allowed)return;

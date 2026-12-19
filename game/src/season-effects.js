@@ -61,6 +61,7 @@ function staffSettle(g,m){
  m.ratings=rows.sort((a,b)=>b.rating-a.rating);
  m.terrace=m.cards.some(c=>c.second||c.straight)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
  if(s.press)settlePress(g,m);
+ if(s.room)settleRoom(g,m);
  m.final=[s.board,s.unity,s.authority,g.club.fans];
  if(g.career){
   s.debrief=m.log.filter(l=>/约定|红牌|休息|获准|康复计划|承诺|复审/.test(l)).join(' ');
@@ -71,7 +72,8 @@ function staffSettle(g,m){
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===62)roomCommit(g,cmd);
+ else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
  else if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
  else if(g.screen==='camp'){
   const err=planError(g,cmd);if(err)throw Error(err);
@@ -84,10 +86,10 @@ function staffCommit(g,cmd){
  g.staff.moves.push(Array.isArray(cmd)?cmd.slice():cmd);
 }
 function restoreStaff(a){
- if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>64)throw Error('无法恢复教练记录');
+ if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>120)throw Error('无法恢复教练记录');
  const g=newGame(a.mode,a.role,a.seed,false,0,true,true);
  for(const cmd of a.moves){
-  if(g.screen==='result')advance(g);
+  if(g.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(g);
   commit(g,cmd);
  }
  if(g.screen==='result'&&a.screen!=='result')advance(g);
@@ -113,7 +115,7 @@ function encodeStaff(a){
  return raw+wireCRC(raw);
 }
 function decodeStaff(code){
- if(!/^M6\.[A-Za-z0-9_-]{11,680}$/.test(code)||wireCRC(code.slice(0,-2))!==code.slice(-2))throw Error('校验失败');
+ if(!/^M6\.[A-Za-z0-9_-]{11,1050}$/.test(code)||wireCRC(code.slice(0,-2))!==code.slice(-2))throw Error('校验失败');
  const [mode,role,screen,...rest]=[...code.slice(3,-2)].map(c=>WIRE.indexOf(c));
  if(mode>1||role>2||screen>=STAFF_SCREENS.length)throw Error();
  const seed=rest.splice(0,6).reduceRight((a,v)=>64*a+v,0),moves=[];

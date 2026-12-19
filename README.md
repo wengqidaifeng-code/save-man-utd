@@ -4,6 +4,20 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+### 0.10 俱乐部事务与发布会
+
+[独立试玩 · 安菲尔德前夜](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#media) · [11 月 18 日接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#coach) · [完整赛季](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#summer)
+
+独立试玩会推演一场比赛，赛前和赛后各答两问，不写入正式存档。进入正式赛程后，在比赛中心点「俱乐部事务」或「赛前发布会」，终场后点「赛后发布会」。答完第二问才确认，跳过不算承诺。球员身份以建议方式参与。
+
+- **更衣室**　看个人性格、信任和小组支持。每场有一次私聊，约好首发、上场时间或共同出场后，赛后按实际用人对账。青训分钟按梅努、莱西、弗莱彻兄弟、阿马斯和米合计计算。原剧情中点名杰克·弗莱彻的约定仍单独核算。
+- **教练组**　每场选两项专项工作，连续带课会降低效率。[夏季班底](https://www.manutd.com/en/news/manchester-united-confirm-michael-carrick-coaching-staff-2026)与[11 月团队](https://www.manutd.com/en/news/pochettino-and-staff-officially-start-work-at-man-united)按赛历切换，岗位分配为模拟。
+- **经纪人**　关系由同一家虚构公司共享。新版夏天赛程中，约谈、还价、签约和个人承诺会改变续约与正式签约的周薪要求。可从球员报价页进入。参考[英足总经纪业务披露](https://www.thefa.com/news/2026/apr/01/agent-fees-and-transactions)。
+- **董事会**　参考[俱乐部公布的足球业务治理安排](https://www.manutd.com/en/news/man-utd-reaches-agreement-for-sir-jim-ratcliffe-to-acquire-25-per-cent-shareholding?os=io__)设计三方投票。会前可争取一方支持。两票通过后跟踪三场成绩、工资或青训目标，按完成情况调整信任。短赛程没有转会窗，财务提案采用较低的积分目标。
+- **发布会**　流程参考[曼联媒体日记](https://www.manutd.com/en/news/inside-story-mauricio-meets-the-media-first-press-conference)。记者会结合对手、比分、罚下、换人和上一轮保证追问。赛后可承诺之后两场给青训至少 30 分钟，余下不足两场时不再开放。往期回答和后续记录在「纪要」中。
+
+媒体名称、俱乐部公告和公开身份作为现实背景。问答、标题、性格、关系、小组、代理、投票、承诺及数值均为游戏设定。未使用真实记者署名或未公开的球员私交。含新操作的进度码请在新版打开。
+
 ### 0.9 卡灵顿纪事
 
 [首训无人机事件](https://wengqidaifeng-code.github.io/save-man-utd/?v=090#drone) · [全部九份档案](https://wengqidaifeng-code.github.io/save-man-utd/?v=090#stories) · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/?v=090#drone)
@@ -72,6 +86,8 @@
 - [补时角球](prototypes/stoppage-time.html)与[积分榜试算](prototypes/standings-sandbox.html)：下载后用浏览器打开，无需安装或联网。GitHub 文件预览不执行 HTML。
 
 ## 开发与复测
+
+运行 `node game/qa/room.test.cjs` 验证俱乐部事务和进度码。使用 `node game/qa/room-browser.cjs http://127.0.0.1:8317/` 验证发布会与多端界面。
 
 运行 `node game/qa/chronicle.test.cjs` 检查九条事件、跨场反馈及进度码。用 `node game/qa/chronicle-browser.cjs http://127.0.0.1:8317/` 检查试玩、备战、存读档与赛后反馈。请先在仓库根目录启动相应端口的静态服务器。
 
