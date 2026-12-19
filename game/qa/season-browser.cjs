@@ -15,7 +15,8 @@ const url=process.argv[2]||'http://127.0.0.1:49274/';
    assert.ok(check[0]<2&&check[1]<2&&!check[2],s+' '+check.join('/'));
    await p.screenshot({path:path.resolve(__dirname,`v08-${width}-${s}.png`),animations:'disabled'});
   };
-  await p.goto(url);await hit('summer');await hit('start');
+  // 固定球迷档跑完全赛季，现实档被解雇的路线由 pressure-browser 独立验证。
+  await p.goto(url);await hit('summer');await hit('level:0');await hit('start');
   await snap('camp');await hit('office');await snap('market');
   await hit('page:1');await p.fill('#lookup','哈兰德');await hit('target:199');await snap('top');
   await hit('watch:199');await hit('office:0');await p.fill('#lookup','');await p.selectOption('#range','watched');

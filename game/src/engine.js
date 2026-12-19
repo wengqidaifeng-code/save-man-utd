@@ -177,7 +177,10 @@ function openMatch(g){
   if(g.mode==='seven'&&BREAKS.indexOf(id)===g.notes.length){
     g.current=m;g.screen='story';return;
   }
-  if(g.club&&clubGate(g,m))return;
+  if(g.club&&clubGate(g,m)){
+    if(g.pressure&&g.screen==='camp')preparePressure(g);
+    return;
+  }
   if(g.staff)return startStaffMatch(g,m);
   if(isSeries(g)){
     const stop=sets.span?.[0]??60;
@@ -252,8 +255,10 @@ function basicCommit(g,index){
   else if(g.club)settleClub(g,m);
   g.screen='result';
   if(g.career)seasonClose(g,m);
+  if(g.pressure)settlePressure(g,m);
 }
 function advance(g){
+  if(g.pressure?.exit)throw Error('任期结束');
   if(!isSeries(g)||g.screen!=='result'||g.done.length>=fixtures(g).length-1)throw Error('没有下一场');
   g.done.push(g.current);openMatch(g);
 }
@@ -270,7 +275,7 @@ function table(g){
 // 只持久化受限输入，读档时用同一包和有地址的随机流重建。旧版本不写回。
 function archive(g) {
   const {version,pack,mode,role,seed,training,def,log,screen}=g;
-  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.career?{...(g.career.edition?{edition:g.career.edition}:{}),complete:g.screen==='result'&&g.done.length===fixtures(g).length-1}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
+  return {version,pack,mode,role,seed,training,def,log:[...log],screen,...(g.pressure?.exit?{after:true}:{}),...(g.career?{...(g.career.edition?{edition:g.career.edition}:{}),complete:g.screen==='result'&&g.done.length===fixtures(g).length-1}:{}),...(g.staff?{moves:g.staff.moves.map(v=>Array.isArray(v)?v.slice():v)}:g.club?{orders:g.club.orders.map(x=>x.slice()),news:g.club.news.slice()}:{})};
 }
 function replay(a){
   if(!a||a.version!==VERSION||a.pack!==PACK||typeof a.mode!=='string'||typeof a.role!=='string'||

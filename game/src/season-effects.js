@@ -72,7 +72,9 @@ function staffSettle(g,m){
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===62)roomCommit(g,cmd);
+ if(g.pressure?.exit&&!(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===61&&cmd[2]>=10))throw Error('曼联任期已经结束');
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===61)pressureCommand(g,cmd);
+ else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===62)roomCommit(g,cmd);
  else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
  else if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
  else if(g.screen==='camp'){
@@ -86,10 +88,10 @@ function staffCommit(g,cmd){
  g.staff.moves.push(Array.isArray(cmd)?cmd.slice():cmd);
 }
 function restoreStaff(a){
- if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>120)throw Error('无法恢复教练记录');
+ if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>180)throw Error('无法恢复教练记录');
  const g=newGame(a.mode,a.role,a.seed,false,0,true,true);
  for(const cmd of a.moves){
-  if(g.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(g);
+  if(g.screen==='result'&&!(cmd[0]===-1&&(cmd[1]===62&&cmd[2]===5||cmd[1]===61&&cmd[2]>=10)))advance(g);
   commit(g,cmd);
  }
  if(g.screen==='result'&&a.screen!=='result')advance(g);

@@ -68,7 +68,7 @@ function staffPrep(){
  return `${head('比赛中心')}<section class="staffbook">
  <div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场　/　${ROLES[g.role]}</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
   ${g.career?careerDesk():''}${modern(g)?competitionDesk():''}
- ${roomDesk()}${pressDesk(g)}${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
+ ${g.pressure?pressureBar(g):''}${roomDesk()}${pressDesk(g)}${gauges()}${prior||after?`<p class="desk-note">${prior?prior.title+' · '+prior.effect:after}</p>`:''}
  ${g.staff.debrief?`<p class="desk-note">${g.staff.debrief}</p>`:''}
  ${g.role==='coach'&&['P13','P14'].includes(m.id)?`<p class="desk-note">青训约定 · 弗莱彻已踢 ${g.promise}/30 分钟。安排首发或在临场指挥中换上，按实际时间核算。</p>`:''}
  <div class="staff-tabs">${['战术部署',`阵容${warning?' · '+warning+'疲劳':''}`,`周计划 · 余${remaining}`].map((v,i)=>chip('staffpage:'+i,v,staffPage===i)).join('')}</div>

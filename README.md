@@ -4,6 +4,27 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+### 0.11 主帅办公室与下课生涯
+
+[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#pressure) · [下课以后 · 独立试玩](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#career) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#summer)
+
+夏天、七场、四场的新档支持球迷、职业、硬核、现实级四档。默认硬核，开局锁定。老存档继续按原规则运行。新进度码需要新版读取。
+
+| 难度 | 夏季转会预算 | 初始周薪余量 | 帅位复审 |
+| --- | --- | --- | --- |
+| 球迷 | £96m | £250k | 2 场拿 1 分 |
+| 职业 | £82m | £210k | 2 场拿 2 分 |
+| 硬核 | £68m | £160k | 2 场拿 3 分 |
+| 现实级 | £54m | £110k | 2 场拿 4 分 |
+
+以上是游戏平衡参数。客场、赛程间隔、重复阵型、伤停和报名、球员负荷、舆论及更衣室都会影响攻防。夏天长赛季还会改变伤病风险，高热度下的现实级引援可能被抬价。
+
+比赛中心点热度栏查看风险来源、待处理事件、挂牌球员和近期记录。普通事件留有间隔。上场机会减少、失约或士气下降可能触发主动转会申请。两场争取 60 分钟挽留，或挂牌后在转会窗谈判。拒绝后可能公开求售，买家会压价。短篇没有转会窗。队委会施压时若答应轮换，系统会对照上一场核查首发。派系矛盾会核对两个组的实际出场。爆料只体现消息风险，匿名来源不指向真实球员。
+
+夏季档从第十轮起正式考核，前十轮目标 14 分。七场目标为五轮联赛 6 分，救火目标为三轮联赛 4 分，按进度检查。高层信任低于 30 且阶段未达标，先发书面警告。接下来两场正式比赛按胜 3 平 1 负 0 复审，场次不足保留待复审。球员身份换帅后留队，主帅离任后封存曼联战绩。正式存档可继续进修、求职、带队和积累声望。离任篇每份短约 6 场，最多 4 份，达到 72 声望并完成过一次考核可争取曼联短约。其他球队和邀约为虚构，采用简化的比赛推演。独立试玩不覆盖存档。
+
+事件取材于[鲁尼离队意愿](https://www.theguardian.com/football/2010/oct/20/wayne-rooney-manchester-united)、[队员与范加尔沟通](https://www.theguardian.com/football/2015/sep/11/louis-van-gaal-manchester-united)、[阿莫林回应阵容外泄](https://www.independent.co.uk/sport/football/ruben-amorim-man-utd-leak-team-b2664980.html)、[滕哈格否认更衣室不和](https://www.theguardian.com/football/2023/dec/05/erik-ten-hag-denies-reports-of-disunity-in-manchester-united-dressing-room)和[索尔斯克亚签约贝西克塔斯](https://www.bjk.com.tr/en/news/90734/signing-ceremony-for-new-besiktas-head-coach-solskjaer.html)。游戏内的转会申请、冲突、对话和职业发展均为假设情节。
+
 ### 0.10 俱乐部事务与发布会
 
 [独立试玩 · 安菲尔德前夜](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#media) · [11 月 18 日接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#coach) · [完整赛季](https://wengqidaifeng-code.github.io/save-man-utd/?v=0100#summer)
@@ -86,6 +107,8 @@
 - [补时角球](prototypes/stoppage-time.html)与[积分榜试算](prototypes/standings-sandbox.html)：下载后用浏览器打开，无需安装或联网。GitHub 文件预览不执行 HTML。
 
 ## 开发与复测
+
+运行 `node game/qa/pressure.test.cjs` 对比四档难度。默认每档使用相同的 120 个开局、推荐阵容与固定临场选项，跳过危机干预。场均分按离职前实际踢过的全部正式比赛计算，仅用于内部平衡。另测处理危机与安排教练轮换后的现实级结果。运行 `node game/qa/pressure-browser.cjs http://127.0.0.1:8317/` 验证危机处理、挂牌出售、离任短约和续档。
 
 运行 `node game/qa/room.test.cjs` 验证俱乐部事务和进度码。使用 `node game/qa/room-browser.cjs http://127.0.0.1:8317/` 验证发布会与多端界面。
 

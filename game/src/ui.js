@@ -89,6 +89,7 @@ function setup(){
     <div class="intro"><div class="eyeline">${card.tag}　/　${mode==='summer'?'08.22 – 05.30':mode==='seven'?'五场英超，两场欧冠':mode==='rescue'?'三场英超，一场欧冠':mode==='C03'?'中场 2–1':'90′　2–4'}</div>
     <h2>${mode==='summer'?'夏窗还剩十天':mode==='seven'?'从安菲尔德开始':mode==='rescue'?'一分够不够？':mode==='C03'?'两球不是保险':'补时牌还亮着'}</h2>
     <p>${card.intro}</p>${mode==='summer'&&a&&a.edition!==8?'<p class="desk-note">续玩将保留 0.7 旧市场和赛程。体验 258 人转会市场与三项杯赛，请先用顶部设备按钮备份旧进度，再重新开局。</p>':''}</div>
+    ${['seven','summer','rescue'].includes(mode)?difficultyMenu():''}
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
     <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>
@@ -183,13 +184,14 @@ function comparison(m){
   return `<div class="compare"><b>同局对照　上次 ${prev.join('–')}　这次 ${now.join('–')}</b><p>${changed}${shots===0?'两次射门数相同。':`本次曼联${shots>0?'多':'少'}了 ${Math.abs(shots)} 脚射门。`}</p></div>`;
 }
 function report(){
+  if(g.pressure?.exit)return departureReport();
   const m=g.current,[title,detail,personal]=jumpResult(m);
   const totalsBySide=[totals(m,0),totals(m,1)];
   const more=isSeries(g)&&g.done.length<fixtures(g).length-1;
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${g.staff?roomResult():''}${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
+      ${g.pressure?pressureBar(g):''}${g.staff?roomResult():''}${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
       ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>

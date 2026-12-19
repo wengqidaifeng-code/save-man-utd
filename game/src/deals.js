@@ -41,6 +41,7 @@ function clubQuote(g,n,delay=0,bonus=0){
  if(rival){factor+=.22;reasons.push('直接竞争对手')}
  if(hot){factor+=.12;reasons.push('另有买家竞价')}
  if(winter&&years>1){factor+=.09;reasons.push('冬窗补人困难')}
+ if(g.pressure?.level===3&&g.pressure.heat>=60){factor+=.06;reasons.push('卖方察觉急于补强')}
  const base=valueGBP(d)*factor;
  const ask=Math.max(1,Math.ceil(base*(1+delay*.0025-o.round*.035)-bonus*.56));
  return {ask,reasons,hot,role:RECRUITS[n][6]};
@@ -60,7 +61,7 @@ function basePlayerQuote(g,n){
 function saleOffer(g,n){
  const t=g.career.contracts[n],names=['罗马','马赛','多特蒙德','那不勒斯','阿斯顿维拉','西汉姆联','本菲卡','纽卡斯尔联'];
  const strength=(t.end===2027 ? .78 : 1)+g.club.squad[n].form*.045;
- const price=Math.max(1,Math.round(OWN_VALUE[n]*EXCHANGE*strength));
+ const price=Math.max(1,Math.round(OWN_VALUE[n]*EXCHANGE*strength*(g.pressure?.requests[n]?.listed ? .85 : 1)));
  const buyer=BUYERS[n]?.[0]||names[Math.floor(roll(g.seed,820,n)*names.length)];
  return {buyer,price,limit:Math.round(price*(1.13-.03*activeOffer(g,n).round))};
 }
@@ -152,6 +153,12 @@ function negotiate(g,cmd){
   check(!g.club.squad[n].med,'伤病影响体检，买家暂缓交易');
   const {buyer,limit}=saleOffer(g,n);
   if(a>limit){o.ask=limit;counter(`${buyer}最多出 £${limit}m。`);return}
+  if(g.pressure?.requests[n]){
+   const incident=crisisNow(g);
+   if(incident?.n===n)incident.answer=1;
+   g.pressure.dues=g.pressure.dues.filter(v=>v.n!==n);
+   delete g.pressure.requests[n];roomChange(g.pressure,'heat',-6);pressureLog(g,`${name}完成转会，离队申请结案。`);
+  }
   c.fund+=a*1000;c.sold[n]=true;c.offers[key]={round:0};
   say(`转会至${buyer}，回收 £${a}m，释放周薪 £${t.wage}k。`);return;
  }

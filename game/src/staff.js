@@ -122,6 +122,7 @@ function startStaffMatch(g,m){
  else if(g.staff.room)m.roomAvailable=numbers.filter(n=>!ruledOut(g,n));
  m.ticks=[...new Set([a,b,end,...(g.role==='coach'?[45,b<70?60:70]:[])])].sort((x,y)=>x-y);
  m.plans.push([0,shape,m.press]);
+ if(g.pressure)m.conditions=battleFactors(g,m);
  stepClock(g,m);
 }
 function stepClock(g,m,plan){
@@ -262,8 +263,9 @@ function staffPower(g,m,minute,slot){
  if(g.career){
   const repeats=g.done.slice(-4).filter(v=>v.scheme===m.scheme).length;
   const studied=Math.max(0,repeats-1)*.009-(m.rivalOff ? .068 : 0);
-  return {xi,power,up:bound(up,-.18,.095)-studied-.044,risk:bound(risk,-.088,.21)+studied+.058};
+  up=bound(up,-.18,.095)-studied-.044;risk=bound(risk,-.088,.21)+studied+.058;
  }
+ if(g.pressure)[up,risk]=battlePower(g,m,minute,xi,up,risk);
  return {xi,power,up,risk};
  function disruption(missing){return -missing*.03+rival*.018}
 }

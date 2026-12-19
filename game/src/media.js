@@ -9,6 +9,12 @@ const MEDIA_TOPICS={
  U06:'大巴事件后，球迷还在等俱乐部的回应。欧冠之夜能让看台团结起来吗？',
  P15:'伤员也要参加战术会，今晚谁请客先放一边。到塞尔赫斯特公园，你要看到什么？'
 };
+function gameIncident(g){
+ if(!g.pressure)return '';
+ const e=crisisNow(g);
+ if(!e)return g.pressure.review?'董事会已发出警告，你准备拿什么成绩保住位置？':'';
+ return ['有人申请离队，如何让还在队里的人相信你的计划？','队委会要求闭门谈话，球员还愿意为你跑吗？','外界都在猜消息从哪来的。今天能用什么表现回应？','不同小组都想要上场机会，首发名单怎么让看台信服？'][e.type];
+}
 function mediaScript(g,post,first){
  const m=g.current,s=SEASON[m.id],d=today(g),r=roomOf(g),last=g.done.at(-1);
  const seq=g.done.length*2+(post?1:0);
@@ -21,7 +27,7 @@ function mediaScript(g,post,first){
  const pressure=r.cred<45?'前几次的保证都有人拿笔记着。这一次，':'';
  const angle=SEASON[m.id].home?'主场看台':'随队远征的球迷';
  const q1=post?`曼联 ${a} 比 ${b} ${s.opp}。${subject}${a>b?'更衣室里谁最值得表扬？':a<b?'这场失利的责任谁来扛？':'你觉得是拿到一分还是丢掉两分？'}`:
- MEDIA_TOPICS[m.id]||`${recent}${pressure}面对${s.opp}，${angle}可以用什么标准检验球队？`;
+ gameIncident(g)||MEDIA_TOPICS[m.id]||`${recent}${pressure}面对${s.opp}，${angle}可以用什么标准检验球队？`;
  const q2=post?[
   `你说责任在教练席。今天青训球员合计踢了 ${youth} 分钟，下一步准备怎么做？`,
   `你提到了球员。${d.verdict||'替补席也在听。'} 下一次选人能给出具体标准吗？`,

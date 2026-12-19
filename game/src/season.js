@@ -15,7 +15,7 @@ const RUN=['P13','P14','U06','P15'];
 const NOVEMBER=['P11','U05','P12',...RUN];
 const isSeries=g=>g.mode==='rescue'||g.mode==='seven'||g.mode==='summer';
 const fixtures=g=>g.career?g.career.calendar:g.mode==='seven'?NOVEMBER:RUN;
-const unfinished=a=>!!a&&(a.screen!=='result'||(isSeries(a)&&(a.mode==='summer'?!a.complete:a.log.length<(a.mode==='seven'?17:8))));
+const unfinished=a=>!!a&&(a.after===true||a.screen!=='result'||(isSeries(a)&&(a.mode==='summer'?!a.complete:a.log.length<(a.mode==='seven'?17:8))));
 const ROLES={coach:'主帅',player:'现役',rookie:'新援'};
 const MODES={
   seven:{name:'七场接管',tag:'11.18 换帅日',intro:'10 轮 8 分，排在第 18。四天后去安菲尔德，接着飞里斯本。圣诞前的五轮英超，你能拿到 6 分吗？',names:['场边主帅','B 费 · 队长','青训中场 · 架空'],tasks:['决定谁轮休、谁顶上。两场欧冠单独记账，别把联赛的腿跑空。','带队破压，决定什么时候交出球权。队友会记住你在更衣室说过的话。','争取站稳中场。两场欧冠没有报名，从看台找出下场能用的线索。']},

@@ -148,7 +148,7 @@ function careerMedicine(g,m,p,n,mins,end,gap){
   return;
  }
  if(!gap)return;
- const chance=mins<30?0:.008+Math.max(0,52-end)*.0026+Math.max(0,p.streak-2)*.006+(p.risk&&mins>60?.085:0);
+ const chance=mins<30?0:(g.pressure?[.004,.008,.012,.017][g.pressure.level]:.008)+Math.max(0,52-end)*.0026+Math.max(0,p.streak-2)*.006+(p.risk&&mins>60?.085:0);
  if(roll(m.seed,1201,n)<Math.min(.29,chance)){
   const t=roll(m.seed,1202,n);
   const [label,days]=t<.52?['疲劳反应',6]:t<.89?['肌肉拉伤',17]:['踝部扭伤',32];
