@@ -27,7 +27,7 @@ function awardPanel(run){
  <div class="utd-medal"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M31 5h38l7 11-26 17-26-17z" fill="#b21126" stroke="#ffca77"/><path d="M33 6l10 20m24-20L57 26" stroke="#fbd080" stroke-width="4"/><path d="M50 20L78 31v18Q77 70 50 84Q23 70 22 49V31Z" fill="#291612" stroke="#ffd889" stroke-width="3"/><path d="M50 30l5 14 15 1-12 10 4 15-12-8-12 8 4-15-12-10 15-1Z" fill="#ffd889"/><path d="M5 40q0 29 24 39m66-39q0 29-24 39M6 52l9 5M94 52l-9 5M13 66l9 3m65-3-9 3" fill="none" stroke="#d29f5e" stroke-width="3"/></svg></div>
  <small>${h?h.name+' · ':''}本次获得称号</small><h2>${v.award[0]}</h2><p>${v.award[1]}</p>
  <div class="utd-grid">${stats.map(([v,k])=>`<span><b>${v}</b>${k}</span>`).join('')}</div>
- <div class="utd-foot">曼联　${v.all.length} 场正赛 · ${v.league} 轮联赛拿到 ${v.pts} 分</div></section>`;
+ ${h?.pro?proFinal(h):''}<div class="utd-foot">曼联　${v.all.length} 场正赛 · ${v.league} 轮联赛拿到 ${v.pts} 分</div></section>`;
 }
 function departureReport(){
  const last=g.pressure.record.at(-1);

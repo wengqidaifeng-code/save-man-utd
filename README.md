@@ -4,19 +4,34 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+### 0.13 我的卡灵顿
+
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#rookie) · [从夏天开始](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#summer)
+
+进入「我的比赛日」，在球员卡下方处理四件事。新档直接开放。0.12 的球员档可在备战日选择「从本场开启成长和合同」，从当天起记录，不重算过去的比赛。进度码请使用新版读取。
+
+- **成长训练**　每场一堂个人课，和原有赛前安排分开。专项消耗 4 体能，每周同项限一次。门将和外场各有六项属性。青训、成年球员、老将分别需要 3、4、6 格，每项赛季最多提升 5 点。录像课只在本人上场且比赛前 65 分钟生效。
+- **更衣室**　每场可找一位队友合练、聚餐，或找主帅复盘、争取首发和接受考核。搭档默契只在两人同时上场时影响攻防。换帅会重置主帅私人关系，终止原教练的个人考核。
+- **经纪合同**　可选择青训顾问、合同专家或奖金派。选择谈判重点，比较底薪、出场奖、表现奖、顺位和到期年，可还价一次。续约按签字日计薪，首场从比赛日开始，奖金按实绩结算。金额单位为英镑，k 表示千，账本未扣税。夏天模式的周薪占用俱乐部预算，短赛程采用模拟余量。合同到期日可跨赛季，本版可玩时间仍限 2026/27 赛季。
+- **我的故事**　30 名现役球员与 3 种新援出身有各自的开篇与回访。立下目标后，比赛表现会影响信任或默契。教练换人、合同签字、搭档关系和伤停也会影响后续。
+
+训练设计参考[曼联教练回忆](https://www.manutd.com/en/news/utd-unscripted-rene-meulensteen-on-coaching-under-sir-alex-ferguson)，经纪服务费参考[PFA 球员代理指南](https://www.thepfa.com/-/media/the-pfa/agent-guidance.pdf)。私人对话、球员数值、薪酬、关系和合同均为球迷游戏推演。
+
+运行 `node game/qa/pro.test.cjs` 可检查进度回放、成长、薪酬及个人剧情。安装 Playwright Core 和 Edge 后，可用 `node game/qa/pro-browser.cjs http://127.0.0.1:8317/` 检查页面交互。
+
 ### 0.12 我的曼联生涯
 
-[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#verdict)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#verdict)
 
 主帅复审失败时，直接结算曼联任期，颁发「门禁卡失效」。查看任期战绩、离任原因和每场战报，再决定重来或换身份。旧版离任存档只还原在曼联的比赛。球员遇到换帅会留队，重新竞争首发。
 
 从七场、四场或夏天开新档，选择 30 名现役之一，或自建 46 号新援。可选标王、青训、免签老将及八种位置。赛前可专练、争首发、轮休或谈约定。教练可能拒绝，答应后会按出场和任务兑现。欧冠报名、伤停、轮换和红牌决定你能否参与。场边提醒能积累信任，不能刷出场数据。
 
-个人考核按本职 50%、执行 30%、配合 20% 折算。缺项按可用项目重新分配权重。少于 15 分钟或没有场上选择时不评分。训练、球员对白和评级都是游戏推演。短残局沿用固定身份。旧版球员档保留原玩法，新功能需另开一局。
+个人考核按本职 50%、执行 30%、配合 20% 折算。缺项按可用项目重新分配权重。少于 15 分钟或没有场上选择时不评分。训练、球员对白和评级都是游戏推演。短残局沿用固定身份。0.12 之前的旧球员档保留原玩法。
 
 ### 主帅办公室与难度
 
-[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#summer)
+[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#summer)
 
 夏天、七场、四场的新档支持球迷、职业、硬核、现实级四档。默认硬核，开局锁定。老存档继续按原规则运行。新进度码需要新版读取。
 

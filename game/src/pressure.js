@@ -191,6 +191,10 @@ function settlePressure(g,m){
     if(g.hero){
      const h=g.hero,v=m.personal,old=h.trust;
      h.trust=Math.round((h.trust+45)/2);h.priority=false;
+     if(h.pro){
+      h.pro.coach=50;
+      if(h.pro.test){delete h.pro.test;v.life.push('临时主帅接手，旧教练的个人考核作废。')}
+     }
      v.delta+=h.trust-old;v.trust=h.trust;
      v.note=(v.note||'')+'临时主帅接手，重新评估首发顺位。';
      m.log.push('换帅后个人信任调整至 '+h.trust+'。');

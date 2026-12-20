@@ -36,11 +36,11 @@ const POOL=[[1,22,12,45],[2,3],[4,5,15,26],[6,15,5,26],[23,13,41],[20,25],[37,18
 const numbers=Object.keys(SQUAD).map(Number);
 const bound=(v,min=0,max=100)=>Math.min(max,Math.max(min,v));
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
-function overall(n){
+function overall(n,values=null){
  const [,pos,...stats]=SQUAD[n];
  const weights=pos==='GK'?[3,2,1,3,0,2]:pos==='CB'?[1,0,1,0,5,3]:pos.endsWith('B')?[2,0,2,1,3,2]:
  pos==='CDM'?[1,0,2,1,3,3]:pos==='CM'?[1,1,3,2,2,1]:pos==='CAM'?[1,2,4,3,0,0]:pos==='ST'?[2,4,0,2,0,2]:[3,3,1,3,0,0];
- return Math.round(weights.reduce((s,w,i)=>s+w*stats[i],0)/weights.reduce((a,b)=>a+b));
+ return Math.round(weights.reduce((s,w,i)=>s+w*(values||stats)[i],0)/weights.reduce((a,b)=>a+b));
 }
 const PRESS=['回收','均衡','高压'], DRILLS=['恢复','配合','射门'];
 function initClub(seed){

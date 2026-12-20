@@ -74,7 +74,8 @@ function staffSettle(g,m){
 }
 function staffCommit(g,cmd){
  if(g.pressure?.exit)throw Error('曼联任期已经结束');
- if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===60){
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===59)proCommand(g,cmd);
+ else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===60){
   if(cmd.length===3&&cmd[2]>=50)pathPrepare(g,cmd[2]-50);
   else pathInit(g,cmd);
  }

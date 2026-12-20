@@ -58,7 +58,7 @@ function pathStarts(g){
  if(plan===2)return false;
  if(h.origin===1&&h.apps<2&&plan!==1)return false;
  const incumbent=POOL[pathSlot(g)][0]===h.n;
- return h.trust-(h.patience<25?8:0)+(incumbent?10:0)+(plan===1?16:0)+p.form*3>=49||!!h.priority;
+ return h.trust+(h.pro?proSelection(h):0)-(h.patience<25?8:0)+(incumbent?10:0)+(plan===1?16:0)+p.form*3>=49||!!h.priority;
 }
 function pathOrder(g,base){
  const h=g.hero,i=pathSlot(g);
@@ -145,6 +145,10 @@ function pathAction(g,m,plan,proof,from,startShots,index,to){
  let link=plan.style!=='attack'?helped:null;
  if(active)link=pathMoment(g,m,index,job,link);
  v.tasks.push({active,index,style:plan.style,job,exec:active?proof.success:helped,link});
+ if(h.pro){
+  const shield=!them.some(x=>x.q>=.15),shot=us.length>0;
+  Object.assign(v.tasks.at(-1),{shield,shot,cover:shield&&shot,save:them.some(onTarget)&&!them.some(x=>x.outcome==='进球'),together:lineupAt(m,from+1).includes(h.pro.partner)});
+ }
  if(!active)return {...proof,job:'观察反馈',success:helped};
  if(n===8&&!m.actions.length){h.drops=index?0:(h.drops||0)+1;if(h.drops>2)roomChange(g.club.squad[n],'energy',-4)}
  return {...proof,job:target+' · '+(job===null?'无样本':job?'完成':'未完成')+' / 动作执行'};
@@ -189,6 +193,7 @@ function personalSettle(g,m){
  h.streak=v.parts[2][0]?h.streak+1:0;
  if(h.streak>=2)h.leader=true;
  h.space=(h.space||0)+active.filter(x=>x.style==='control'&&x.link).length;
+ if(h.pro)proSettle(g,m);
  v.delta=h.trust-before;v.trust=h.trust;
  m.log.push(`${h.name} · ${mins} 分钟，教练信任 ${v.delta>=0?'+':''}${v.delta}。${v.note||''}`);
 }
@@ -213,7 +218,7 @@ function pathPosition(g){
 }
 function canNegotiate(g){
  const h=g.hero;
- return !h.deal&&(!h.nextTalk||g.done.length>=h.nextTalk)&&!ruledOut(g,h.n)&&g.done.length+1<fixtures(g).length;
+ return !h.deal&&!h.pro?.test&&(!h.nextTalk||g.done.length>=h.nextTalk)&&!ruledOut(g,h.n)&&g.done.length+1<fixtures(g).length;
 }
 function pathDeal(g){
  const h=g.hero;

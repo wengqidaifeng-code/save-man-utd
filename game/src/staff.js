@@ -264,6 +264,7 @@ function staffPower(g,m,minute,slot){
  let up=(m.issue==='far0'?-.023:m.issue==='tired0'&&minute<=25?-.04:m.issue==='cards1'?.016:0)+attack+press*.042+crowd+shape[4]+fit+know-adapting+disruption(short)+demand+(m.drill===1?.024:0);
  let risk=(m.issue==='cards0'?.015:0)-defence+press*.031+shape[5]-fit*.63-know+adapting+short*.024+rival*.042-(m.drill===1?.013:0);
  if(s.press)[up,risk]=pressPower(g,m,minute,xi,up,risk);
+ if(g.hero?.pro)[up,risk]=proPower(g,m,minute,xi,up,risk);
  if(s.room)[up,risk]=roomPower(g,m,minute,xi,up,risk);
  // 长赛季对手会针对连续使用的阵型，场上优势也有上限。
  if(g.career){

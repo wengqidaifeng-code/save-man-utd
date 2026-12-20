@@ -45,6 +45,7 @@ function pathPrep(){
  const review=h.origin<0?`场边有效提醒 ${h.study} 次。每 3 次获得一次首发优先权。`:`下次复审还需 ${3-h.valid%3} 次有效出场，平均 55 分过关。耐心低于 25 时，首发竞争 −8。`;
  return `${head('我的比赛日')}<section class="path-book pane"><div class="coach-head"><div><small>${s.date}　${s.comp} · ${s.neutral?'中立':s.home?'主':'客'}场</small><h2>曼联 <i>VS</i> ${s.opp}</h2></div>${button('schedule','赛程')}</div>
  ${pathSummary()}
+ ${proEntry()}
  <div class="path-order"><b>${absent|| (start?'预计首发':'替补待命')}</b>　${absent?'只能在场下协助队友':start?PATH_POS[pos]+' · '+PATH_JOB[pos]:`本位首发 ${SQUAD[mate][0]}，等教练通知`}</div>
  <div class="section-label">${plan===undefined?'赛前选择 · 每场一次':'赛前安排已确认'}</div>
  <div class="path-drills">${actions.map(([title,tip],i)=>plan===undefined||plan===i?`<button data-act="pathtrain:${i}" ${plan!==undefined?'disabled':''}><strong>${title}</strong><span>${tip}</span></button>`:'').join('')}</div>
@@ -62,6 +63,6 @@ function personalResult(m){
 }
 function pathReview(m){
  const v=m.personal;
- return `<section class="path-review"><strong>${g.hero.name}　${v.mins}′　${v.grade===null?'不评分':v.grade+' 分'}</strong><b>信任 ${signed(v.delta)}</b>
+ return `${v.pay?proResult(m):''}<section class="path-review"><strong>${g.hero.name}　${v.mins}′　${v.grade===null?'不评分':v.grade+' 分'}</strong><b>信任 ${signed(v.delta)}</b>
  <p>${v.grade===null?'场边观察或上场不足 15 分钟，不计个人考核。':v.parts.map(([ok,t],i)=>['本职 50%','执行 30%','配合 20%'][i]+'　'+(t?ok+'/'+t:'无样本')).join('　')+'。缺项按其余权重折算。'}</p></section>`;
 }

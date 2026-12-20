@@ -50,7 +50,7 @@ function foilCard(n,slot,large,studio=false){
  <path d="M0 8L6 8V205L0 226Z M300 419H214L256 408H300Z M0 419H86L44 408H0Z" fill="${a}"/>
  <path d="M11 39V11H82 M222 11H289V34 M10 352V411H51 M290 352V411H249" stroke="${c}" fill="none" stroke-width="2"/>
  <g font-family="Arial,sans-serif" font-weight="1000" fill="white" stroke="#111426" stroke-width="4" paint-order="stroke">
-  <text x="59" y="77" font-size="72" letter-spacing="-5">${overall(n)}</text>
+  <text x="59" y="77" font-size="72" letter-spacing="-5">${screen!=='album'&&g?.hero?.pro&&g.hero.n===n?proOverall(g.hero):overall(n)}</text>
   <text x="59" y="117" font-size="35">${CARD_POS[position]||position}</text>
   <image href="${BADGE}" x="22" y="124" width="75" height="75"/>
   <rect x="29" y="204" width="56" height="60" fill="#060712" opacity=".89" rx="8" stroke-width="1"/>
