@@ -61,6 +61,7 @@ function weekUI(){
  <p>高层决定阶段考核，权威影响变阵速度，凝聚影响补位和接应，球迷支持影响主场气势。这些数值不会直接改变球员射术。</p>`;
 }
 function staffPrep(){
+ if(g.hero)return pathPrep();
  const m=g.current,s=SEASON[m.id],xi=draft.slice(2,13),prior=g.club.history.find(e=>e.id===m.id);
  const after=m.id==='U06'?['球迷代表寄来了回信，队长把它钉在白板上。','记者还在问那扇没摇下来的车窗。','热身时，看台唱起了录音里那首歌。'][g.club.news[1]]:'';
  const warning=xi.filter(n=>g.club.squad[n].energy<70).length,week=teamWeek(g);

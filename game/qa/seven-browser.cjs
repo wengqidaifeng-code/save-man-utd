@@ -24,7 +24,7 @@ const errors=[];
    const snap=async s=>p.screenshot({path:path.join(__dirname,`seven-${role}-${s}.jpg`),animations:'disabled',quality:86,fullPage:true});
    const response=await p.goto(url);if(url.startsWith('https:'))assert.equal(response.status(),200);
    await click('choose');await verify();assert.equal(await p.locator('[data-act="chooseMode:seven"]').getAttribute('aria-pressed'),'true');
-   await click('chooseRole:'+role);await snap('setup');await click('start');
+   await click('level:0');await click('chooseRole:'+role);await snap('setup');await click('start');
    for(let i=0;i<7;i++){
      if([0,3,6].includes(i)){
        await verify();await snap('scene'+i);await click('schedule');
@@ -38,7 +38,7 @@ const errors=[];
      if(i===3||i===4){await verify();await click('reply:'+(i%3))}
     await verify();
     if(i===0&&role==='coach'){await click('profile:4');await click('subin:5:2')}
-    await click('plan:0:'+(i%3));await click('plan:1:'+((i+1)%3));await click('kickoff');
+    if(role==='coach'){await click('plan:0:'+(i%3));await click('plan:1:'+((i+1)%3))}else await click('pathtrain:0');await click('kickoff');
     const resumePlay=async()=>{if(await p.locator('body.touch').count()){await verify();await click('applychanges')}};
     await resumePlay();
     assert.match(await p.locator('.game-meta').innerText(),new RegExp(`第 ${i+1} / 7 场`));

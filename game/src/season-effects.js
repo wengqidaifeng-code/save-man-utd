@@ -26,7 +26,7 @@ function staffSettle(g,m){
  s.unity=bound(s.unity+res*3);s.authority=bound(s.authority+res*2);
  g.club.fans=bound(g.club.fans+res*8);
  if(m.plans.length>2&&res<0){s.authority=bound(s.authority-4);m.log.push('反复变阵仍失利，球员质疑场边指令。')}
- for(const n of g.career?registered(g):numbers){
+ for(const n of g.career?registered(g):g.hero?roomRoster(g):numbers){
   const p=ps[n],{mins,drain,i}=playerSpell(m,n);
   const booked=m.cards.filter(x=>x.n===n);
   if(g.career)careerBan(g,m,n,p,booked,comp);
@@ -62,6 +62,7 @@ function staffSettle(g,m){
  m.terrace=m.cards.some(c=>c.second||c.straight)?'首发十一人，收工时怎么还得重新点名？':goals.some(x=>x.scorer===5)?'马奎尔的工牌上写着中卫，考勤机却装在对面禁区。':res<0&&winBet?'发布会先拿了一分，比赛结束又退回去了。':res>0&&m.id==='P14'?'车晚了，三分没晚。':res>0?'积分榜今天可以截图，不用裁掉下面几行了。':res===0?'计算器还有电，接着算。':m.press===2?'前场在抢球，后场在跑折返。':'下一场发布会，争取先扳一个。';
  if(s.press)settlePress(g,m);
  if(s.room)settleRoom(g,m);
+ if(g.hero)personalSettle(g,m);
  m.final=[s.board,s.unity,s.authority,g.club.fans];
  if(g.career){
   s.debrief=m.log.filter(l=>/约定|红牌|休息|获准|康复计划|承诺|复审/.test(l)).join(' ');
@@ -72,8 +73,12 @@ function staffSettle(g,m){
  s.debrief=m.log.filter(l=>/约定|轮.*停赛|休战|记者|承诺兑现/.test(l)).join(' ');
 }
 function staffCommit(g,cmd){
- if(g.pressure?.exit&&!(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===61&&cmd[2]>=10))throw Error('曼联任期已经结束');
- if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===61)pressureCommand(g,cmd);
+ if(g.pressure?.exit)throw Error('曼联任期已经结束');
+ if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===60){
+  if(cmd.length===3&&cmd[2]>=50)pathPrepare(g,cmd[2]-50);
+  else pathInit(g,cmd);
+ }
+ else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===61)pressureCommand(g,cmd);
  else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===62)roomCommit(g,cmd);
  else if(Array.isArray(cmd)&&cmd[0]===-1&&cmd[1]===63)respondPress(g,cmd);
  else if(g.career&&Array.isArray(cmd)&&cmd[0]<=-2)careerCommand(g,cmd);
@@ -91,8 +96,9 @@ function restoreStaff(a){
  if(!isSeries(a)||a.def||a.training||!Array.isArray(a.moves)||a.moves.length>180)throw Error('无法恢复教练记录');
  const g=newGame(a.mode,a.role,a.seed,false,0,true,true);
  for(const cmd of a.moves){
-  if(g.screen==='result'&&!(cmd[0]===-1&&(cmd[1]===62&&cmd[2]===5||cmd[1]===61&&cmd[2]>=10)))advance(g);
-  commit(g,cmd);
+  if(g.pressure?.exit&&legacyJob(g,cmd))continue;
+  if(g.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(g);
+  commit(g,g.hero?.origin>=0&&cmd.length===17?cmd.map((v,i)=>i>=2&&i<13&&v===46?g.hero.n:v):cmd);
  }
  if(g.screen==='result'&&a.screen!=='result')advance(g);
  if(g.screen!==a.screen)throw Error('进度不一致');
@@ -111,7 +117,7 @@ function encodeStaff(a){
  for(const c of a.moves){
   if(!Array.isArray(c))h.push(c);
   else if(c[0]===-1)h.push(c.length+2,...c.slice(1));
-  else h.push(4,...c.slice(0,14),c[14]>>6,c[14]&63,c[15]*2+c[16]);
+  else h.push(4,...c.slice(0,14).map((v,i)=>i>=2&&i<13&&v>=600?46:v),c[14]>>6,c[14]&63,c[15]*2+c[16]);
  }
  const raw='M6.'+h.map(v=>WIRE[v]).join('');
  return raw+wireCRC(raw);
@@ -126,7 +132,7 @@ function decodeStaff(code){
   if(k<3)moves.push(k);
   else if(k===4&&rest.length>=17){
    const order=rest.splice(0,14);const mask=rest.shift()*64+rest.shift(),duo=rest.shift();order.push(mask,duo>>1,duo&1);moves.push(order);
-  }else if(k>=5&&k<=15&&k%2&&rest.length>=k-3)moves.push([-1,...rest.splice(0,k-3)]);
+  }else if(k>=5&&k<=17&&k%2&&rest.length>=k-3)moves.push([-1,...rest.splice(0,k-3)]);
   else throw Error('不完整记录');
  }
  return replay({mode:mode?'seven':'rescue',role:identities[role],screen:STAFF_SCREENS[screen],version:VERSION,pack:PACK,seed,log:[],training:false,def:0,moves});

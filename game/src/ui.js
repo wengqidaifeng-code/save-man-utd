@@ -68,13 +68,13 @@ function button(act,text,style='',sym=''){return `<button class="btn ${style}" d
 function heroEntry(k,title,desc,ico){
   const a=saved[k]?.game;
   const active=unfinished(a);
-  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':k==='summer'?'summer':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?'继续上次进度　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
+  return `<button class="ticket ${k}" data-act="${k==='corner'?'corner':k==='summer'?'summer':'choose'}"><span class="ticket-icon">${icon(ico,30)}</span><span><strong>${title}</strong><small>${active?(a.after?'查看结算':'继续上次进度')+'　·　'+ROLES[a.role]:desc}</small></span>${icon('go',24)}</button>`;
 }
 function home(){
   return `<section class="home">${head('')}<div class="splash">
     <div class="season"><i></i>2026/27 <span>赛季</span><em></em> 赛季重启</div>
     <h1>${$('#title').innerHTML}</h1>
-    <div class="tickets">${heroEntry('summer','从 8 月 22 日执教','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}${button('showmedia','发布会 · 安菲尔德前夜','room-promo')}${pressEntry()}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
+    <div class="tickets">${heroEntry('summer','从 8 月 22 日开局','真实球员市场 · 四线争冠','book')}${heroEntry('corner','先救这一球','90+3′　客场 1–2　右侧角球','flag')}${heroEntry(preferredSeries(),'接过这支曼联','七场接管 · 变阵 / 换人 / 伤停','book')}${button('showmedia','发布会 · 安菲尔德前夜','room-promo')}<div class="extras"><button data-act="playas:player"><b>现役球员</b> · 30 人 ${icon('go',15)}</button><button data-act="playas:rookie"><b>自建新援</b> · 8 位置 ${icon('go',15)}</button></div>${pressEntry()}<div class="extras"><button data-act="album"><b>球员图鉴</b> · 30 张 ${icon('go',15)}</button><button data-act="bus">大巴围堵 · 试玩 ${icon('go',15)}</button></div></div>
   </div>
   <footer><span>非商业球迷作品 · <button data-act="credits">影像署名</button></span><button class="handoff" data-act="sharePlain">分享游戏 / 输入进度码</button></footer></section>`;
 }
@@ -92,12 +92,13 @@ function setup(){
     ${['seven','summer','rescue'].includes(mode)?difficultyMenu():''}
     <div class="section-label">选择身份</div>
     <div class="switch">${Object.keys(ROLES).map(k=>chip('chooseRole:'+k,ROLES[k],role===k)).join('')}</div>
-    <div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>
-    <div class="row">${canResume?button('resume:'+mode,`续玩 · ${ROLES[a.role]}`):''}${button('start',canResume?'重新开局':'进入比赛','red','play')}</div>
+    ${i&&['summer','seven','rescue'].includes(mode)?selectionPanel(role):`<div class="role-detail"><strong>${icon('user',17)}${card.names[i]}</strong><p>${i===0&&['seven','rescue'].includes(mode)?'每周只有两次安排。挑首发、读对手、临场换人，还要兑现更衣室的承诺。':card.tasks[i]}</p></div>`}
+    <div class="row">${canResume?button('resume:'+mode,a.after?`查看结算`:`续玩 · ${ROLES[a.role]}`):''}${button('start',canResume?'重新开局':'进入比赛','red','play')}</div>
     <small class="footnote">${a?.orders&&!a.moves?'旧档沿用旧规则，新开局体验 0.6 战术和换人。':blocked?'存储受限，进度只在本页保留。':'每条赛程自动保存最近一局，可随时退出。'}</small>
   </section>`;
 }
 function coachText(){
+  if(g.hero)return pathSignal();
   const m=g.current,s=SEASON[m.id];
   if(g.staff&&g.role==='coach')return `${SHAPES[m.scheme][1]}　·　换人 ${m.subs}/5　·　窗口 ${m.windows}/3`;
   if(g.career)return SEASON[m.id].clue;
@@ -120,7 +121,7 @@ function scoreboard(result=false){
 }
 function roleBadge(){
   const sw=!challenger&&g.mode==='corner'&&!g.current.actions.length;
-  return `<button class="identity" ${sw?'data-act="roles"':'disabled'}>${icon('user',15)}${MODES[g.mode].names[teamIndex(g.role)]}${sw?icon('go',14):''}</button>`;
+  return `<button class="identity" ${sw?'data-act="roles"':'disabled'}>${icon('user',15)}${g.hero?.name||MODES[g.mode].names[teamIndex(g.role)]}${sw?icon('go',14):''}</button>`;
 }
 function match(){
   const m=g.current,c=cardFor(g),opt=c.options[pick],last=m.actions[0];
@@ -145,6 +146,7 @@ function match(){
   </section>`;
 }
 function jumpResult(m){
+  if(g.hero)return personalResult(m);
   if(g.career)return careerResult(g,m);
   const score=scoreOf(m),s=SEASON[m.id];
   const win=score[0]>score[1],level=score[0]===score[1];
@@ -190,9 +192,10 @@ function report(){
   const more=isSeries(g)&&g.done.length<fixtures(g).length-1;
   return `${head('模拟战报')}<section class="report field-layout">
     <article class="pane panel-score">${scoreboard(true)}
+      ${!more&&g.staff?awardPanel(g):''}${g.hero?pathReview(m):''}
       ${g.mode==='seven'&&m.id==='P15'?finalStrip():''}<div class="story"><h2>${title}</h2><p>${detail}</p><p>${personal}</p></div>
-      ${g.pressure?pressureBar(g):''}${g.staff?roomResult():''}${pressRecap(m)}${comparison(m)}${g.staff?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
-      ${g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
+      ${g.pressure&&!g.hero?pressureBar(g):''}${g.staff&&!g.hero?roomResult():''}${pressRecap(m)}${comparison(m)}${g.staff&&!g.hero?`<button class="starreport" data-act="audit"><strong>教练复盘 · ${g.staff.audit}</strong><span>${g.staff.debrief||'查看比赛时间线、牌数和信任变化'}</span></button>`:''}${m.ratings?playerReport(m):''}
+      ${!g.hero&&g.mode==='seven'&&standLine(g)?`<div class="quote">${standLine(g)}</div>`:''}
       <div class="stats">${['射门','射正','模拟 xG'].map((s,i)=>`<div><strong>${totalsBySide[0][i]}</strong><span>${s}</span><strong>${totalsBySide[1][i]}</strong></div>`).join('')}</div>
       <button class="text-button" data-act="shots">${isSeries(g)?'全场':'接手后'}射门记录 ${icon('go',16)}</button>
     </article>
@@ -219,11 +222,11 @@ function nextLabel(){
   return '下一场 · '+SEASON[id].opp;
 }
 function storyView(){
-  const scene=meeting(g),t=table(g),start=g.done.length;
+  const scene=g.hero?pathMeeting(g):meeting(g),t=table(g),start=g.done.length;
   const upcoming=NOVEMBER.slice(start,start===6?7:start+3);
   return `${head('七场接管')}<section class="meeting">
     <div class="chapter">
-      <span class="kicker">2026/27　·　${ROLES[g.role]}手记</span>
+      <span class="kicker">2026/27　·　${g.hero?.name||ROLES[g.role]}手记</span>
       <div class="big-date">${scene.date.replace('.',' / ')}</div>
       <div class="at">${scene.place}</div>
       <div class="brief">${10+g.done.filter(m=>SEASON[m.id].comp==='英超').length} 轮　<b>${t.pts}</b> 分　净胜球 <b>${signed(t.gd)}</b></div>

@@ -6,7 +6,7 @@ const CHAIRS=['足球运营','财务与股东','俱乐部管理层'];
 const MOTIONS=['成绩优先','保护工资空间','青训通道'];
 const JOBS=['对手分析','防线协同','门将专项','负荷管理'];
 const ACADEMY=[31,37,38,39,41,45];
-const roomRoster=g=>g.career?registered(g):numbers;
+const roomRoster=g=>g.career?registered(g):g.hero?.origin>=0?[...numbers,g.hero.n]:numbers;
 const circleOf=n=>[8,5,6,22,23].includes(n)?0:ACADEMY.includes(n)?1:n>=50||[17,18,20].includes(n)?2:3;
 const traitOf=n=>[8,5,6].includes(n)?0:ACADEMY.includes(n)?1:(n*7+Math.floor(n/4))%4;
 const repOf=n=>(n*3+Math.floor(n/5))%4;

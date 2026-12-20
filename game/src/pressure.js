@@ -184,10 +184,17 @@ function settlePressure(g,m){
     s.board=Math.max(s.board,38);roomChange(p,'heat',-12);
     pressureLog(g,`复审通过 · 两场 ${q.points} 分，保住帅位。`);
    }else if(g.role==='coach'){
-    p.exit={wait:0,rep:bound(45+pts-n+Math.floor((r.cred-50)/3)+Math.floor((g.club.fans-45)/4),15,70),history:[],weeks:0};
+    p.exit={points:q.points,target:q.target,id:m.id};
     pressureLog(g,`复审失败 · 两场 ${q.points}/${q.target} 分。俱乐部宣布主教练离任。`);
    }else{
     s.board=43;s.authority=49;s.unity=48;p.heat=40;p.changes=(p.changes||0)+1;
+    if(g.hero){
+     const h=g.hero,v=m.personal,old=h.trust;
+     h.trust=Math.round((h.trust+45)/2);h.priority=false;
+     v.delta+=h.trust-old;v.trust=h.trust;
+     v.note=(v.note||'')+'临时主帅接手，重新评估首发顺位。';
+     m.log.push('换帅后个人信任调整至 '+h.trust+'。');
+    }
     pressureLog(g,'复审未过 · 临时主帅接手，你留队重新竞争位置。');
    }
    delete p.review;
@@ -209,6 +216,5 @@ function pressureCommand(g,cmd){
  if(k<4)return startPressure(g,k);
  if(!g.pressure)throw Error('请先设置难度');
  if(k<7)return respondCrisis(g,k-4);
- if(k<10||!g.pressure.exit||g.screen!=='result')throw Error('尚未离职');
- jobStep(g.pressure.exit,g.seed,k,g.pressure.level);
+ throw Error('管理指令已失效');
 }

@@ -4,7 +4,7 @@ function oneYellowAway(g,n,comp){
  return comp==='欧冠'?y>=3&&y%2===1:y===1;
 }
 function jerseyCard(n){
- return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${shirt(g,n)}</strong><em>${SQUAD[n][8]}</em></span>`;
+ return `<span class="academy"><b>${overall(n)} <small>${SQUAD[n][1]}</small></b><strong>${n>=600?46:shirt(g,n)}</strong><em>${SQUAD[n][8]}</em></span>`;
 }
 function careerDesk(){
  const c=g.career,u=leagueSnapshot(g).team,w=windowNow(g);

@@ -4,9 +4,19 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
-### 0.11 主帅办公室与下课生涯
+### 0.12 我的曼联生涯
 
-[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#pressure) · [下课以后 · 独立试玩](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#career) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0110#summer)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#verdict)
+
+主帅复审失败时，直接结算曼联任期，颁发「门禁卡失效」。查看任期战绩、离任原因和每场战报，再决定重来或换身份。旧版离任存档只还原在曼联的比赛。球员遇到换帅会留队，重新竞争首发。
+
+从七场、四场或夏天开新档，选择 30 名现役之一，或自建 46 号新援。可选标王、青训、免签老将及八种位置。赛前可专练、争首发、轮休或谈约定。教练可能拒绝，答应后会按出场和任务兑现。欧冠报名、伤停、轮换和红牌决定你能否参与。场边提醒能积累信任，不能刷出场数据。
+
+个人考核按本职 50%、执行 30%、配合 20% 折算。缺项按可用项目重新分配权重。少于 15 分钟或没有场上选择时不评分。训练、球员对白和评级都是游戏推演。短残局沿用固定身份。旧版球员档保留原玩法，新功能需另开一局。
+
+### 主帅办公室与难度
+
+[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0120#summer)
 
 夏天、七场、四场的新档支持球迷、职业、硬核、现实级四档。默认硬核，开局锁定。老存档继续按原规则运行。新进度码需要新版读取。
 
@@ -21,7 +31,7 @@
 
 比赛中心点热度栏查看风险来源、待处理事件、挂牌球员和近期记录。普通事件留有间隔。上场机会减少、失约或士气下降可能触发主动转会申请。两场争取 60 分钟挽留，或挂牌后在转会窗谈判。拒绝后可能公开求售，买家会压价。短篇没有转会窗。队委会施压时若答应轮换，系统会对照上一场核查首发。派系矛盾会核对两个组的实际出场。爆料只体现消息风险，匿名来源不指向真实球员。
 
-夏季档从第十轮起正式考核，前十轮目标 14 分。七场目标为五轮联赛 6 分，救火目标为三轮联赛 4 分，按进度检查。高层信任低于 30 且阶段未达标，先发书面警告。接下来两场正式比赛按胜 3 平 1 负 0 复审，场次不足保留待复审。球员身份换帅后留队，主帅离任后封存曼联战绩。正式存档可继续进修、求职、带队和积累声望。离任篇每份短约 6 场，最多 4 份，达到 72 声望并完成过一次考核可争取曼联短约。其他球队和邀约为虚构，采用简化的比赛推演。独立试玩不覆盖存档。
+夏季档从第十轮起正式考核，前十轮目标 14 分。七场目标为五轮联赛 6 分，救火目标为三轮联赛 4 分，按进度检查。高层信任低于 30 且阶段未达标，先发书面警告。接下来两场正式比赛按胜 3 平 1 负 0 复审，场次不足保留待复审。球员身份换帅后留队，主帅离任后封存曼联战绩。
 
 事件取材于[鲁尼离队意愿](https://www.theguardian.com/football/2010/oct/20/wayne-rooney-manchester-united)、[队员与范加尔沟通](https://www.theguardian.com/football/2015/sep/11/louis-van-gaal-manchester-united)、[阿莫林回应阵容外泄](https://www.independent.co.uk/sport/football/ruben-amorim-man-utd-leak-team-b2664980.html)、[滕哈格否认更衣室不和](https://www.theguardian.com/football/2023/dec/05/erik-ten-hag-denies-reports-of-disunity-in-manchester-united-dressing-room)和[索尔斯克亚签约贝西克塔斯](https://www.bjk.com.tr/en/news/90734/signing-ceremony-for-new-besiktas-head-coach-solskjaer.html)。游戏内的转会申请、冲突、对话和职业发展均为假设情节。
 
@@ -108,7 +118,7 @@
 
 ## 开发与复测
 
-运行 `node game/qa/pressure.test.cjs` 对比四档难度。默认每档使用相同的 120 个开局、推荐阵容与固定临场选项，跳过危机干预。场均分按离职前实际踢过的全部正式比赛计算，仅用于内部平衡。另测处理危机与安排教练轮换后的现实级结果。运行 `node game/qa/pressure-browser.cjs http://127.0.0.1:8317/` 验证危机处理、挂牌出售、离任短约和续档。
+运行 `node game/qa/pressure.test.cjs` 对比四档难度。默认每档使用相同的 120 个开局、推荐阵容与固定临场选项，跳过危机干预。场均分按离职前实际踢过的全部正式比赛计算，仅用于内部平衡。另测处理危机与安排教练轮换后的现实级结果。运行 `node game/qa/pressure-browser.cjs http://127.0.0.1:8317/` 验证危机处理、挂牌出售、直接离任结算和续档。另用 `node game/qa/player-path.test.cjs` 验证球员生涯，用 `node game/qa/path-browser.cjs http://127.0.0.1:8317/` 检查身份选择、训练和续档。
 
 运行 `node game/qa/room.test.cjs` 验证俱乐部事务和进度码。使用 `node game/qa/room-browser.cjs http://127.0.0.1:8317/` 验证发布会与多端界面。
 

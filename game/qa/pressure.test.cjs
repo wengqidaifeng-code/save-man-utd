@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const src='season cards campaign squad debrief staff fixtures league office career draws tournaments database deals chronicle room pressure dugout media season-effects engine transfer'.split(' ').map(f=>fs.readFileSync(path.resolve(__dirname,'../src/'+f+'.js'),'utf8')).join('\n');
-const {newGame,commit,advance,staffDraft,decode,encode,archive,pressureMove,crisisNow,fixtures,scoreOf,points,SEASON,roomAction,jobOpen,playerQuote,saleOffer,windowNow,gameIncident}=new Function(src+';return {newGame,commit,advance,staffDraft,decode,encode,archive,pressureMove,crisisNow,fixtures,scoreOf,points,SEASON,roomAction,jobOpen,playerQuote,saleOffer,windowNow,gameIncident}')();
+const {newGame,commit,advance,staffDraft,decode,encode,archive,pressureMove,crisisNow,fixtures,scoreOf,points,SEASON,roomAction,unitedVerdict,playerQuote,saleOffer,windowNow,gameIncident}=new Function(src+';return {newGame,commit,advance,staffDraft,decode,encode,archive,pressureMove,crisisNow,fixtures,scoreOf,points,SEASON,roomAction,unitedVerdict,playerQuote,saleOffer,windowNow,gameIncident}')();
 const go=(g,n)=>commit(g,pressureMove(n)),round=g=>assert.deepEqual(decode(encode(archive(g))),g);
 const seeds=Number(process.env.SIM_RUNS||120);
 const result=[];
@@ -26,7 +26,7 @@ console.table(result);
 assert.ok(result[0].ppg>result[3].ppg);
 const bad=(g,n)=>{const prev=JSON.stringify(g);assert.throws(()=>go(g,n));assert.equal(JSON.stringify(g),prev)};
 const seen=new Set();
-let rehire=0,swaps=0,contracts=0,mid=0,breaks=0;
+let swaps=0,contracts=0,mid=0,breaks=0;
 for(const mode of ['summer','seven','rescue'])for(const role of ['coach','player','rookie'])for(let seed=0;seed<5;seed++){
  const g=newGame(mode,role,seed,false,0,true,true);
  go(g,3);bad(g,1);bad(g,10);round(g);
@@ -49,16 +49,9 @@ for(const mode of ['summer','seven','rescue'])for(const role of ['coach','player
   const p=g.pressure;
   if(p.exit){
    assert.equal(role,'coach');assert.ok(p.warnings);assert.throws(()=>advance(g));bad(g,17);bad(g,4);round(g);
-   const j=p.exit;
-   for(let step=0;!j.finished&&step<40;step++){
-    if(!j.team){
-     const pick=[3,2,1,0].find(i=>jobOpen(j,i));
-     if(pick===3)rehire++;
-     go(g,10+pick);
-    }else go(g,15+step%3);
-    if(step===4){round(g);mid++}
-   }
-   assert.ok(j.finished);round(g);break;
+   assert.equal(unitedVerdict(g).award[0],'门禁卡失效');
+   const old=structuredClone(archive(g));old.moves.push([-1,61,10],[-1,61,15]);
+   assert.deepEqual(decode(encode(old)),g);mid++;break;
   }
   if(iter===fixtures(g).length-1){
    if(p.changes)swaps++;
@@ -69,7 +62,7 @@ for(const mode of ['summer','seven','rescue'])for(const role of ['coach','player
  }
 }
 assert.equal(seen.size,12);assert.ok(mid&&swaps);
-console.log({mid,swaps,rehire,contracts,breaks,branches:seen.size});
+console.log({mid,swaps,contracts,breaks,branches:seen.size});
 let managed=0,total=0;
 for(let seed=0;seed<seeds;seed++){
  const g=newGame('seven','coach',seed,false,0,true,true);go(g,3);

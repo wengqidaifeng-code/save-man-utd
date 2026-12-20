@@ -21,7 +21,7 @@ function help(){
    ${Object.entries(saved).length?`<h4>本地进度</h4>${Object.entries(saved).sort((a,b)=>b[1].ts-a[1].ts).map(([k,v])=>`<button class="resume" data-act="resume:${k}">${MODES[k].name}　${ROLES[v.game.role]} · ${v.game.screen==='story'?'场外决定':v.game.screen==='touch'?'临场指挥':v.game.screen==='camp'?'赛前备战':v.game.screen==='news'?'场外来电':v.game.screen==='match'?'比赛中':'战报'}${icon('go',15)}</button>`).join('')}`:''}
    <p class="fine">${blocked?'存储受限，进度仅在当前页面保留。':'每条赛程各有一个自动存档。请在同一浏览器、同一路径续玩。'}${unreadable?'有不兼容的存档，已保留原档。':''}</p>
    ${button('device','扫码或输入进度码','full','device')}
-   <p class="fine">球迷独立创作 · Demo 0.11.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
+   <p class="fine">球迷独立创作 · Demo 0.12.0。基准比分取自《红魔重启计划》V1.1 与 2026–27 赛季内容库，截点为 2026.12.16。战术、临场反应、名额安排及其余推演均为游戏设定。球员数值为独立游戏设定。新版夏天重来可踢三项杯赛，转会资料为 2026 年 12 月快照。旧存档沿用原规则，新开七场或四场可体验六套战术、周计划、临场换人和伤停。开局累计牌数与欧战资格为模拟设定。</p>`);
 }
 function schedule(){
   if(g.career)return careerSchedule();
@@ -34,7 +34,7 @@ function schedule(){
     <p>已结束的联赛拿到 ${t.earned} 分，累计 ${t.pts} 分，净胜球 ${signed(t.gd)}。与同期相比，积分变化 ${signed(t.delta)} 分。</p>
     ${g.club?g.club.history.map(e=>`<p><b>${e.title}</b>　${e.effect}</p>`).join(''):''}
     ${g.mode==='seven'?g.notes.map(n=>`<p><b>${n.date} · ${n.name}</b><br>${n.effect}</p>`).join(''):''}
-    <p>${g.mode==='seven'?progressNote(g):g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
+    <p>${g.hero?`${g.hero.name} · ${g.hero.apps} 场 / ${g.hero.minutes}′ · 场上任务 ${g.hero.met}/${g.hero.tasks}`:g.mode==='seven'?progressNote(g):g.role==='coach'?`两场内给青训 30 分钟，已安排 ${g.promise} 分钟。`:g.role==='rookie'?'新援没有欧战资格，看台任务不计入个人出场。':'队长的接应与前插会改变中路的人数。'}</p>
     <p>体能负荷 · ${['轻','中','重'][g.load]}。${g.screen==='result'?'本场的高强度前插会影响下场。':'上场的高强度前插会影响本场。'}</p>
     <p class="fine">所有比分曼联在前。缺少全联赛赛果，不推算本线排名。</p>`);
 }
@@ -51,6 +51,10 @@ function alternatives(){
 }
 function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0]%1000000}
 function showGame(){
+  if(g.hero){
+    if(g.hero.origin<0)selectedPro=g.hero.n;
+    else {newOrigin=g.hero.origin;newPos=g.hero.pos;newAlias=g.hero.name===SQUAD[g.hero.n][0]?'':g.hero.name}
+  }
   pick=-1;screen=g.screen;
   if(screen==='camp'&&g.staff){staffPage=0;draft=staffDraft(g)}
   else if(screen==='camp')draft=[1,0,...(g.role==='coach'?(g.club.orders.at(-1)?.slice(2)||POOL.map(x=>x[0])):POOL.map(x=>x[0]))];
@@ -64,6 +68,7 @@ function begin(k,r,seed=randomSeed(),training=false,def=0){
   const level=screen==='result'&&g?.pressure?g.pressure.level:chosenLevel;
   g=newGame(k,r,seed,training,def,true,true);
   if(g.staff)commit(g,pressureMove(level));
+  if(g.staff&&r!=='coach')commit(g,r==='player'?pathCommand(selectedPro):pathCommand(newOrigin*8+newPos,newAlias));
   showGame();
 }
 function askRestart(act){
@@ -95,7 +100,7 @@ function dispatch(act){
   if(pop.open)pop.close();
   switch(cmd){
     case 'close':break;
-    case 'level':case 'riskdesk':case 'crisis':case 'origins':case 'job':case 'tryjob':case 'trycareer':case 'pressurestart':pressureUI(cmd,val);break;
+    case 'level':case 'riskdesk':case 'crisis':case 'origins':case 'verdict':case 'pressurestart':pressureUI(cmd,val);break;
     case 'showmedia':case 'house':case 'member':case 'work':case 'rep':case 'submitroom':case 'mic':case 'followup':case 'answer':case 'mockgame':case 'archiveDay':
       roomUI(cmd,val,idx);break;
     case 'files':pressList(false);break;
@@ -111,6 +116,7 @@ function dispatch(act){
         if(xi[7]!==8)draft[14]&=~(1<<4);
       }
       save();render(false);pressArticle(+val,true);break;
+    case 'playas':dispatch('storymode:seven');dispatch('chooseRole:'+val);break;
     case 'storymode':mode=val;role='coach';prior=challenger=null;screen='setup';render();break;
     default:clubCommand(cmd,val,idx);break;
     case 'back':challenger=null;prior=null;screen='home';render();break;
@@ -130,6 +136,9 @@ function dispatch(act){
     case 'summer':challenger=null;mode='summer';role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'choose':challenger=null;mode=preferredSeries();role=saved[mode]?.game.role||'coach';screen='setup';render();break;
     case 'chooseMode':mode=val;render(false);break;
+    case 'origin':newOrigin=+val;render(false);break;
+    case 'position':newPos=+val;render(false);break;
+    case 'pathtrain':commit(g,pathCommand(50+Number(val)));draft=staffDraft(g);save();render(false);break;
     case 'chooseRole':role=val;render(false);break;
     case 'start':{
       const old=saved[mode]?.game;

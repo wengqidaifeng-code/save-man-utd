@@ -5,7 +5,7 @@ const EXCHANGE=.8555;
 const SCOUT=Object.fromEntries(MARKET_DATA.map(d=>[d.id,d]));
 const gbpWeek=d=>Math.round(d.wage*(d.wc==='EUR'?EXCHANGE:1));
 const valueGBP=d=>d.value*EXCHANGE;
-const shirt=(g,n)=>g?.career?.contracts[n]?.shirt||n;
+const shirt=(g,n)=>n>=600&&n===g?.hero?.n?46:g?.career?.contracts[n]?.shirt||n;
 const positionProfiles={
  GK:[[0],[3,1,0,4,-5,0],'门线反应'],CB:[[2,3],[-5,-31,-8,-9,3,4],'盯防争顶'],
  LB:[[4],[6,-19,-1,0,-2,-3],'左路套上'],RB:[[1],[5,-20,-1,0,-1,-3],'右路套上'],

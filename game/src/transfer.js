@@ -127,12 +127,12 @@ function previewSave(code){
     <div class="row">${button('close','取消')}${button('acceptSave','继续游戏','red')}</div>`);
 }
 function checkLink(){
-  if(['#cards','#gallery','#bus','#drone','#stories','#pressure','#career','#media','#coach','#summer'].includes(location.hash)){
+  if(['#cards','#gallery','#bus','#drone','#stories','#pressure','#career','#verdict','#player','#rookie','#media','#coach','#summer'].includes(location.hash)){
     const target=location.hash.slice(1);
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(pop.open)pop.close();
     if(target==='coach'||target==='summer'){mode=target==='summer'?'summer':'seven';role='coach';screen='setup';render()}
-    else if(target==='pressure'||target==='career'){dispatch('back');dispatch(target==='career'?'trycareer':'pressurestart')}
+    else if(['pressure','career','verdict','player','rookie'].includes(target)){dispatch('back');if(['player','rookie'].includes(target)){dispatch('storymode:seven');dispatch('chooseRole:'+target)}else dispatch(target==='pressure'?'pressurestart':'verdict')}
     else if(target==='media'){dispatch('back');dispatch('showmedia')}
     else if(target==='drone'||target==='stories'){dispatch('back');dispatch(target==='drone'?'paper:3':'files')}
     else if(target==='bus'){dispatch('back');dispatch('bus')}

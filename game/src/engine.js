@@ -47,6 +47,7 @@ function cornerCard(g,m){
   };
 }
 function cardFor(g){
+  if(g.hero)return pathCard(g,g.current);
   const m=g.current;
   if(g.career)return careerCard(g,m);
   if(g.mode==='corner')return cornerCard(g,m);
@@ -99,7 +100,7 @@ function applyPlan(g,m,index){
 }
 function simulate(g,m,from,to,plan) {
   const setup=SEASON[m.id], late=m.id==='P10', style=plan?.style;
-  const observer=setup.comp==='欧冠'&&g.role==='rookie'||g.staff&&g.role==='player'&&!activeXI(m).includes(8);
+  const observer=g.hero?!activeXI(m).includes(g.hero.n):setup.comp==='欧冠'&&g.role==='rookie'||g.staff&&g.role==='player'&&!activeXI(m).includes(8);
   const influence=observer ? .32 : 1;
   const [forward,exposure]=({attack:[.16,.13],cover:[-.09,-.14],control:[.02,.01]})[style]||[0,0];
   const fit=style===setup.weak ? (g.career ? .042 : .087) : 0;
@@ -217,12 +218,12 @@ function basicCommit(g,index){
     if(m.id==='C03'&&g.role==='coach'&&!phase&&index===0)m.subs++;
     const span=SEASON[m.id].span??(m.id==='C03'?[45,70,94]:m.id==='P10'?[90,94,98]:[60,82,94]);
     if(m.xi&&!g.staff)changePlayers(g,m,index);
-    proof=g.staff?stepClock(g,m,option):simulate(g,m,span[phase],span[phase+1],option);
+    proof=g.staff?stepClock(g,m,option,index):simulate(g,m,span[phase],span[phase+1],option);
     if(!g.staff&&g.mode==='seven'&&m.id==='P12'&&g.role==='coach'&&!phase){
       m.subs=4;m.windows=2;
       proof.text+=' 55′ 和 66′ 各换两人，只剩一窗。';
     }
-    if(g.mode==='seven'&&m.id==='P12'&&g.role==='rookie'&&!phase&&g.done[1].actions[0].index!==index)
+    if(!g.hero&&g.mode==='seven'&&m.id==='P12'&&g.role==='rookie'&&!phase&&g.done[1].actions[0].index!==index)
       proof.text+=' 用上了里斯本的观察笔记。';
     if(g.mode==='seven'&&m.id==='P15'&&phase){
       const trained=tactics(g,m,option)[0]>0;

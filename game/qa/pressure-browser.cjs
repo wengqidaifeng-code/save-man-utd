@@ -15,13 +15,13 @@ const url=process.argv[2]||'http://127.0.0.1:8317/',publicSite=url.startsWith('h
   const snap=async name=>{
    const state=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...Array.from(document.querySelectorAll('dialog[open]'),d=>d.scrollWidth-d.clientWidth),/NaN|undefined/.test(document.body.innerText)?2:0]);
    assert.ok(Math.max(...state)<2,name+': '+state);assert.deepEqual(errors,[]);
-   if(!publicSite&&width===390)await page.screenshot({path:path.resolve(__dirname,'v11-'+name+'.png'),animations:'disabled'});
+   if(!publicSite&&width===390)await page.screenshot({path:path.resolve(__dirname,'v12-'+name+'.png'),animations:'disabled'});
   };
   assert.equal((await page.goto(url+'#pressure')).status(),200);
   await page.waitForSelector('.tiers');await snap('setup');
   assert.equal(await page.locator('[data-act="level:3"]').getAttribute('aria-pressed'),'true');
-  await hit('origins');await snap('sources');await hit('trycareer');await hit('tryjob:11');
-  for(let i=0;i<6;i++)await hit('tryjob:'+(15+i%3));
+  await hit('origins');await snap('sources');await hit('verdict');
+  assert.equal(await page.locator('.utd-award h2').innerText(),'门禁卡失效');
   await snap('history');await hit('pressurestart');await hit('start');await hit('pick:0');await hit('commit');
   await snap('camp');await hit('riskdesk');await snap('crisis');
   await hit('crisis:0');await hit('close');
@@ -40,11 +40,11 @@ const url=process.argv[2]||'http://127.0.0.1:8317/',publicSite=url.startsWith('h
     }
     showGame();
    });
-   await snap('fired');await hit('job:10');await hit('job:15');await snap('newclub');
+   await snap('fired');assert.equal(await page.locator('.utd-award h2').innerText(),'门禁卡失效');
    const save=await page.evaluate(()=>JSON.stringify(g));
    await page.reload();await hit('choose');await hit('resume:seven');
    assert.equal(await page.evaluate(()=>JSON.stringify(g)),save);
-   await hit('job:16');
+   await hit('past:0');await hit('close');
    await page.evaluate(()=>{g=newGame('summer','coach',28);commit(g,pressureMove(3));commit(g,[-4]);advance(g);showGame()});
    await hit('riskdesk');await hit('crisis:1');await hit('exitdeal:10');await hit('acceptbid:10');
    assert.ok(await page.evaluate(()=>g.career.sold[10]&&!g.pressure.requests[10]));

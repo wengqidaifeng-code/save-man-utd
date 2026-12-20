@@ -1,0 +1,25 @@
+.utd-end,.path-book{width:min(100%,620px);margin:12px auto;padding:clamp(12px,3vw,24px)}
+.utd-award{background:radial-gradient(ellipse at 50% 0,#811523,transparent 72%),linear-gradient(155deg,#310f18,#120f16 75%);color:#ffefd3;text-align:center;border:1px solid #c991586e;border-radius:17px;padding:16px 12px;margin:10px 0;overflow:hidden}
+.utd-caption,.utd-run button,.path-review{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.utd-caption,.utd-foot,.utd-award small{font-size:11px;color:#f2c995;letter-spacing:.04em}
+.utd-medal svg{display:block;width:104px;margin:12px auto 6px;filter:drop-shadow(0 4px 14px #ffa40042)}
+.utd-award h2{font-size:clamp(24px,6vw,32px);line-height:1.28;color:#ffda93;margin:6px 0;font-weight:900;letter-spacing:.06em}
+.utd-award p,.utd-cause,.path-fine,.path-review p,.path-select p,.path-id p{font-size:13px;line-height:1.65;margin:8px 0 12px}
+.utd-grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #dbb17a45;padding:11px 0;margin:12px 0;text-align:center;gap:2px}
+.utd-grid span{font-size:11px;color:#cabfb6}.utd-grid b{display:block;font-size:clamp(14px,3.8vw,19px);line-height:1.5;color:#fff}
+.utd-run{display:grid;gap:4px;margin:10px 0 16px}.utd-run button,.path-drills button,.path-select input,.path-select select{color:#fff;border:1px solid #ffffff1f;border-radius:10px;background:#20232a;padding:9px 12px;font:inherit;width:100%;min-height:44px}
+.utd-run b,.path-order b,.path-id small,.path-review b{color:#ffcc80}.utd-run small{font-size:13px}
+.path-select{margin:12px 0;padding:12px;border-radius:12px;background:#101319;text-align:left;color:#f5f6f7}
+.path-select label,.path-fine,.path-review p,.path-select p,.path-id p,.path-id span,.path-drills span{font-size:13px;color:#c1c6ce}
+.path-select input,.path-select select{display:block;margin:6px 0;font-size:16px;min-width:0}
+.path-select p,.path-id p,.path-review p{margin-bottom:0}
+.path-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+.path-opts.roles{grid-template-columns:repeat(4,1fr)}.path-opts .chip{font-size:13px;padding:6px 2px;min-height:44px;line-height:1.35}
+.path-id{display:grid;grid-template-columns:27% 1fr;align-items:center;gap:16px;margin:14px 0}
+.path-id h2{font-size:22px;line-height:1.3;margin:6px 0}.path-kit .pcard.jumbo{width:100%;max-width:145px;margin:0;min-width:0}
+.shirt46{clip-path:polygon(28% 4%,42% 4%,45% 9%,55% 9%,58% 4%,72% 4%,100% 22%,88% 45%,79% 40%,79% 94%,21% 94%,21% 40%,12% 45%,0 22%);background:linear-gradient(120deg,#ff373d,#a30d25);aspect-ratio:1/1.16;display:grid;place-content:center;text-align:center;font-weight:900;color:#fff}
+.shirt46 small{font-size:10px}.shirt46 b{font-size:clamp(21px,7vw,38px)}
+.path-order,.path-review{border-radius:8px;background:#291e20;border-left:3px solid #e5b264;padding:11px 12px;font-size:14px;margin:12px 0;line-height:1.6}
+.path-drills{display:grid;gap:6px;margin:8px 0}.path-drills button{display:grid;grid-template-columns:auto 1fr;gap:12px;text-align:left;align-items:center;font-size:14px}
+.path-drills button:disabled,.path-drills button:hover,.utd-run button:hover{background:#3d2027;border-color:#d84653;opacity:1}
+@media(max-width:370px){.utd-grid{grid-template-columns:repeat(2,1fr);row-gap:9px}.path-opts .chip{font-size:12px}.path-drills button{display:block}.path-drills span{display:block;margin-top:3px}}

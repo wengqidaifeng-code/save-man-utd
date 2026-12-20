@@ -50,7 +50,8 @@ function restoreCareer(a){
  if(a.edition!==undefined&&a.edition!==8)throw Error('未知赛季版本');
  const run=newGame('summer',a.role,a.seed,false,0,true,true,a.edition||7);
  for(const cmd of a.moves){
-  if(run.screen==='result'&&!(cmd[0]===-1&&(cmd[1]===62&&cmd[2]===5||cmd[1]===61&&cmd[2]>=10)))advance(run);
+  if(run.pressure?.exit&&legacyJob(run,cmd))continue;
+  if(run.screen==='result'&&!(cmd[0]===-1&&cmd[1]===62&&cmd[2]===5))advance(run);
   commit(run,cmd);
  }
  if(run.screen==='result'&&a.screen!=='result')advance(run);

@@ -42,6 +42,7 @@ function createStaff(g){
  }
 }
 function ruledOut(g,n,id=g.current.id){
+ if(n===g.hero?.n&&g.role==='rookie'&&compOf(id)==='欧冠')return '欧冠未报名';
  if(g.career)return careerRestriction(g,n,id);
  const p=g.club.squad[n],comp=compOf(id);
  if(n===30)return '伤停观察';
@@ -51,6 +52,7 @@ function ruledOut(g,n,id=g.current.id){
  return '';
 }
 function eligible(g,i){
+ if(g.hero?.origin>=0&&pathSlot(g)===i&&!ruledOut(g,g.hero.n))return [g.hero.n,...(g.career?careerPool(g,i):staffSlots[i].filter(n=>!ruledOut(g,n)))];
  if(g.career)return careerPool(g,i);
  return staffSlots[i].filter(n=>!ruledOut(g,n));
 }
@@ -59,13 +61,13 @@ function autoXI(g,carry=true){
  function fill(i){
   if(i===11)return true;
   const value=n=>overall(n)+readiness(g.club.squad[n])*.75+(carry&&previous?.[i]===n?100:0)+(POOL[i].includes(n)||g.career&&(RECRUITS[n]||n===30)?5:0)+(g.role==='player'&&n===8?100:0);
-  for(const n of eligible(g,i).filter(n=>!xi.includes(n)).sort((a,b)=>value(b)-value(a))){
+  for(const n of eligible(g,i).filter(n=>n!==g.hero?.n&&!xi.includes(n)).sort((a,b)=>value(b)-value(a))){
    xi.push(n);if(fill(i+1))return true;xi.pop();
   }
   return false;
  }
  if(!fill(0))throw Error('阵容不足');
- return xi;
+ return g.hero?pathOrder(g,xi):xi;
 }
 function staffDraft(g){
  const prev=g.done.at(-1),mask=g.staff.weeks[g.career?teamWeek(g):WEEKS[g.current.id]];
@@ -119,16 +121,20 @@ function startStaffMatch(g,m){
  const [a,b,end]=spanOf(m);
  Object.assign(m,{scheme:shape,mask,talk,log,minute:0,off:{},cards:[],breaks:[],plans:[],usedAt:[],effects:[],dangers:[0,0],initial,issue});
  if(g.career)m.available=registered(g).filter(n=>!ruledOut(g,n));
- else if(g.staff.room)m.roomAvailable=numbers.filter(n=>!ruledOut(g,n));
+ else if(g.staff.room)m.roomAvailable=roomRoster(g).filter(n=>!ruledOut(g,n));
  m.ticks=[...new Set([a,b,end,...(g.role==='coach'?[45,b<70?60:70]:[])])].sort((x,y)=>x-y);
+ if(g.hero)pathMatch(g,m);
  m.plans.push([0,shape,m.press]);
  if(g.pressure)m.conditions=battleFactors(g,m);
  stepClock(g,m);
 }
-function stepClock(g,m,plan){
+function stepClock(g,m,plan,index){
  const from=m.minute,to=m.ticks.find(t=>t>from);
- const proof=simulate(g,m,from,to,plan);
+ const startShots=m.shots.length;
+ let proof=simulate(g,m,from,to,plan);
+ if(plan&&g.hero)proof=pathAction(g,m,plan,proof,from,startShots,index,to);
  m.minute=to;
+ if(g.hero&&plan&&!m.extra&&!m.actions.length)pathSub(g,m);
  if(spanOf(m).slice(0,2).includes(to))g.screen='match';
  else if(to<=90)g.screen='touch';
  if(from<45&&to>=45)m.log.push('半场 · 对方调整为'+RIVALS[m.id][1]);

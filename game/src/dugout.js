@@ -1,51 +1,50 @@
-// 离任后保留曼联赛季快照，另行推演虚构俱乐部的短约。
-const JOBS_OPEN=[
- ['北港竞技','英格兰次级联赛 · 保级',0,6,78,48],
- ['河畔青年','荷兰顶级联赛 · 青训',32,8,84,55],
- ['博斯普鲁斯城','土耳其顶级联赛 · 争欧战',52,11,75,63],
- ['曼联','重返老特拉福德 · 临时救火',72,12,71,67]
-];
-const JOB_PLANS=['回收反击','控球轮换','前场高压'];
-const JOB_RIVALS=['高位造越位','密集低位','后场短传'];
-function jobOpen(j,i){
- return !!JOBS_OPEN[i]&&j.rep>=JOBS_OPEN[i][2]&&(i!==3||j.history.some(x=>x.ok))&&j.history.at(-1)?.rejected!==i;
+// 0.11 的旧档可能在离任后还带着短约操作。只还原曼联任期，后续操作不再结算。
+function legacyJob(run,cmd){
+ return run.pressure?.exit&&Array.isArray(cmd)&&cmd.length===3&&cmd[0]===-1&&cmd[1]===61&&Number.isInteger(cmd[2])&&cmd[2]>=10&&cmd[2]<=17;
 }
-function nextOpponent(j,seed){
- const t=j.team;
- return Math.floor(roll(seed,1740+j.weeks,t.id+17)*3);
+function unitedVerdict(run){
+ const all=games(run),p=run.pressure;
+ const scores=all.map(scoreOf),w=scores.filter(([a,b])=>a>b).length,l=scores.filter(([a,b])=>a<b).length;
+ const clean=scores.filter(([,b])=>b===0).length;
+ const gf=scores.reduce((v,x)=>v+x[0],0),ga=scores.reduce((v,x)=>v+x[1],0);
+ const league=all.filter(m=>SEASON[m.id].comp==='英超'),pts=league.reduce((v,m)=>v+points(scoreOf(m)),0);
+ const notes=all.flatMap(m=>m.log||[]);
+ const kept=notes.filter(v=>/兑现|达标留任/.test(v)&&!/未兑现/.test(v)).length;
+ const broken=notes.filter(v=>/落空|失约|失信|未兑现|超时/.test(v)).length;
+ const award=p?.exit?['门禁卡失效','办公室还剩半杯茶，和一份留给下一任的角球防守方案。']:
+ kept>=2&&!broken?['把承诺写上白板','最后一次开会，替补席也有人主动把椅子往前挪。']:
+ clean>=2?['先把门关好','球迷开始嫌最后十分钟闷了。这是最近难得的好消息。']:
+ p?.record.some(x=>x.line.startsWith('复审通过'))?['科学养帅','老板把那张写着分数的纸翻了个面。']:
+ ['还坐在这儿','助教摊开下一页日历。你又可以选一次首发了。'];
+ return {all,w,l,d:all.length-w-l,gf,ga,clean,pts,league:league.length,award:run.hero?personalTitle(run):award};
 }
-function jobStep(j,seed,k,level){
- if(j.finished||!Number.isInteger(k))throw Error('执教履历已结束');
- if(!j.team){
-  const i=k-10;
-  if(i===4&&j.wait<2){j.wait++;j.weeks+=4;j.rep=bound(j.rep+5);return}
-  if(!jobOpen(j,i))throw Error('该岗位尚未开放');
-  const [, , ,target,energy,morale]=JOBS_OPEN[i];
-  j.team={id:i,target,energy,morale,points:0,results:[],youth:0};
-  return;
+function awardPanel(run){
+ const v=unitedVerdict(run),p=run.pressure,h=run.hero;
+ const stamp=SEASON[v.all.at(-1).id].date;
+ const stats=h?[[h.apps,'出场'],[h.minutes+'′','上场时间'],[h.goals+' / '+h.assists,'进球 / 助攻'],[h.trust,'教练信任']]:
+ [[v.w+' / '+v.d+' / '+v.l,'胜 / 平 / 负'],[v.gf+' / '+v.ga,'进球 / 失球'],[v.clean,'零封'],[run.staff.board,'高层信任']];
+ return `<section class="utd-award"><div class="utd-caption"><span>OLD TRAFFORD　/　26·27</span><span>${stamp}　${p?.exit?'主帅离任':h?'球员结算':'赛段结算'}</span></div>
+ <div class="utd-medal"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M31 5h38l7 11-26 17-26-17z" fill="#b21126" stroke="#ffca77"/><path d="M33 6l10 20m24-20L57 26" stroke="#fbd080" stroke-width="4"/><path d="M50 20L78 31v18Q77 70 50 84Q23 70 22 49V31Z" fill="#291612" stroke="#ffd889" stroke-width="3"/><path d="M50 30l5 14 15 1-12 10 4 15-12-8-12 8 4-15-12-10 15-1Z" fill="#ffd889"/><path d="M5 40q0 29 24 39m66-39q0 29-24 39M6 52l9 5M94 52l-9 5M13 66l9 3m65-3-9 3" fill="none" stroke="#d29f5e" stroke-width="3"/></svg></div>
+ <small>${h?h.name+' · ':''}本次获得称号</small><h2>${v.award[0]}</h2><p>${v.award[1]}</p>
+ <div class="utd-grid">${stats.map(([v,k])=>`<span><b>${v}</b>${k}</span>`).join('')}</div>
+ <div class="utd-foot">曼联　${v.all.length} 场正赛 · ${v.league} 轮联赛拿到 ${v.pts} 分</div></section>`;
+}
+function departureReport(){
+ const last=g.pressure.record.at(-1);
+ return `${head('曼联任期结算')}<section class="utd-end pane">${awardPanel(g)}
+ <p class="utd-cause">${last.line}</p>
+ <div class="utd-run">${games(g).map((m,i)=>`<button data-act="past:${i}"><small>${SEASON[m.id].date}　${SEASON[m.id].opp}</small><b>${scoreOf(m).join('–')}</b></button>`).join('')}</div>
+ <div class="row">${button('again','再带一次曼联','red')}${button('choose','换身份')}</div>
+ <div class="row">${button('schedule','任期战报')}${button('back','主菜单')}</div></section>`;
+}
+function sampleAward(){
+ const run=newGame('seven','coach',1,false,0,true,true);commit(run,pressureMove(3));
+ for(let i=0;i<7;i++){
+  while(['story','news'].includes(run.screen))commit(run,0);
+  commit(run,staffDraft(run));
+  while(run.screen!=='result')commit(run,run.screen==='touch'?[-1,run.current.scheme,1]:0);
+  if(run.pressure.exit||i===6)break;
+  advance(run);
  }
- const t=j.team,plan=k-15;
- if(plan<0||plan>2)throw Error('无效比赛指令');
- const rival=nextOpponent(j,seed),index=t.results.length;
- const correct=plan===rival,repeat=t.results.slice(-2).filter(x=>x.plan===plan).length;
- const strength=(t.morale-50)*.0015+(t.energy-75)*.002+(.012*t.id)-level*.012;
- const attack=.18+strength+[0,-.02,.093][plan]+(correct?.09:0)-repeat*.025;
- const danger=.2-strength+[-.05,.015,.08][plan]-(correct?.055:0)+repeat*.025;
- let a=0,b=0;
- for(let z=0;z<6;z++){
-  if(roll(seed,2200+j.weeks,z+20*t.id)<bound(attack,.05,.56))a++;
-  if(roll(seed,2200+j.weeks,z+10+20*t.id)<bound(danger,.05,.56))b++;
- }
- t.results.push({a,b,plan,rival,correct});
- t.points+=points([a,b]);if(plan===1)t.youth++;
- t.energy=bound(t.energy+[3,12,-13][plan]);t.morale=bound(t.morale+Math.sign(a-b)*7);
- j.weeks++;
- if(index===5){
-  const ok=t.points>=t.target&&(t.id!==1||t.youth>=2);
-  const delta=ok?14+Math.max(0,t.points-t.target):Math.max(-12,t.points-t.target-3);
-  j.rep=bound(j.rep+delta);
-  j.history.push({...t,ok,delta,rejected:!ok&&t.id!==0?t.id:-1});
-  j.wait=0;delete j.team;
-  if(j.history.length>=4||ok&&t.id===3)j.finished=true;
- }
+ modal('结算示例 · 不写入存档',awardPanel(run)+button('pressurestart','挑战现实级','red full'));
 }
