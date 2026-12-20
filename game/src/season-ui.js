@@ -121,7 +121,7 @@ function scoutProfile(n){
  const valuation=d?.sourceValue||'https://www.fotmob.com/teams/10260/squad/manchester-united';
  const wage=d?wageText(d):'£'+OWN_WAGES[n]+'k';
  const worth=d?d.value:OWN_VALUE[n];
- return `${data}<div class="scoutfacts"><div>估计身价<b>${cashEUR(worth)}</b><small>约 ${gameMoney(worth*EXCHANGE*1000)}</small></div><div>税前基本周薪<b>${wage}</b><small>约 £${d?gbpWeek(d):OWN_WAGES[n]}k</small></div></div>
+ return `${d?signingTile(g,n,true):''}${data}<div class="scoutfacts"><div>估计身价<b>${cashEUR(worth)}</b><small>约 ${gameMoney(worth*EXCHANGE*1000)}</small></div><div>税前基本周薪<b>${wage}</b><small>约 £${d?gbpWeek(d):OWN_WAGES[n]}k</small></div></div>
  <div class="skillset">${(stats[1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${stats[i+2]}</b></span>`).join('')}</div>
  <p class="fine">2026.12 估值快照 · ${external(valuation,'FotMob')}　2026/27 估算周薪 · ${external(source,d?.wc==='GBP'?'Price of Sport':'FBref / Capology')}。能力值与谈判条件为模拟。</p>`;
 }
@@ -166,7 +166,7 @@ function proposalView(n,tab=0,msg=''){
 }
 function loanView(n,msg=''){
  const d=SCOUT[n],ask=loanQuote(g,n);
- modal('租借 · '+d.name,`${budgetLine()}<p>${d.club} · 租至 2027 年 6 月。母队期待${STATUS_NAMES[ask.role]}待遇。分摊更多工资可压低费用。英格兰俱乐部租借同时最多两人，同一母队最多一人，英超对阵母队时回避。</p>
+ modal('租借 · '+d.name,`${budgetLine()}${signingTile(g,n,true)}<p>${d.club} · 租至 2027 年 6 月。母队期待${STATUS_NAMES[ask.role]}待遇。分摊更多工资可压低费用。英格兰俱乐部租借同时最多两人，同一母队最多一人，英超对阵母队时回避。</p>
  ${msg?`<p class="negotiation">${msg}</p>`:''}
  <div class="termgrid">${digitField('loanfee','租借费 · £k',ask.fee,0,20000)}${pickField('share','我方薪资占比',[25,50,75,100].map(k=>[k,k+'%']),75)}${pickField('loanrole','出场承诺',STATUS_NAMES.map((x,i)=>[i,x]),ask.role)}</div>
  <p id="loanquote" class="negotiation"></p>
@@ -200,6 +200,7 @@ function seasonAction(cmd,val){
   default:return false;
  }
  const finance=['budget','register'].includes(cmd);
+ const incoming=(cmd==='borrow'||cmd==='contractoffer')&&SCOUT[n]&&!g.career.contracts[n];
  try{commit(g,action)}catch(e){
   if(finance)financesView(e.message);else if(cmd==='borrow')loanView(n,e.message);else proposalView(n,tab,e.message);
   return true;
@@ -210,7 +211,8 @@ function seasonAction(cmd,val){
  }
  save();render(false);
  const o=activeOffer(g,n);
- if(finance)financesView(g.career.message);
+ if(incoming&&g.career.contracts[n])unveilSigning(n);
+ else if(finance)financesView(g.career.message);
  else if(cmd==='borrow'&&!o.closed&&o.round)loanView(n,g.career.message);
  else if(cmd==='watch'||!o.closed&&(o.fee||o.round))proposalView(n,tab,g.career.message);
  else recruitmentView(tab,g.career.message);

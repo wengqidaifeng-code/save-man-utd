@@ -22,6 +22,7 @@ function credits(){
 }
 function cardClub(){return screen==='album'?catalogue:g.club}
 function playerTile(n,slot=-1,large=false,studio=false){
+ if(RECRUITS[n])return signingTile(g,n,large);
  const [name]=SQUAD[n],p=cardClub().squad[n],special=HIGHLIGHTS[n];
  const content=`<span class="laminate" style="--delay:-${n%7*.51}s">${!SCOUT[n]&&PHOTOS[n]?foilCard(n,slot,large,studio):jerseyCard(n)}</span>`;
  const cls=`pcard ${special?'special':''}`;
@@ -47,7 +48,7 @@ function profile(n,studio=false){
  const club=cardClub(),p=club.squad[n],h=HIGHLIGHTS[n],slot=screen==='camp'?draft.slice(2,13).indexOf(n):-1;
  const options=slot<0||g.role!=='coach'?[]:(g.staff?eligible(g,slot):POOL[slot]).filter(x=>!draft.slice(2,13).includes(x));
  const hint=screen!=='album'&&g?.career?(ruledOut(g,n)||(p.risk?'复出观察期，建议控制在 60 分钟内。':p.energy<65?'体能吃紧，建议轮休。':'可出场。')):n===30?'伤停观察，本篇不能出场。':screen!=='album'&&g.staff&&n===38?'安排在前腰位。对纽卡和考文垂两场累计出场 30 分钟可兑现青训约定。':n===38?'主帅线的青训承诺人选，在纽卡或考文垂一战第 60 分钟可换上。':p.energy<65?'腿有点沉，建议轮休或回收。':p.mood<55?'信心不足，配合课可以提振士气。':p.form>0?'脚感正热，可以多给球。':p.form<0?'最近脚感一般，先从短传找节奏。':'体能尚可，按对手挑选打法。';
- modal(`${SQUAD[n][0]} · ${SQUAD[n][1]}`,`${playerTile(n,-1,true,studio)}
+ modal(`${SQUAD[n][0]} · ${SQUAD[n][1]}`,`${playerTile(n,-1,true,studio)}${RECRUITS[n]?signingNotes(g,n)+signingPhotoControls(n):''}
  <div class="lookswitch">${SPECIAL[n]||n===7?`<button class="viewgallery" data-act="face:${n}:${studio?0:1}">${studio?'切回高光卡':'官方定妆照'}</button>`:''}${matchPhotos(n).length?`<button class="viewgallery" data-act="photo:${n}:0">球场影集 · ${matchPhotos(n).length} 张 ${icon('go',16)}</button>`:''}</div>
  <div class="skillset">${(SQUAD[n][1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${SQUAD[n][i+2]}</b></span>`).join('')}</div>
  <div class="formline">体能 ${p.energy}　士气 ${p.mood}　状态 ${FORM[p.form+2]}</div>
@@ -55,12 +56,14 @@ function profile(n,studio=false){
  ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球${g.staff?` · ${p.assists} 助攻<br>累计黄牌　英超 ${p.yellow.英超}　欧冠 ${p.yellow.欧冠} · 连续长时间出场 ${p.streak} 场`:''}</p>`}
  ${options.length?`<h4>调整首发 · ${POS[slot]}</h4>${options.map(x=>`<button class="benchpick" data-act="subin:${x}:${slot}"><b>${overall(x)}　${SQUAD[x][0]}</b><small>体 ${club.squad[x].energy}　士 ${club.squad[x].mood}　${FORM[club.squad[x].form+2]}　换上 ›</small></button>`).join('')}`:''}
  ${h?`<div class="historic"><small>生涯高光　/　${h[0]}</small><h3>${h[1]}</h3>${h[4]?`<img src="${PHOTOS[h[4]].img}" alt="当场资料照">`:''}<p>${h[2]} ${external(h[3],'比赛回顾')}</p>${h[4]?`<small>当场资料照 · ${credit(h[4])}</small>`:''}</div>`:''}
- <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):'暂无合适的公开授权照片，使用号码卡。'}</p>`);
+ <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):RECRUITS[n]?'游戏签约纪念卡 · 球衣为原创设计。'+(SCOUT[n]?external(SCOUT[n].sourceValue,'球员资料 · FotMob'):''):'自建球员'}</p>`);
 }
 function album(){
+ if(group===7)return signingBook();
  const list=[7,8,9,5,16,37,...numbers.filter(n=>!HIGHLIGHTS[n]).sort((a,b)=>overall(b)-overall(a))];
  const filtered=list.filter(n=>[true,!!HIGHLIGHTS[n],/^(LW|RW|ST)$/.test(SQUAD[n][1]),SQUAD[n][1].endsWith('M'),SQUAD[n][1].endsWith('B'),SQUAD[n][1]==='GK',matchPhotos(n).length][group]);
  return `${head('球员图鉴')}<section class="roster"><div class="albumhead"><div><small>FIRST TEAM　 /　26–27</small><h2>一线队卡册</h2></div><div class="albumnav">${button('group:6',group===6?'影集 · '+list.reduce((s,n)=>s+matchPhotos(n).length,0)+' 张':'球场影集',group===6?'red':'')}${button('credits','来源')}</div></div>
+ <button class="sign-book-link" data-act="signbook">转会卡册 · ${MARKET_DATA.length} 名球员 ${icon('go',18)}</button>
  <div class="squadfilters">${['全部 30','高光','锋线','中场','后卫','门将'].map((t,i)=>chip('group:'+i,t,i===group)).join('')}</div>
  ${group===6?`<p>点照片翻阅该球员的影集，包含曼联主客场比赛和热身资料照。</p><div class="gallery-grid">${filtered.map(n=>`<button data-act="photo:${n}:0"><img loading="lazy" src="${matchPhotos(n)[0].img}" alt="${SQUAD[n][0]}"><b>${SQUAD[n][0]}　·　${matchPhotos(n).length} 张</b></button>`).join('')}</div></section>`:`<p>点卡查看六维能力和名场面。A–E 为即战状态，受体能、士气和近况影响。评分为游戏设定。</p>
  <div class="cardgrid">${filtered.map(n=>playerTile(n)).join('')}</div></section>`}`;
@@ -106,6 +109,10 @@ function ratings(){
 }
 function clubCommand(cmd,val,idx){
  switch(cmd){
+  case 'signbook':startSigningBook();break;
+  case 'bookfilter':signingFilter.scope=val;signingFilter.page=0;render(false);break;
+  case 'bookpage':signingFilter.page+=+val;showSigningPage();window.scrollTo(0,0);break;
+  case 'bookcard':signingDetail(+val);break;
   case 'album':group=0;screen='album';render();break;
   case 'group':group=+val;render(false);break;
   case 'credits':credits();break;

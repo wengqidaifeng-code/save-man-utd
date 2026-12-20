@@ -1,0 +1,22 @@
+.signed-face{background:url(OUTFIELD_KIT_FILE) center/100% 100% no-repeat;border-radius:5px}
+.signed-face.keeper{background-image:url(GOALKEEPER_KIT_FILE)}
+.signing-tile .fitness,.signing-tile .cnname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.signing-tile{min-width:0;color:white}
+.signing-large{max-width:268px}
+.sign-nav,.sign-search,.sign-notes>div{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:10px 0}
+.sign-nav button,.sign-search input,.sign-book-link,.sign-desk summary{color:#f3efec;min-height:44px;border:1px solid #ffffff29;background:#1f232b;padding:9px 13px;border-radius:10px;font-size:14px}
+.sign-search input{flex:1;min-width:0;font-size:16px}
+.sign-search .chip{min-height:44px;padding:6px 12px}
+.sign-book-link,.sign-desk{width:100%;margin:8px 0}.sign-book-link,.sign-desk summary{color:#ffcf82;cursor:pointer;background:linear-gradient(110deg,#3e1e26,#201b22);border-color:#bc704f72;font-weight:700}
+.sign-book-link{text-align:left;display:flex;align-items:center;justify-content:space-between}
+.sign-nav{font-size:13px;color:#e1d6cd}.sign-nav button:disabled{opacity:.4}.sign-notes{margin:12px 0;background:#161922;padding:14px;border-left:3px solid #ffc66a;border-radius:10px;font-size:14px}
+.sign-notes b,.sign-notes small{color:#ffce80}.sign-notes>div{border-top:1px solid #fff2;padding-top:10px}
+.sign-notes p{font-size:13px;margin:8px 0}
+@media(max-width:520px){.sign-search{flex-wrap:wrap}.sign-search input{flex-basis:100%}.sign-search .chip{flex:1}.sign-notes>div{font-size:12px}}
+.sign-custom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 0 14px}
+.sign-custom label,.sign-custom button{position:relative;overflow:hidden;color:#ffdc9b;background:#282c32;border:1px solid #ffffff25;font-size:14px;padding:12px;min-height:44px;border-radius:8px;cursor:pointer}
+.sign-custom button[hidden],.signed-face .sign-no,.signed-face.has-photo .sign-print{display:none}
+.signed-face.has-photo .sign-no{display:block;paint-order:stroke;stroke:#111;stroke-width:4px;font-size:27px}
+.sign-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sign-custom label:focus-within{outline:2px solid white}
+.sign-custom small{display:block;flex-basis:100%;font-size:12px;color:#c4c9d2;line-height:1.55}

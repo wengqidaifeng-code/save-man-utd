@@ -14,7 +14,7 @@ function careerDesk(){
  <button data-act="office"><small>${w?w+'开放':'合同管理'}</small><b>转会与合同</b><span>${gameMoney(c.fund)} 可用</span></button>
  <button data-act="doctor"><small>${out.length?'伤停 '+out.length+' 人':'无伤停'}</small><b>医疗与停赛</b><span>${next?nextGap(g)+' 天后再战':'赛季收官'}</span></button>
  <button data-act="league"><small>${u.p?'第 '+u.rank+' 名':'未开赛'}</small><b>英超积分榜</b><span>${u.p} 场 · ${u.pts} 分</span></button>
- </div><div class="delegate"><span>${g.current.id==='P01'?'8.25 巴莱巴将报到，已预留周薪':g.current.id==='P02'?'巴莱巴已报到 · 夏窗最后一次报价':g.current.id==='P19'?'冬窗开启 · 2 月 1 日截止':g.current.id==='P23'?'冬窗最后一次报价':next?'下场 '+SEASON[next].date+' · '+SEASON[next].opp:'联赛最后一轮'}</span><button data-act="assistant">委托助教本场 ›</button></div>`;
+ </div>${signDesk()}<div class="delegate"><span>${g.current.id==='P01'?'8.25 巴莱巴将报到，已预留周薪':g.current.id==='P02'?'巴莱巴已报到 · 夏窗最后一次报价':g.current.id==='P19'?'冬窗开启 · 2 月 1 日截止':g.current.id==='P23'?'冬窗最后一次报价':next?'下场 '+SEASON[next].date+' · '+SEASON[next].opp:'联赛最后一轮'}</span><button data-act="assistant">委托助教本场 ›</button></div>`;
 }
 function careerResult(g,m){
  const c=g.career,u=leagueSnapshot(g).team,s=SEASON[m.id],[a,b]=scoreOf(m);

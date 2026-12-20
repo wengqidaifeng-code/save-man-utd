@@ -4,9 +4,19 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
+### 0.14 转会卡册
+
+[浏览 258 名球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#signings) · [从夏窗开始签约](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
+
+球员图鉴新增「转会卡册」，可按姓名、位置和俱乐部搜索。未签约时显示球探预览和姓名缩写。正式签约或租借完成后，卡面显示曼联队徽、存档实际号码和状态，门将有独立球衣。签约卡记录首秀、首球、首次助攻、门将首次零封（至少踢满 60 分钟）和第十次出场。资料来自本机夏天模式存档，换档后不会混入上一局的卡片。备战页可直接展开「新援卡册」。
+
+球衣为原创游戏设计，非真实加盟照片。可在详情页选择「本机换照」，用自己有权使用的曼联球衣照片替换该球员的卡面。照片按球员保存在当前浏览器和站点的 IndexedDB 中，不通过进度码同步。切换站点、设备或清除浏览器数据后需要重新选择照片。
+
+运行 `node game/qa/signings-browser.cjs http://127.0.0.1:8317/` 可检查两种交易、读档、首秀和照片保存。
+
 ### 0.13 我的卡灵顿
 
-[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#rookie) · [从夏天开始](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#summer)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#rookie) · [从夏天开始](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
 
 进入「我的比赛日」，在球员卡下方处理四件事。新档直接开放。0.12 的球员档可在备战日选择「从本场开启成长和合同」，从当天起记录，不重算过去的比赛。进度码请使用新版读取。
 
@@ -21,7 +31,7 @@
 
 ### 0.12 我的曼联生涯
 
-[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#verdict)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#verdict)
 
 主帅复审失败时，直接结算曼联任期，颁发「门禁卡失效」。查看任期战绩、离任原因和每场战报，再决定重来或换身份。旧版离任存档只还原在曼联的比赛。球员遇到换帅会留队，重新竞争首发。
 
@@ -31,7 +41,7 @@
 
 ### 主帅办公室与难度
 
-[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0130#summer)
+[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
 
 夏天、七场、四场的新档支持球迷、职业、硬核、现实级四档。默认硬核，开局锁定。老存档继续按原规则运行。新进度码需要新版读取。
 
