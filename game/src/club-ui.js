@@ -17,7 +17,7 @@ function credit(id){
  return id===7?'项目方提供的芒特比赛图':p&&!p.terms?external(p.link,'曼联官网 · 球员档案'):p?`${external(p.link,'原图')} · ${p.author} · ${external(p.terms,p.license)}`:'';
 }
 function credits(){
- modal('影像与资料',`<p>非商业球迷创作，与俱乐部及游戏厂商无关联。${external(badgeUrl,'曼联队徽')}取自英超，用于球队识别，权利归原权利人。</p><p>球员肖像来自曼联男队官网。芒特高光卡使用项目方提供的参考图。以上素材权利归原权利人。其余照片来自 Wikimedia Commons，按各自许可缩放、转换 WebP 并按版面取景。卡面数值为游戏设计。</p>`+
+ modal('影像与资料',`<p>非商业球迷创作，与俱乐部及游戏厂商无关联。${external(badgeUrl,'曼联队徽')}取自英超，用于球队识别，权利归原权利人。</p><p>球员肖像来自曼联男队官网。芒特高光卡使用项目方提供的参考图。以上素材权利归原权利人。转会卡采用维基共享资源及俱乐部、联赛资料照，署名见球员详情。其余照片来自 Wikimedia Commons，按各自许可缩放、转换 WebP 并按版面取景。卡面数值为游戏设计。</p>`+
  Object.keys(PHOTOS).map(n=>`<p class="fine">${SQUAD[n]?.[0]||({100:'老特拉福德',104:'卡灵顿',110:'曼联球迷',202:'阿马德',223:'B 费',226:'马奎尔',236:'西汉姆联一役',269:'拉什福德'})[n]} · ${credit(n)}</p>`).join(''));
 }
 function cardClub(){return screen==='album'?catalogue:g.club}
@@ -56,7 +56,7 @@ function profile(n,studio=false){
  ${screen==='album'?'<p class="fine">图鉴展示示例状态。开局后，球员将随比赛成长或回落。</p>':`<p>本线出场 ${p.mins} 分钟 · ${p.goals} 球${g.staff?` · ${p.assists} 助攻<br>累计黄牌　英超 ${p.yellow.英超}　欧冠 ${p.yellow.欧冠} · 连续长时间出场 ${p.streak} 场`:''}</p>`}
  ${options.length?`<h4>调整首发 · ${POS[slot]}</h4>${options.map(x=>`<button class="benchpick" data-act="subin:${x}:${slot}"><b>${overall(x)}　${SQUAD[x][0]}</b><small>体 ${club.squad[x].energy}　士 ${club.squad[x].mood}　${FORM[club.squad[x].form+2]}　换上 ›</small></button>`).join('')}`:''}
  ${h?`<div class="historic"><small>生涯高光　/　${h[0]}</small><h3>${h[1]}</h3>${h[4]?`<img src="${PHOTOS[h[4]].img}" alt="当场资料照">`:''}<p>${h[2]} ${external(h[3],'比赛回顾')}</p>${h[4]?`<small>当场资料照 · ${credit(h[4])}</small>`:''}</div>`:''}
- <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):RECRUITS[n]?'游戏签约纪念卡 · 球衣为原创设计。'+(SCOUT[n]?external(SCOUT[n].sourceValue,'球员资料 · FotMob'):''):'自建球员'}</p>`);
+ <p class="fine">${!SCOUT[n]&&PHOTOS[n]?'卡面资料照 · '+(studio?external(PHOTOS[n].link,'曼联官网'):credit(SPECIAL[n]||n))+(!studio&&[5,8].includes(n)?' · '+credit(n):''):RECRUITS[n]?'游戏签约纪念卡 · '+(SCOUT[n]?external(SCOUT[n].sourceValue,'球员资料 · FotMob'):''):'自建球员'}</p>`);
 }
 function album(){
  if(group===7)return signingBook();

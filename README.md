@@ -4,19 +4,25 @@
 
 **[直接开始游戏](https://wengqidaifeng-code.github.io/save-man-utd/)** · [备用入口](https://red-restart-9327.coiledheron128.chatgpt.site/) · [手机二维码](game/qr.png)
 
-### 0.14 转会卡册
+### 0.15 转会真人卡
 
-[浏览 258 名球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#signings) · [从夏窗开始签约](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
+258 名球员都有个人照片和六项能力值。卡面采用真人特写、分色闪边与星标，签约后加上曼联队徽和实际号码。照片保留原始人物，红色与门将绿色为游戏卡面设计，未合成加盟照。官网与维基共享资源的照片来源、作者和许可见每张卡详情。
 
-球员图鉴新增「转会卡册」，可按姓名、位置和俱乐部搜索。未签约时显示球探预览和姓名缩写。正式签约或租借完成后，卡面显示曼联队徽、存档实际号码和状态，门将有独立球衣。签约卡记录首秀、首球、首次助攻、门将首次零封（至少踢满 60 分钟）和第十次出场。资料来自本机夏天模式存档，换档后不会混入上一局的卡片。备战页可直接展开「新援卡册」。
+网页版按需从本站读取照片。离线单文件内置全部照片。[查看转会卡署名和来源](game/TRANSFER_PHOTOS.md)
 
-球衣为原创游戏设计，非真实加盟照片。可在详情页选择「本机换照」，用自己有权使用的曼联球衣照片替换该球员的卡面。照片按球员保存在当前浏览器和站点的 IndexedDB 中，不通过进度码同步。切换站点、设备或清除浏览器数据后需要重新选择照片。
+### 转会卡册
+
+[浏览 258 名球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#signings) · [从夏窗开始签约](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#summer)
+
+球员图鉴新增「转会卡册」，可按姓名、位置和俱乐部搜索。未签约时显示球探预览和球员照片。正式签约或租借完成后，卡面显示曼联队徽、存档实际号码和状态，门将有独立配色。签约卡记录首秀、首球、首次助攻、门将首次零封（至少踢满 60 分钟）和第十次出场。资料来自本机夏天模式存档，换档后不会混入上一局的卡片。备战页可直接展开「新援卡册」。
+
+可在详情页选择「本机换照」，用自己有权使用的曼联球衣照片替换该球员的卡面。照片按球员保存在当前浏览器和站点的 IndexedDB 中，不通过进度码同步。切换站点、设备或清除浏览器数据后需要重新选择照片。
 
 运行 `node game/qa/signings-browser.cjs http://127.0.0.1:8317/` 可检查两种交易、读档、首秀和照片保存。
 
 ### 0.13 我的卡灵顿
 
-[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#rookie) · [从夏天开始](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#rookie) · [从夏天开始](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#summer)
 
 进入「我的比赛日」，在球员卡下方处理四件事。新档直接开放。0.12 的球员档可在备战日选择「从本场开启成长和合同」，从当天起记录，不重算过去的比赛。进度码请使用新版读取。
 
@@ -31,7 +37,7 @@
 
 ### 0.12 我的曼联生涯
 
-[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#verdict)
+[现役球员](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#player) · [自建新援](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#rookie) · [离任结算示例](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#verdict)
 
 主帅复审失败时，直接结算曼联任期，颁发「门禁卡失效」。查看任期战绩、离任原因和每场战报，再决定重来或换身份。旧版离任存档只还原在曼联的比赛。球员遇到换帅会留队，重新竞争首发。
 
@@ -41,7 +47,7 @@
 
 ### 主帅办公室与难度
 
-[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0140#summer)
+[现实级 · 七场接管](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#pressure) · [夏天开局](https://wengqidaifeng-code.github.io/save-man-utd/?v=0150#summer)
 
 夏天、七场、四场的新档支持球迷、职业、硬核、现实级四档。默认硬核，开局锁定。老存档继续按原规则运行。新进度码需要新版读取。
 
@@ -110,7 +116,7 @@
 
 赛历与规则参照[英超 380 场对阵](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-202627-premier-league-season)、[转会窗口](https://www.premierleague.com/en/news/4664145/when-does-summer-2026-premier-league-transfer-window-open-and-close/)、[曼联欧冠赛历](https://www.manutd.com/en/news/champions-league-dates-confirmed-2026-27)和[欧足联纪律说明](https://www.uefa.com/uefachampionsleague/news/0295-1cd661bbe9cd-ded5a1c8b04d-1000--champions-league-europa-league-conference-league-yellow/)。转会交互参考 [FM 的转会市场指南](https://www.footballmanager.com/the-dugout/transfer-market-top-tips-fm26)。游戏省略申诉、部分注册条款及特殊换人规则。
 
-在仓库根目录运行 `node game/build.cjs` 生成离线单文件，再运行 `node game/qa/season.test.cjs` 检查新版赛季，运行 `node game/qa/career.test.cjs` 验证 0.7 旧档。安装 Playwright Core 和 Edge 后，可用 `node game/qa/season-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 检查公开版本。
+在仓库根目录运行 `node game/build.cjs --offline` 生成离线单文件 `offline.html`，再运行 `node game/qa/season.test.cjs` 检查新版赛季，运行 `node game/qa/career.test.cjs` 验证 0.7 旧档。安装 Playwright Core 和 Edge 后，可用 `node game/qa/season-browser.cjs https://wengqidaifeng-code.github.io/save-man-utd/` 检查公开版本。
 
 **[0.6 主帅开局](https://wengqidaifeng-code.github.io/save-man-utd/#coach)** · 选择七场接管或四场救火，新开局进入比赛中心。旧进度保留旧版规则，续玩旧档不会中途更换模拟引擎。
 
@@ -130,7 +136,7 @@
 
 主帅要处理换人名额与青训承诺，队长决定怎样破压，预设新援在欧冠从看台为队友提供线索。七场线有独立存档，支持跨设备进度码。还可玩水晶宫补时、布莱顿半场、维拉补时和四场救火线。手机点一次看跑位，再点一次确认。角球战报支持「发给朋友挑战」，朋友完成选择后才揭晓双方的路线。普通分享链接不含存档。
 
-免注册，进度只保存在本机浏览器中。两个入口的存档相互独立，用右上角的手机图标扫码或复制带进度的链接可换设备或换入口。连接不稳定时可以下载仓库根目录的 `index.html`，用浏览器离线打开。
+免注册，进度只保存在本机浏览器中。两个入口的存档相互独立，用右上角的手机图标扫码或复制带进度的链接可换设备或换入口。连接不稳定时可下载仓库 ZIP，解压后用浏览器打开 `index.html`，保留同目录的 `game/assets/faces/`。
 
 一款非官方球迷制作的手机网页足球游戏。玩家可以从主帅、现役球员或自建新援的视角，接手 2026–27 赛季前半程的关键比赛。比赛不只给比分，还要让人看懂哪一步改变了局势。
 
@@ -149,7 +155,7 @@
 
 运行 `node game/qa/chronicle.test.cjs` 检查九条事件、跨场反馈及进度码。用 `node game/qa/chronicle-browser.cjs http://127.0.0.1:8317/` 检查试玩、备战、存读档与赛后反馈。请先在仓库根目录启动相应端口的静态服务器。
 
-源码在 `game/src/`。运行 `node game/build.cjs` 生成根目录的单文件游戏，运行 `node game/qa/engine.test.cjs` 、`node game/qa/seven.test.cjs` 和 `node game/qa/squad.test.cjs` 做引擎回归。安装 Playwright Core 和 Edge 后可运行 `node game/qa/seven-browser.cjs`。使用 GitHub Pages 从 main 分支根目录发布。浏览器测试需安装 Playwright Core 和 Edge，在 game 目录运行 `node qa/transfer.test.cjs http://127.0.0.1:49273/`，测试前在仓库根目录启动对应的本地静态服务器。
+源码在 `game/src/`。运行 `node game/build.cjs` 生成根目录的网页版入口，运行 `node game/qa/engine.test.cjs` 、`node game/qa/seven.test.cjs` 和 `node game/qa/squad.test.cjs` 做引擎回归。安装 Playwright Core 和 Edge 后可运行 `node game/qa/seven-browser.cjs`。使用 GitHub Pages 从 main 分支根目录发布。浏览器测试需安装 Playwright Core 和 Edge，在 game 目录运行 `node qa/transfer.test.cjs http://127.0.0.1:49273/`，测试前在仓库根目录启动对应的本地静态服务器。
 
 封面为老特拉福德实拍，[照片及队徽来源](game/PHOTO_CREDITS.md)，标题由 Noto Sans SC 字形转为轮廓。[二维码组件及许可](game/THIRD_PARTY.md)。
 

@@ -121,7 +121,7 @@ function scoutProfile(n){
  const valuation=d?.sourceValue||'https://www.fotmob.com/teams/10260/squad/manchester-united';
  const wage=d?wageText(d):'£'+OWN_WAGES[n]+'k';
  const worth=d?d.value:OWN_VALUE[n];
- return `${d?signingTile(g,n,true):''}${data}<div class="scoutfacts"><div>估计身价<b>${cashEUR(worth)}</b><small>约 ${gameMoney(worth*EXCHANGE*1000)}</small></div><div>税前基本周薪<b>${wage}</b><small>约 £${d?gbpWeek(d):OWN_WAGES[n]}k</small></div></div>
+ return `${d?signingTile(g,n,true)+portraitCredit(n):''}${data}<div class="scoutfacts"><div>估计身价<b>${cashEUR(worth)}</b><small>约 ${gameMoney(worth*EXCHANGE*1000)}</small></div><div>税前基本周薪<b>${wage}</b><small>约 £${d?gbpWeek(d):OWN_WAGES[n]}k</small></div></div>
  <div class="skillset">${(stats[1]==='GK'?['扑救','手型','开球','反应','出击','站位']:['速度','射门','传球','盘带','防守','身体']).map((k,i)=>`<span>${k}<b>${stats[i+2]}</b></span>`).join('')}</div>
  <p class="fine">2026.12 估值快照 · ${external(valuation,'FotMob')}　2026/27 估算周薪 · ${external(source,d?.wc==='GBP'?'Price of Sport':'FBref / Capology')}。能力值与谈判条件为模拟。</p>`;
 }

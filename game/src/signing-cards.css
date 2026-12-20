@@ -1,5 +1,7 @@
 .signed-face{background:url(OUTFIELD_KIT_FILE) center/100% 100% no-repeat;border-radius:5px}
 .signed-face.keeper{background-image:url(GOALKEEPER_KIT_FILE)}
+.signed-face.real-photo{background:#101323}
+.portrait-credit{overflow-wrap:anywhere;line-height:1.65}
 .signing-tile .fitness,.signing-tile .cnname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .signing-tile{min-width:0;color:white}
 .signing-large{max-width:268px}

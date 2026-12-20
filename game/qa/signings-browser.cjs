@@ -13,17 +13,25 @@ const url=process.argv[2]||'http://127.0.0.1:49274/';
   const snap=async s=>{
    const check=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.querySelector('dialog[open]')?.scrollWidth-document.querySelector('dialog[open]')?.clientWidth||0,document.body.innerText.match(/NaN|undefined/g)]);
    assert.ok(check[0]<2&&check[1]<2&&!check[2],s+' '+check.join('/'));
-   if(!url.startsWith("https:"))await p.screenshot({path:path.resolve(__dirname,`v14-${width}-${s}.png`),animations:'disabled'});
+   if(!url.startsWith("https:"))await p.screenshot({path:path.resolve(__dirname,`v15-${width}-${s}.png`),animations:'disabled'});
   };
   // 固定球迷档跑完全赛季，现实档被解雇的路线由 pressure-browser 独立验证。
   await p.goto(url+'#signings');await p.waitForSelector('#sign-search');await snap('album');
   assert.equal(await p.locator('.signing-tile').count(),12);
   await hit('bookpage:1');await p.fill('#sign-search','haaland');await hit('bookcard:199');await snap('haaland');await hit('close');
-  const all=await p.evaluate(()=>{
+  const all=await p.evaluate(async()=>{
+   const unique=new Set();
+   for(let i=0;i<MARKET_DATA.length;i+=8){
+    await Promise.all(MARKET_DATA.slice(i,i+8).map(async d=>{
+     const pic=MARKET_PHOTOS[d.id],img=new Image();
+     if(pic.name!==d.en||!pic.by||!pic.source||unique.has(pic.src))throw Error(d.en);
+     unique.add(pic.src);img.src=pic.src;await img.decode();
+    }));
+   }
    const seen=new Set(),bad=[];
    for(const d of MARKET_DATA){
-    const x=signingData(null,d.id),s=signingFace(x);
-    if(!s.includes(d.en)||!s.includes('球探预览')||s.includes('NaN')||s.includes('undefined')||s.includes(BADGE)||seen.has(d.id))bad.push(d.id);
+    const x=signingData(null,d.id),raw=signingFace(x),s=raw.replace(/data:image\/webp;base64,[^"]+/g,'');
+    if(!s.includes('player-portrait')||!s.includes(d.en)||!s.includes('球探预览')||s.includes('NaN')||s.includes('undefined')||raw.includes(BADGE)||seen.has(d.id))bad.push(d.id);
     seen.add(d.id);
    }
    return [seen.size,...bad];
